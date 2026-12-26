@@ -296,7 +296,7 @@
         '<article class="vps-card" aria-label="Beispielkonfiguration ' + escapeHTML(plan.name) + '">' +
           '<div class="vps-card-top">' +
             '<span class="vps-badge">Beispiel</span>' +
-            '<span class="vps-index">' + number + '</span>' +
+            '<span class="vps-index" aria-hidden="true">' + number + '</span>' +
           '</div>' +
           '<div class="vps-title-row">' +
             '<h3>' + escapeHTML(plan.name) + '</h3>' +
