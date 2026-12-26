@@ -1,0 +1,84 @@
+                <li><strong>Löschung</strong> (Art. 17 DSGVO): Du kannst die Löschung deiner Daten verlangen, wenn die gesetzlichen Voraussetzungen vorliegen.</li>
+                <li><strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO).</li>
+                <li><strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO): Du kannst Daten, die du uns bereitgestellt hast, in einem gängigen Format erhalten.</li>
+                <li><strong>Widerspruch</strong> (Art. 21 DSGVO): Du kannst der Verarbeitung widersprechen, die auf einem berechtigten Interesse beruht (Art. 6 Abs. 1 lit. f DSGVO). Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen.</li>
+                <li><strong>Widerruf einer Einwilligung</strong> (Art. 7 Abs. 3 DSGVO): Eine erteilte Einwilligung kannst du jederzeit widerrufen. Die Rechtmäßigkeit der Verarbeitung bis zum Widerruf bleibt unberührt.</li>
+                <li><strong>Beschwerde bei einer Aufsichtsbehörde</strong> (Art. 77 DSGVO): Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat deines Aufenthaltsorts, deines Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes. Für uns ist die Landesbeauftragte für den Datenschutz Niedersachsen zuständig.</li>
+              </ul>
+              <p>Zur Ausübung deiner Rechte genügt eine E-Mail an <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>. Eine automatisierte Entscheidungsfindung oder ein Profiling nach Art. 22 DSGVO findet nicht statt.</p>
+            </section>
+
+            <section class="legal-block" id="dauer" aria-labelledby="dauer-title">
+              <h2 id="dauer-title">9. Speicherdauer</h2>
+              <p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen. Server-Logfiles beim Hoster werden nach den dort geltenden Fristen gelöscht. E-Mail-Anfragen löschen wir nach Erledigung, soweit keine gesetzlichen Pflichten entgegenstehen.</p>
+            </section>
+
+            <section class="legal-block" id="sicherheit" aria-labelledby="sicherheit-title">
+              <h2 id="sicherheit-title">10. Datensicherheit (SSL/HTTPS)</h2>
+              <p>Diese Website wird über HTTPS ausgeliefert. Die Verbindung zwischen deinem Browser und dem Server ist dadurch verschlüsselt, sodass Dritte die übertragenen Daten nicht ohne Weiteres mitlesen oder verändern können. Das erkennst du in der Regel am Schloss-Symbol in der Adressleiste deines Browsers.</p>
+              <p>Bei einer eigenen Domain oder einem eigenen Hoster muss das SSL-Zertifikat aktiviert und HTTPS erzwungen werden. Zusätzlich setzen die mitgelieferten Konfigurationen für Netlify und Vercel Sicherheitsheader (u. a. Content-Security-Policy, HSTS, X-Content-Type-Options) und Cache-Regeln. GitHub Pages erlaubt keine eigenen Header; dort gelten die Vorgaben von GitHub.</p>
+            </section>
+          </div>
+
+          <nav class="legal-back" aria-label="Weitere rechtliche Seiten">
+            <a href="index.html"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg> Zur Startseite</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="agb.html">AGB</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="VxPanel – zur Startseite">
+          <img src="assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">VxPanel<span class="brand-dot">.</span></span>
+        </a>
+        <p>Das Control Panel für Gameserver, Anwendungen und eigene Infrastruktur. In Entwicklung – mit klarem Plan.</p>
+        <span class="footer-status"><span class="status-dot status-dot--amber" aria-hidden="true"></span> Panel in Entwicklung</span>
+      </div>
+
+      <div class="footer-col">
+        <h2>Entdecken</h2>
+        <ul>
+          <li><a href="index.html#funktionen">Funktionen</a></li>
+          <li><a href="index.html#panel">Panel-Vorschau</a></li>
+          <li><a href="index.html#infrastruktur">VPS &amp; Root</a></li>
+          <li><a href="index.html#spiele">Spiele</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html" aria-current="page">Datenschutz</a></li>
+          <li><a href="agb.html">AGB</a></li>
+          <li><a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenz (Apache 2.0) <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="index.html#verfuegbar">Zugang</a></li>
+          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Vxlancity · VxPanel. Lizenziert unter <a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>.</p>
+      <a class="watermark" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
