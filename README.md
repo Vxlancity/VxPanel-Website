@@ -16,7 +16,12 @@ Die Seite ist eine reine statische Website: **kein Build-Schritt, kein Framework
 ├── impressum.html             Platzhalter für das Impressum
 ├── datenschutz.html           Platzhalter für die Datenschutzerklärung
 ├── assets/
-│   ├── css/style.css          komplettes Design, Farben zentral in :root
+│   ├── css/
+│   │   ├── base.css           Grundwerte/Farben (:root), Header, Hero, Ticker
+│   │   ├── features.css       Feature-Bento
+│   │   ├── panel.css          Panel-Vorschau
+│   │   ├── sections.css       VPS, Spiele, Zugang, FAQ, Footer, Rechtliches
+│   │   └── responsive.css     Animationen, Media Queries, reduzierte Bewegung, Druck
 │   ├── js/site-data.js        zentrale Inhalte: Links, Spiele, VPS-Beispiele
 │   ├── js/app.js              Navigation, Filter, Tabs, Links, Scroll-Animationen
 │   └── img/                   Logo-Marke und Favicon (SVG)
@@ -79,9 +84,9 @@ Alle übrigen Texte stehen direkt und lesbar im HTML:
 - **FAQ:** die Fragen und Antworten im Abschnitt `<!-- FAQ -->` (jeweils ein `<details>`-Block).
 - **Footer:** Links, Copyright und Lizenzhinweis.
 
-### 3. Farben und Design: `assets/css/style.css`
+### 3. Farben und Design: `assets/css/base.css`
 
-Ganz oben in `:root` stehen alle Grundwerte. Für einen neuen Look reichen meist diese Variablen:
+Die Grundwerte stehen in `assets/css/base.css` in `:root`. Für einen neuen Look reichen meist diese Variablen:
 
 | Variable | Bedeutung | Standard |
 | --- | --- | --- |
@@ -93,7 +98,7 @@ Ganz oben in `:root` stehen alle Grundwerte. Für einen neuen Look reichen meist
 | `--text`, `--text-soft`, `--muted` | Schriftfarben | helle Blau-/Grautöne |
 | `--font-sans`, `--font-mono` | Schriftfamilien | Systemschriften (keine externen Downloads) |
 
-Die Spielkacheln haben zusätzlich sechs eigene Farbvarianten (`.tone-1` bis `.tone-6`) weiter unten in der CSS-Datei.
+Die Spielkacheln haben zusätzlich sechs eigene Farbvarianten (`.tone-1` bis `.tone-6`) in `assets/css/sections.css`. Die übrigen Dateien bauen darauf auf: `features.css` (Feature-Karten), `panel.css` (Panel-Vorschau), `sections.css` (VPS, Spiele, Zugang, FAQ, Footer, Rechtliches) und `responsive.css` (Animationen, Media Queries, Druck). Die Reihenfolge im HTML nicht ändern.
 
 ### 4. Impressum und Datenschutz
 
@@ -144,7 +149,7 @@ Den kompletten Ordner hochladen (ohne `.github`). Es gibt keine Server-Logik und
 - Mobile Navigation mit `aria-expanded`, Panel-Tabs mit Tastatursteuerung (Pfeiltasten, Pos1, Ende), Filter mit `aria-pressed`.
 - FAQ ohne JavaScript nutzbar (`<details>`).
 - Animationen werden bei `prefers-reduced-motion` abgeschaltet.
-- Keine externen Schriften, Skripte, Bilder oder Tracker; nur drei lokale CSS-/JS-Dateien und zwei kleine SVGs.
+- Keine externen Schriften, Skripte, Bilder oder Tracker; nur lokale CSS-/JS-Dateien und zwei kleine SVGs.
 
 ---
 
