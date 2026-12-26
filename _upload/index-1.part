@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VxPanel – Deine Server. Ein Panel. Keine Grenzen.</title>
+  <meta name="description" content="VxPanel wird das Control Panel für Gameserver, Anwendungen und eigene Infrastruktur. Verwalte Server, Mods, Backups, Dateien und dein Team an einem Ort – bald verfügbar.">
+  <meta name="theme-color" content="#04090f">
+  <meta property="og:title" content="VxPanel – Deine Server. Ein Panel. Keine Grenzen.">
+  <meta property="og:description" content="Das Control Panel für Gameserver, Anwendungen und eigene Infrastruktur. Bald verfügbar.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/panel.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- Icon-Sprite (dekorativ, wird über <use> eingebunden) -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7.5 8h9a5 5 0 0 1 4.8 6.3l-.8 2.9a2.5 2.5 0 0 1-4.4.9L14.5 16h-5l-1.6 2.1a2.5 2.5 0 0 1-4.4-.9l-.8-2.9A5 5 0 0 1 7.5 8Z"/><path d="M7 12.5h3M8.5 11v3M15.5 11.5h.01M18 13.5h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="1"/><path d="M5 8.5V20h14V8.5M9.5 12.5h5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7.5 9.5 3.2 2.8-3.2 2.8M12.5 15h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h2a4.5 4.5 0 0 1 4.5 4.5V20M16 5.2a3.2 3.2 0 0 1 0 6.1M20.5 20v-1.5a4.5 4.5 0 0 0-3-4.2"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14L17 12h4"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 2.5v4M14.5 2.5v4M9.5 17.5v4M14.5 17.5v4M2.5 9.5h4M2.5 14.5h4M17.5 9.5h4M17.5 14.5h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6l8-3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6.5l2 2H21V19H3V6.5Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 9.5h8M8 13h5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.4M20 4.5V11h-6.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M13 6c3.5-3.5 7.5-3.5 8-3.5.5.5.5 4.5-3.5 8.5l-3.5 3.5-4.5-4.5L13 6Z"/><path d="M9.5 10 5 11.5 3 17l4.5-1M14 14.5 12.5 19 7 21l1-4.5M7.5 16.5l-2.5 2.5"/><circle cx="15.8" cy="8.2" r="1.3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.5 1.4-4.5-2.3-6-3m12 6v-3.6c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.6 1.4a12.3 12.3 0 0 0-6.4 0C6.1 2.5 5 2.8 5 2.8a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.6 9.4c0 4.6 2.7 5.7 5.5 6-.5.5-.6.9-.6 1.6V22"/></symbol>
+  </svg>
+
+  <!-- Watermark oben -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-status"><span class="status-dot status-dot--amber" aria-hidden="true"></span><span class="topbar-long">VxPanel ist in Entwicklung</span><span class="topbar-short">In Entwicklung</span></p>
+      <a class="topbar-credit" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="VxPanel – zur Startseite">
+        <img src="assets/img/logo-mark.svg" width="38" height="38" alt="">
+        <span class="brand-name">VxPanel<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen" data-nav-toggle>
+        <span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="#funktionen">Funktionen</a></li>
+          <li><a href="#panel">Panel</a></li>
+          <li><a href="#infrastruktur">VPS &amp; Root</a></li>
+          <li><a href="#spiele">Spiele</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" data-link="panel" data-link-label-active="Panel öffnen" href="#verfuegbar">Panel-Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker kicker--hero reveal">Games · Apps · Infrastructure</p>
+          <h1 id="hero-title" class="reveal" style="--delay: 60ms">Deine Server.<br><span class="text-cyan">Ein Panel.</span><br>Keine Grenzen.</h1>
+          <p class="hero-lead reveal" style="--delay: 120ms">VxPanel wird das Control Panel für Gameserver, Anwendungen und eigene Infrastruktur. Verwalte deine Welten, dein Team und deine Ressourcen an einem Ort – bald auch mit VPS und Rootserver, wenn du mehr brauchst.</p>
+          <div class="hero-actions reveal" style="--delay: 180ms">
+            <a class="btn btn-primary" href="#panel">Panel-Vorschau ansehen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#verfuegbar"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Was kommt?</a>
+          </div>
+          <ul class="hero-points reveal" style="--delay: 240ms" aria-label="Was VxPanel bietet">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Für Games &amp; Anwendungen</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> VPS &amp; Root bei Bedarf</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Für dein ganzes Team</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" style="--delay: 160ms" aria-hidden="true">
+          <span class="visual-ring visual-ring--outer"></span>
+          <span class="visual-ring visual-ring--inner"></span>
+
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dots"><i></i><i></i><i></i></span>
+              <span class="terminal-title">vxpanel / bootstrap</span>
+            </div>
+            <div class="terminal-body">
+              <p class="t-line"><span class="t-prompt">$</span> vxpanel boot --stack game</p>
+              <p class="t-line t-ok"><span class="t-mark">✓</span> Node verbunden <span class="t-dim">node-eu-01</span></p>
+              <p class="t-line t-ok"><span class="t-mark">✓</span> Server <span class="t-strong">survival-01</span> gestartet</p>
+              <p class="t-line t-ok"><span class="t-mark">✓</span> Backup-Zeitplan aktiv</p>
+              <p class="t-line t-ok"><span class="t-mark">✓</span> Team-Rollen geladen</p>
+              <p class="t-line t-cmd"><span class="t-prompt">$</span> server status<span class="caret"></span></p>
+              <p class="t-line t-status"><span class="t-status-dot"></span> survival-01 <span class="t-dim">läuft</span></p>
+            </div>
+            <div class="terminal-foot"><span class="terminal-foot-dot"></span> Vorschau · keine Live-Daten</div>
+          </div>
+
+          <div class="float-card float-card--cpu">
+            <div class="float-card-top"><span>CPU-Last</span><span class="float-demo">Demo</span></div>
+            <strong>38<small>%</small></strong>
+            <div class="meter"><span style="--value: 38%"></span></div>
+          </div>
+
+          <div class="float-card float-card--backup">
+            <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>
+            <span><strong>Backup geplant</strong><small>Automatisch · täglich</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Laufband -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>Gameserver</span><i>+</i><span>Anwendungen</span><i>+</i><span>VPS</span><i>+</i><span>Rootserver</span><i>+</i><span>Backups</span><i>+</i><span>Mods &amp; Plugins</span><i>+</i><span>Live-Konsole</span><i>+</i><span>Dateien</span><i>+</i><span>Team &amp; Rollen</span><i>+</i><span>Status</span><i>+</i>
+        </div>
+        <div class="ticker-group">
+          <span>Gameserver</span><i>+</i><span>Anwendungen</span><i>+</i><span>VPS</span><i>+</i><span>Rootserver</span><i>+</i><span>Backups</span><i>+</i><span>Mods &amp; Plugins</span><i>+</i><span>Live-Konsole</span><i>+</i><span>Dateien</span><i>+</i><span>Team &amp; Rollen</span><i>+</i><span>Status</span><i>+</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section" id="funktionen" aria-labelledby="funktionen-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker"><span>01</span> Funktionen</p>
+          <h2 id="funktionen-title">Alles unter Kontrolle.<br><span class="text-cyan">Ohne Kontrollverlust.</span></h2>
+          <p class="lead">Server starten, Mods pflegen, Backups sichern, Rechte verteilen: VxPanel bündelt die täglichen Handgriffe in einer klaren Oberfläche. Die kleinen Vorschauen unten zeigen Beispieldaten.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- 1: Gameserver-Verwaltung -->
+          <article class="feature-card feature-card--lg reveal">
+            <span class="feature-index" aria-hidden="true">01</span>
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span>
+            <h3>Gameserver-Verwaltung</h3>
+            <p>Starte, stoppe und starte deine Server neu, ohne dich durch Configs zu kämpfen. Ressourcen und Zustand bleiben dabei immer sichtbar.</p>
+            <div class="visual server-demo" aria-hidden="true">
+              <div class="visual-head">
+                <span class="visual-title"><svg class="icon"><use href="#i-server"/></svg> survival-01</span>
+                <span class="demo-tag">Beispiel</span>
+              </div>
+              <div class="visual-status-row">
+                <span class="status-pill status-pill--green"><span class="status-dot status-dot--green"></span> Läuft</span>
+                <span class="mock-controls">
+                  <span class="mock-ctl mock-ctl--accent"><svg class="icon"><use href="#i-restart"/></svg></span>
+                  <span class="mock-ctl"><svg class="icon"><use href="#i-stop"/></svg></span>
+                </span>
+              </div>
+              <div class="meter-row"><span>CPU</span><div class="meter"><span style="--value: 38%"></span></div><em>38 %</em></div>
