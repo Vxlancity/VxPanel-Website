@@ -1,0 +1,166 @@
+                </div>
+              </div>
+
+              <!-- Übersicht -->
+              <section class="panel-pane" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+                <div class="demo-banner">
+                  <span class="demo-banner-icon" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>
+                  <div class="demo-banner-copy"><strong>survival-01</strong><span><i class="status-dot status-dot--green" aria-hidden="true"></i> Läuft · Beispieldaten</span></div>
+                  <div class="mock-actions" aria-hidden="true"><span class="mock-btn mock-btn--primary"><svg class="icon"><use href="#i-restart"/></svg> Neustart</span><span class="mock-btn"><svg class="icon"><use href="#i-stop"/></svg> Stopp</span></div>
+                </div>
+
+                <div class="metric-grid">
+                  <div class="metric-card">
+                    <span class="metric-label">CPU</span>
+                    <strong class="metric-value">38<small>%</small></strong>
+                    <div class="meter"><span style="--value: 38%"></span></div>
+                    <span class="metric-meta">von 4 Kernen · Demo</span>
+                  </div>
+                  <div class="metric-card">
+                    <span class="metric-label">Arbeitsspeicher</span>
+                    <strong class="metric-value">2,1<small> / 8 GB</small></strong>
+                    <div class="meter"><span style="--value: 26%"></span></div>
+                    <span class="metric-meta">frei: 5,9 GB · Demo</span>
+                  </div>
+                  <div class="metric-card">
+                    <span class="metric-label">Speicher</span>
+                    <strong class="metric-value">14<small> / 40 GB</small></strong>
+                    <div class="meter"><span style="--value: 35%"></span></div>
+                    <span class="metric-meta">26 GB frei · Demo</span>
+                  </div>
+                </div>
+
+                <div class="overview-lower">
+                  <div class="chart-card">
+                    <div class="card-head"><span>Auslastung</span><span class="demo-inline">24 Stunden · Demo</span></div>
+                    <svg class="chart-svg" viewBox="0 0 420 120" preserveAspectRatio="none" aria-label="Beispielhafte Auslastungskurve" role="img">
+                      <defs>
+                        <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#4cdcf6" stop-opacity=".32"/>
+                          <stop offset="1" stop-color="#4cdcf6" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path class="chart-grid" d="M0 20h420M0 50h420M0 80h420M0 110h420"/>
+                      <path class="chart-area" fill="url(#chartFill)" d="M0 92 30 86 60 90 90 72 120 78 150 60 180 66 210 48 240 56 270 38 300 46 330 30 360 40 390 26 420 34V120H0Z"/>
+                      <path class="chart-line" d="M0 92 30 86 60 90 90 72 120 78 150 60 180 66 210 48 240 56 270 38 300 46 330 30 360 40 390 26 420 34"/>
+                    </svg>
+                    <div class="chart-axis" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>Jetzt</span></div>
+                  </div>
+
+                  <div class="feed-card">
+                    <div class="card-head"><span>Letzte Ereignisse</span><span class="demo-inline">Demo</span></div>
+                    <ul class="feed-list">
+                      <li><span class="feed-icon feed-icon--green" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><span><strong>Backup erstellt</strong><small>Welt &amp; Konfiguration gesichert</small></span></li>
+                      <li><span class="feed-icon" aria-hidden="true"><svg class="icon"><use href="#i-edit"/></svg></span><span><strong>Konfiguration gespeichert</strong><small>Änderung übernommen</small></span></li>
+                      <li><span class="feed-icon" aria-hidden="true"><svg class="icon"><use href="#i-restart"/></svg></span><span><strong>Server neu gestartet</strong><small>Erfolgreich in wenigen Sekunden</small></span></li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Konsole -->
+              <section class="panel-pane" id="pane-console" role="tabpanel" aria-labelledby="tab-console" tabindex="0" hidden>
+                <div class="console-demo">
+                  <div class="console-head">
+                    <span class="console-title"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Konsole · survival-01</span>
+                    <span class="demo-inline">Demo-Ausgabe</span>
+                  </div>
+                  <div class="console-body" role="group" aria-label="Beispielhafte Konsolenausgabe">
+                    <p><span class="con-time">21:04:10</span> <span class="con-info">INFO</span> Server wird gestartet …</p>
+                    <p><span class="con-time">21:04:11</span> <span class="con-info">INFO</span> Welt <span class="con-str">"survival-01"</span> geladen</p>
+                    <p><span class="con-time">21:04:12</span> <span class="con-info">INFO</span> Konfiguration übernommen</p>
+                    <p><span class="con-time">21:04:13</span> <span class="con-info">INFO</span> Backup-Zeitplan aktiv</p>
+                    <p><span class="con-time">21:04:13</span> <span class="con-ok">OK</span> Server bereit – <span class="con-str">Port 25565</span></p>
+                    <p class="con-command"><span class="con-prompt">$</span> backup create world-01<span class="caret" aria-hidden="true"></span></p>
+                  </div>
+                  <div class="console-input" aria-hidden="true"><span>Befehl eingeben …</span><kbd>Enter</kbd></div>
+                </div>
+                <p class="pane-caption">Befehle senden, Ausgaben live mitlesen und Fehler schneller finden – ohne extra Programm.</p>
+                <div class="pane-tips">
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Live-Ausgabe</span>
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Befehlsverlauf</span>
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Direkt im Browser</span>
+                </div>
+              </section>
+
+              <!-- Backups -->
+              <section class="panel-pane" id="pane-backups" role="tabpanel" aria-labelledby="tab-backups" tabindex="0" hidden>
+                <div class="pane-head-row">
+                  <div><strong>Backup-Übersicht</strong><span>Beispieleinträge · Demo</span></div>
+                  <span class="mock-btn mock-btn--primary" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg> Backup starten</span>
+                </div>
+                <ul class="backup-table" aria-label="Beispielhafte Backup-Einträge">
+                  <li class="backup-item">
+                    <span class="backup-file" aria-hidden="true"><svg class="icon"><use href="#i-archive"/></svg></span>
+                    <span class="backup-info"><strong>Welt-Backup</strong><small>Automatisch · täglich</small></span>
+                    <span class="state-pill state-pill--green">Gesichert</span>
+                    <span class="mock-icon-btn" aria-hidden="true"><svg class="icon"><use href="#i-restart"/></svg></span>
+                  </li>
+                  <li class="backup-item">
+                    <span class="backup-file" aria-hidden="true"><svg class="icon"><use href="#i-archive"/></svg></span>
+                    <span class="backup-info"><strong>Vor dem Update</strong><small>Manuell · letzter Stand</small></span>
+                    <span class="state-pill state-pill--green">Gesichert</span>
+                    <span class="mock-icon-btn" aria-hidden="true"><svg class="icon"><use href="#i-restart"/></svg></span>
+                  </li>
+                  <li class="backup-item">
+                    <span class="backup-file" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+                    <span class="backup-info"><strong>Wöchentlich</strong><small>Automatisch · geplant</small></span>
+                    <span class="state-pill state-pill--amber">Geplant</span>
+                    <span class="mock-icon-btn" aria-hidden="true"><svg class="icon"><use href="#i-edit"/></svg></span>
+                  </li>
+                </ul>
+                <p class="pane-caption">Backups laufen automatisch oder auf Knopfdruck. Alte Stände lassen sich gezielt wiederherstellen.</p>
+              </section>
+
+              <!-- Dateien -->
+              <section class="panel-pane" id="pane-files" role="tabpanel" aria-labelledby="tab-files" tabindex="0" hidden>
+                <div class="file-demo">
+                  <div class="file-tree" role="group" aria-label="Beispielhafter Ordnerbaum">
+                    <span class="tree-label">server/</span>
+                    <span class="tree-item is-active" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> config</span>
+                    <span class="tree-item"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> data</span>
+                    <span class="tree-item"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> logs</span>
+                    <span class="tree-item"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> backups</span>
+                    <span class="tree-item tree-item--file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> start.sh</span>
+                  </div>
+                  <div class="file-list" role="group" aria-label="Beispielhafte Dateien">
+                    <div class="file-head" aria-hidden="true"><span>Name</span><span>Typ</span><span>Aktion</span></div>
+                    <div class="file-row">
+                      <span class="file-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><strong>server.properties</strong></span>
+                      <span class="file-type">Konfiguration</span>
+                      <span class="file-action" aria-hidden="true">Bearbeiten</span>
+                    </div>
+                    <div class="file-row">
+                      <span class="file-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><strong>whitelist.json</strong></span>
+                      <span class="file-type">Daten</span>
+                      <span class="file-action" aria-hidden="true">Bearbeiten</span>
+                    </div>
+                    <div class="file-row">
+                      <span class="file-name"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><strong>mods</strong></span>
+                      <span class="file-type">Ordner</span>
+                      <span class="file-action" aria-hidden="true">Öffnen</span>
+                    </div>
+                    <div class="file-row">
+                      <span class="file-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><strong>start.sh</strong></span>
+                      <span class="file-type">Skript</span>
+                      <span class="file-action" aria-hidden="true">Öffnen</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="pane-caption">Dateien ansehen, bearbeiten, hochladen oder löschen – direkt aus dem Panel, ohne FTP-Programm.</p>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <p class="panel-disclaimer"><span class="demo-dot" aria-hidden="true"></span> Beispielhafte Oberfläche. Das echte Panel entsteht gerade und kann im Detail anders aussehen.</p>
+      </div>
+    </section>
+
+    <!-- ================= VPS / ROOT ================= -->
+    <section class="section section--infra" id="infrastruktur" aria-labelledby="infrastruktur-title">
+      <div class="container infra-grid">
+        <div class="infra-copy reveal">
+          <p class="kicker"><span>03</span> VPS &amp; Rootserver</p>
+          <h2 id="infrastruktur-title">Mehr als Games.<br><span class="text-cyan">Wenn du mehr brauchst.</span></h2>
+          <p class="lead">Nicht jedes Projekt passt in einen Gameserver. Deshalb soll VxPanel über den Gameserver-Bereich hinauswachsen: mit VPS und Rootserver als Option, wenn du eigene Anwendungen, mehr Leistung oder volle Kontrolle brauchst.</p>
