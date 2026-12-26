@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum · VxPanel</title>
+  <meta name="description" content="Impressum der VxPanel-Website: Angaben gemäß § 5 DDG, Kontakt, Haftung für Inhalte und Links sowie Urheberrecht. Anbieter: Andrew Bressel, Wieren.">
+  <meta name="theme-color" content="#04090f">
+  <meta property="og:title" content="Impressum · VxPanel">
+  <meta property="og:description" content="Anbieterkennzeichnung für die Website von VxPanel nach § 5 DDG.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/panel.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  </svg>
+
+  <!-- Watermark oben -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-status"><span class="status-dot status-dot--amber" aria-hidden="true"></span><span class="topbar-long">VxPanel ist in Entwicklung</span><span class="topbar-short">In Entwicklung</span></p>
+      <a class="topbar-credit" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="VxPanel – zur Startseite">
+        <img src="assets/img/logo-mark.svg" width="38" height="38" alt="">
+        <span class="brand-name">VxPanel<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen" data-nav-toggle>
+        <span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html#funktionen">Funktionen</a></li>
+          <li><a href="index.html#panel">Panel</a></li>
+          <li><a href="index.html#infrastruktur">VPS &amp; Root</a></li>
+          <li><a href="index.html#spiele">Spiele</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" data-link="panel" data-link-label-active="Panel öffnen" href="index.html#verfuegbar">Panel-Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="legal-page" aria-labelledby="legal-title">
+      <div class="container">
+        <div class="legal-shell">
+          <p class="kicker">Rechtliches</p>
+          <h1 id="legal-title">Impressum</h1>
+          <p class="legal-intro">Angaben zur Anbieterkennzeichnung für die Website von VxPanel, dem geplanten Panel für Gameserver, Anwendungen und eigene Infrastruktur.</p>
+          <p class="legal-meta"><span>Stand: Dezember 2026</span></p>
+
+          <div class="legal-content">
+            <section class="legal-block" id="anbieter" aria-labelledby="anbieter-title">
+              <h2 id="anbieter-title">Angaben gemäß § 5 DDG</h2>
+              <div class="legal-contact">
+                <strong>Andrew Bressel</strong>
+                <span>Hauptstraße 68</span>
+                <span>29559 Wieren</span>
+                <span>Deutschland</span>
+                <span>E-Mail: <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a></span>
+              </div>
+              <p>VxPanel ist ein Projekt von Andrew Bressel und wird als Einzelprojekt betrieben. Diese Website ist die Vorschau auf das Panel; das Panel selbst ist noch nicht verfügbar.</p>
+            </section>
+
+            <section class="legal-block" id="verantwortlich" aria-labelledby="verantwortlich-title">
+              <h2 id="verantwortlich-title">Verantwortlich für den Inhalt</h2>
+              <p>Verantwortlich für den Inhalt dieser Website nach § 18 Abs. 2 MStV:</p>
+              <p>Andrew Bressel<br>Hauptstraße 68<br>29559 Wieren<br>Deutschland</p>
+            </section>
+
+            <section class="legal-block" id="kontakt" aria-labelledby="kontakt-title">
+              <h2 id="kontakt-title">Kontakt</h2>
+              <p>Fragen zur Website, zum Projekt oder zu rechtlichen Themen kannst du per E-Mail an <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a> senden.</p>
+            </section>
+
+            <section class="legal-block" id="haftung-inhalte" aria-labelledby="haftung-inhalte-title">
+              <h2 id="haftung-inhalte-title">Haftung für Inhalte</h2>
+              <p>Die Inhalte dieser Website werden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden. Als Diensteanbieter sind wir nach § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+              <p>Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen entfernen wir diese Inhalte unverzüglich.</p>
+            </section>
+
+            <section class="legal-block" id="haftung-links" aria-labelledby="haftung-links-title">
+              <h2 id="haftung-links-title">Haftung für Links</h2>
+              <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft; rechtswidrige Inhalte waren dabei nicht erkennbar.</p>
+              <p>Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen entfernen wir solche Links unverzüglich. Externe Links öffnen sich in einem neuen Tab; beim Anklicken gelten die Bestimmungen des jeweiligen Anbieters.</p>
+            </section>
+
+            <section class="legal-block" id="urheberrecht" aria-labelledby="urheberrecht-title">
+              <h2 id="urheberrecht-title">Urheberrecht</h2>
+              <p>Die durch den Betreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Gestaltung, Texte und Logo stammen, soweit nicht anders gekennzeichnet, von Vxlancity (Andrew Bressel). Der Quellcode der Website wird unter der <a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache License 2.0</a> bereitgestellt.</p>
+              <p>Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Rechteinhabers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet, soweit nicht anders vereinbart. Soweit Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet und Inhalte Dritter als solche gekennzeichnet. Solltest du trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, informiere uns bitte per E-Mail.</p>
+            </section>
+          </div>
+
+          <nav class="legal-back" aria-label="Weitere rechtliche Seiten">
+            <a href="index.html"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg> Zur Startseite</a>
+            <a href="datenschutz.html">Datenschutz</a>
+            <a href="agb.html">AGB</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="VxPanel – zur Startseite">
+          <img src="assets/img/logo-mark.svg" width="38" height="38" alt="">
+          <span class="brand-name">VxPanel<span class="brand-dot">.</span></span>
+        </a>
+        <p>Das Control Panel für Gameserver, Anwendungen und eigene Infrastruktur. In Entwicklung – mit klarem Plan.</p>
+        <span class="footer-status"><span class="status-dot status-dot--amber" aria-hidden="true"></span> Panel in Entwicklung</span>
+      </div>
+
+      <div class="footer-col">
+        <h2>Entdecken</h2>
+        <ul>
+          <li><a href="index.html#funktionen">Funktionen</a></li>
+          <li><a href="index.html#panel">Panel-Vorschau</a></li>
+          <li><a href="index.html#infrastruktur">VPS &amp; Root</a></li>
+          <li><a href="index.html#spiele">Spiele</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html" aria-current="page">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="agb.html">AGB</a></li>
+          <li><a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenz (Apache 2.0) <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="index.html#verfuegbar">Zugang</a></li>
+          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Vxlancity · VxPanel. Lizenziert unter <a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>.</p>
+      <a class="watermark" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
