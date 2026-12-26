@@ -1,0 +1,56 @@
+name: Website auf GitHub Pages veröffentlichen
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      # GitHub Pages muss im Repository auf "GitHub Actions" gestellt sein.
+      # Bei privaten Repositories im Free-Plan ist Pages nicht verfügbar.
+      # In diesem Fall wird der Deploy mit einem Hinweis übersprungen.
+      - name: Prüfen, ob GitHub Pages aktiv ist
+        id: pages_check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if build_type="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type' 2>/dev/null)" && [ "$build_type" = "workflow" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "GitHub Pages ist aktiv (Quelle: GitHub Actions)."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=GitHub Pages nicht aktiv::GitHub Pages ist für dieses Repository nicht auf 'GitHub Actions' gestellt (z. B. privates Repository im Free-Plan). Der Deploy wird übersprungen. Details stehen im README."
+          fi
+
+      - name: GitHub Pages konfigurieren
+        if: steps.pages_check.outputs.enabled == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Statische Dateien hochladen
+        if: steps.pages_check.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        if: steps.pages_check.outputs.enabled == 'true'
+        uses: actions/deploy-pages@v4
