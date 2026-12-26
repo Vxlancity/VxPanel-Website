@@ -23,8 +23,6 @@ jobs:
           cat _upload/datenschutz.1.part _upload/datenschutz.2.part > datenschutz.html
           cat _upload/agb.1.part _upload/agb.2.part > agb.html
           cat _upload/sections.1.part _upload/sections.2.part > assets/css/sections.css
-          cat _upload/app.1.part > assets/js/app.js
-          cat _upload/readme.1.part > README.md
           base64 -d _upload/apple.b64 > assets/img/apple-touch-icon.png
           base64 -d _upload/favicon.b64 > assets/img/favicon-32.png
 
