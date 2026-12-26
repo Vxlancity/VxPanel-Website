@@ -1,0 +1,25 @@
+          <li><a href="agb.html">AGB</a></li>
+          <li><a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenz (Apache 2.0) <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="#verfuegbar">Zugang</a></li>
+          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Vxlancity · VxPanel. Lizenziert unter <a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>.</p>
+      <a class="watermark" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
