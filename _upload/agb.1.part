@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGB (Entwurf) · VxPanel</title>
+  <meta name="description" content="Allgemeine Geschäftsbedingungen für VxPanel als Entwurf: Geltungsbereich, Vertragsschluss, Leistungen, Preise, Laufzeit, Pflichten, Haftung und Widerruf.">
+  <meta name="theme-color" content="#04090f">
+  <meta property="og:title" content="AGB (Entwurf) · VxPanel">
+  <meta property="og:description" content="Allgemeine Geschäftsbedingungen für das geplante Panel VxPanel – Entwurfsstand Dezember 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/panel.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></symbol>
+  </svg>
+
+  <!-- Watermark oben -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-status"><span class="status-dot status-dot--amber" aria-hidden="true"></span><span class="topbar-long">VxPanel ist in Entwicklung</span><span class="topbar-short">In Entwicklung</span></p>
+      <a class="topbar-credit" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="VxPanel – zur Startseite">
+        <img src="assets/img/logo-mark.svg" width="38" height="38" alt="">
+        <span class="brand-name">VxPanel<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen" data-nav-toggle>
+        <span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html#funktionen">Funktionen</a></li>
+          <li><a href="index.html#panel">Panel</a></li>
+          <li><a href="index.html#infrastruktur">VPS &amp; Root</a></li>
+          <li><a href="index.html#spiele">Spiele</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" data-link="panel" data-link-label-active="Panel öffnen" href="index.html#verfuegbar">Panel-Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="legal-page" aria-labelledby="legal-title">
+      <div class="container">
+        <div class="legal-shell">
+          <p class="kicker">Rechtliches</p>
+          <h1 id="legal-title">Allgemeine Geschäfts&shy;bedingungen</h1>
+          <p class="legal-intro">Diese AGB sollen künftig für die Nutzung von VxPanel und der dazugehörigen Leistungen gelten. Sie beschreiben, wie Verträge zustande kommen, welche Leistungen es geben soll und welche Rechte und Pflichten beide Seiten haben.</p>
+          <p class="legal-meta"><span>Entwurf</span><span>Stand: Dezember 2026</span></p>
+
+          <div class="legal-draft" role="note" aria-label="Hinweis zum Entwurfsstand">
+            <span class="legal-draft-icon" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
+            <div>
+              <strong>Entwurf – vor dem Livegang rechtlich prüfen lassen</strong>
+              <p>Dies ist ein unverbindlicher Entwurf (Stand: Dezember 2026), keine Rechtsberatung. Die AGB gelten erst mit dem Start des Panels in der dann veröffentlichten Fassung. Vor dem Livegang sollten sie durch eine Rechtsanwältin, einen Rechtsanwalt oder eine Verbraucherzentrale geprüft und an die tatsächlichen Preise, Laufzeiten und Zahlungsarten angepasst werden.</p>
+            </div>
+          </div>
+
+          <nav class="legal-toc" aria-labelledby="toc-title">
+            <h2 id="toc-title">Inhalt</h2>
+            <ol>
+              <li><a href="#geltungsbereich">Geltungsbereich</a></li>
+              <li><a href="#vertragsschluss">Vertragsschluss</a></li>
+              <li><a href="#leistungen">Leistungen</a></li>
+              <li><a href="#preise">Preise und Zahlung</a></li>
+              <li><a href="#laufzeit">Laufzeit und Kündigung</a></li>
+              <li><a href="#verfuegbarkeit">Verfügbarkeit und Wartung</a></li>
+              <li><a href="#pflichten">Pflichten und Inhalte des Kunden</a></li>
+              <li><a href="#haftung">Haftung und Haftungsbegrenzung</a></li>
+              <li><a href="#widerruf">Widerrufshinweis für Verbraucher</a></li>
+              <li><a href="#aenderungen">Änderungen der AGB</a></li>
+              <li><a href="#schluss">Schlussbestimmungen</a></li>
+            </ol>
+          </nav>
+
+          <div class="legal-content">
+            <section class="legal-block" id="geltungsbereich" aria-labelledby="geltungsbereich-title">
+              <h2 id="geltungsbereich-title">1. Geltungsbereich</h2>
+              <p>Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge zwischen Andrew Bressel (nachfolgend „Anbieter“), Hauptstraße 68, 29559 Wieren, Deutschland, E-Mail <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>, und den Kundinnen und Kunden (nachfolgend „Kunde“) über die Nutzung von VxPanel.</p>
+              <p>VxPanel ist ein Panel zur Verwaltung von Gameservern und Anwendungen. Auf Wunsch sollen Leistungen im Bereich VPS und Rootserver hinzukommen.</p>
+              <p>Die AGB gelten für Verbraucher im Sinne des § 13 BGB und für Unternehmer im Sinne des § 14 BGB. Verbraucher sind natürliche Personen, die ein Rechtsgeschäft zu überwiegend weder gewerblichen noch selbstständigen beruflichen Zwecken abschließen. Unternehmer sind natürliche oder juristische Personen oder rechtsfähige Personengesellschaften, die bei Abschluss eines Rechtsgeschäfts in Ausübung einer gewerblichen oder selbstständigen beruflichen Tätigkeit handeln.</p>
+              <p>Entgegenstehende oder abweichende Bedingungen des Kunden werden nicht Vertragsbestandteil, es sei denn, der Anbieter stimmt ihnen ausdrücklich schriftlich zu.</p>
+            </section>
+
+            <section class="legal-block" id="vertragsschluss" aria-labelledby="vertragsschluss-title">
+              <h2 id="vertragsschluss-title">2. Vertragsschluss</h2>
+              <p>Das Panel und die damit verbundenen Leistungen sind derzeit noch nicht verfügbar („Bald verfügbar“). Die Website stellt kein bindendes Angebot dar. Angaben zu Spielen, Konfigurationen und Preisen auf der Website sind Beispiele oder Platzhalter, solange sie nicht ausdrücklich als verbindlich gekennzeichnet sind.</p>
+              <p>Sobald das Panel verfügbar ist, kann der Kunde Leistungen im Panel auswählen und bestellen. Der Vertrag kommt mit der ausdrücklichen Bestätigung der Bestellung durch den Anbieter zustande, zum Beispiel per E-Mail oder direkt im Panel. Der Vertragstext wird beim Anbieter gespeichert und dem Kunden in der Bestätigung zugänglich gemacht.</p>
+              <p>Der Vertragsschluss steht unter dem Vorbehalt der Verfügbarkeit der jeweiligen Leistung. Wird eine Leistung nicht verfügbar sein, teilt der Anbieter dies unverzüglich mit und erstattet bereits geleistete Zahlungen zurück.</p>
+            </section>
+
+            <section class="legal-block" id="leistungen" aria-labelledby="leistungen-title">
+              <h2 id="leistungen-title">3. Leistungen</h2>
+              <p>Der Anbieter stellt dem Kunden das Panel VxPanel zur Verfügung. Je nach gebuchter Leistung umfasst das insbesondere:</p>
+              <ul>
+                <li>die Verwaltung von Gameservern, etwa Starten, Stoppen und Neustarten,</li>
+                <li>Mods und Plugins, Backups, Konsole und Dateien,</li>
+                <li>Nutzerkonten und Rollen mit abgestuften Rechten,</li>
+                <li>Status- und Auslastungsanzeigen,</li>
+                <li>auf Wunsch VPS- und Rootserver-Leistungen.</li>
+              </ul>
+              <p>Art und Umfang der jeweils gebuchten Leistung ergeben sich aus der Leistungsbeschreibung im Panel und aus der Bestellbestätigung. VPS- und Rootserver-Leistungen sind optionale Erweiterungen. Sie sind keine Voraussetzung, um Gameserver über das Panel zu verwalten.</p>
+              <p>Die auf der Website gezeigte Panel-Oberfläche mit ihren Zahlen, Servernamen und Abläufen ist eine Demo-Vorschau mit Beispieldaten. Sie zeigt nicht das fertige Panel und begründet keinen Anspruch auf eine bestimmte Gestaltung oder einen bestimmten Funktionsumfang.</p>
+              <p>Der Anbieter entwickelt das Panel fortlaufend weiter. Funktionen können sich ändern, solange der vereinbarte Kernumfang erhalten bleibt und der Kunde dadurch nicht unangemessen benachteiligt wird.</p>
+            </section>
+
+            <section class="legal-block" id="preise" aria-labelledby="preise-title">
+              <h2 id="preise-title">4. Preise und Zahlung</h2>
+              <p>Die Preise ergeben sich aus der Preisliste im Panel zum Zeitpunkt der Bestellung. Auf der Website genannte Preisangaben sind Platzhalter („Preis folgt“), solange dort keine Preise genannt sind.</p>
+              <p>Für Verbraucher gelten die im Panel genannten Endpreise einschließlich der gesetzlichen Umsatzsteuer. Für Unternehmer gelten die dort genannten Nettopreise zuzüglich der gesetzlichen Umsatzsteuer.</p>
+              <p>Die Abrechnung erfolgt im Voraus für den jeweiligen Abrechnungszeitraum. Die verfügbaren Zahlungsarten werden im Panel vor der Bestellung angezeigt. Gerät der Kunde mit einer fälligen Zahlung in Verzug, gelten die gesetzlichen Vorschriften (§§ 286, 288 BGB). Der Anbieter kann die Leistung nach erfolgloser Mahnung vorübergehend sperren. Weitergehende Rechte bleiben unberührt.</p>
+            </section>
+
+            <section class="legal-block" id="laufzeit" aria-labelledby="laufzeit-title">
+              <h2 id="laufzeit-title">5. Laufzeit und Kündigung</h2>
+              <p>Die Laufzeit des Vertrags ergibt sich aus der Bestellung. Sie beginnt mit der Bereitstellung der Leistung und verlängert sich nur dann automatisch, wenn dies in der Bestellung ausdrücklich angegeben ist.</p>
+              <p>Der Kunde kann den Vertrag über die im Panel vorgesehene Funktion oder per E-Mail an <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a> kündigen. Die Kündigungsfrist ergibt sich aus der Bestellung. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt für beide Seiten unberührt.</p>
+              <p>Nach Ende des Vertrags kann der Anbieter die beim Kunden liegenden Daten löschen. Der Kunde kann vorher eine Sicherung (Backup) seiner Inhalte erstellen. Gesetzliche Aufbewahrungspflichten bleiben unberührt.</p>
+            </section>
+
+            <section class="legal-block" id="verfuegbarkeit" aria-labelledby="verfuegbarkeit-title">
+              <h2 id="verfuegbarkeit-title">6. Verfügbarkeit und Wartung</h2>
+              <p>Der Anbieter bemüht sich um eine hohe Verfügbarkeit der Dienste. Eine bestimmte Verfügbarkeit (etwa eine bestimmte Prozentzahl) wird nicht garantiert, solange sie nicht ausdrücklich in der Leistungsbeschreibung zugesagt ist.</p>
+              <p>Geplante Wartungsarbeiten werden, wenn möglich, vorher angekündigt und in Zeiten mit geringer Nutzung gelegt. Von der Verfügbarkeit ausgenommen sind Ausfälle, die der Anbieter nicht zu vertreten hat, zum Beispiel höhere Gewalt, Störungen von Netzen, Angriffe Dritter oder Ausfälle von Rechenzentren und Vorleistern.</p>
