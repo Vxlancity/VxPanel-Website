@@ -1,0 +1,920 @@
+/* ---------- Animationen ---------- */
+
+@keyframes softPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bootLine {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes paneIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes areaIn {
+  to { opacity: 1; }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes faqIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Responsive: große Tablets ---------- */
+
+@media (max-width: 1080px) {
+  .float-card--cpu {
+    right: -1%;
+    width: 148px;
+  }
+
+  .float-card--backup {
+    left: -1%;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .feature-card {
+    grid-column: span 4;
+  }
+
+  .feature-card--lg,
+  .feature-card--md {
+    grid-column: span 6;
+  }
+
+  .feature-card--lg:last-child {
+    grid-column: span 12;
+  }
+}
+
+/* ---------- Responsive: Navigation & Hero ---------- */
+
+@media (max-width: 960px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .primary-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 14px 24px 24px;
+    border-bottom: 1px solid var(--line);
+    background: #04090f;
+    box-shadow: 0 28px 44px -24px rgba(0, 0, 0, 0.9);
+  }
+
+  .site-header.nav-open {
+    background: #04090f;
+  }
+
+  .site-header.nav-open .primary-nav {
+    display: flex;
+  }
+
+  .primary-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .primary-nav ul a {
+    display: block;
+    padding: 13px 4px;
+    border-bottom: 1px solid rgba(128, 204, 242, 0.1);
+    font-size: 1rem;
+  }
+
+  .primary-nav ul a::after {
+    display: none;
+  }
+
+  .nav-cta {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .hero-copy {
+    max-width: 680px;
+  }
+
+  .hero-visual {
+    min-height: 440px;
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 8vw, 4.4rem);
+  }
+
+  .feature-card,
+  .feature-card--lg,
+  .feature-card--md,
+  .feature-card--lg:last-child {
+    grid-column: span 6;
+  }
+
+  .feature-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .infra-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .infra-copy {
+    max-width: 640px;
+  }
+
+  .access-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .access-copy {
+    max-width: 640px;
+  }
+
+  .faq-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .faq-intro {
+    position: static;
+    max-width: 620px;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 0.8fr);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .section-head--split {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+  }
+
+  .section-aside {
+    max-width: 640px;
+  }
+
+  .action-panel-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+
+  .action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel-app {
+    grid-template-columns: 188px minmax(0, 1fr);
+  }
+
+  .panel-main {
+    padding: 22px 20px 24px;
+  }
+
+  .overview-lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .file-demo {
+    grid-template-columns: 148px minmax(0, 1fr);
+  }
+
+  .file-head,
+  .file-row {
+    grid-template-columns: minmax(0, 1fr) 78px;
+  }
+
+  .file-head span:nth-child(2),
+  .file-type {
+    display: none;
+  }
+}
+
+/* ---------- Responsive: Panel & Karten ---------- */
+
+@media (max-width: 760px) {
+  .panel-app {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .panel-side {
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .side-label,
+  .side-foot {
+    display: none;
+  }
+
+  .side-list {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .side-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .side-server {
+    flex: 0 0 auto;
+    padding: 8px 11px;
+  }
+
+  .side-server small {
+    display: none;
+  }
+
+  .panel-topline {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .panel-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .panel-tab {
+    padding: 0 8px;
+    font-size: 0.79rem;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .metric-card {
+    padding: 12px 11px;
+  }
+
+  .metric-value {
+    font-size: 1.32rem;
+  }
+
+  .metric-value small {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.66rem;
+  }
+
+  .metric-meta {
+    font-size: 0.58rem;
+  }
+
+  .file-demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .file-tree {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(128, 204, 242, 0.1);
+  }
+
+  .tree-label {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .tree-item--file {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 7px;
+  }
+
+  .section--infra .infra-grid {
+    gap: 34px;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .game-tile {
+    min-height: 108px;
+    padding: 11px;
+  }
+
+  .game-body {
+    padding: 10px 5px 0;
+  }
+
+  .game-name {
+    font-size: 0.9rem;
+  }
+
+  .game-detail {
+    font-size: 0.74rem;
+  }
+
+  .game-card--more {
+    padding: 14px 16px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 24px;
+  }
+}
+
+/* ---------- Responsive: kleine Tablets & Handys ---------- */
+
+@media (max-width: 620px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .topbar {
+    font-size: 0.65rem;
+  }
+
+  .topbar-long {
+    display: none;
+  }
+
+  .topbar-short {
+    display: inline;
+  }
+
+  .header-inner {
+    min-height: 64px;
+  }
+
+  :root {
+    --header-h: 64px;
+  }
+
+  .primary-nav {
+    padding-inline: 16px;
+  }
+
+  .hero {
+    padding-top: 38px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 10.8vw, 3.4rem);
+    margin-bottom: 20px;
+  }
+
+  .hero-actions {
+    margin-top: 26px;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .hero-points {
+    gap: 9px 16px;
+    font-size: 0.82rem;
+  }
+
+  .hero-visual {
+    min-height: 380px;
+  }
+
+  .visual-ring--outer {
+    width: 104%;
+  }
+
+  .terminal {
+    transform: none;
+    max-width: 430px;
+  }
+
+  .terminal-body {
+    padding: 18px 15px 20px;
+    font-size: 0.67rem;
+  }
+
+  .float-card--cpu {
+    top: -3%;
+    right: 0;
+    width: 132px;
+    padding: 10px 11px;
+  }
+
+  .float-card--cpu strong {
+    font-size: 1.3rem;
+  }
+
+  .float-card--backup {
+    bottom: -2%;
+    left: 0;
+    padding: 9px 11px 9px 9px;
+  }
+
+  .float-icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .float-card--backup strong {
+    font-size: 0.73rem;
+  }
+
+  .float-card--backup small {
+    font-size: 0.62rem;
+  }
+
+  .ticker {
+    padding: 12px 0;
+  }
+
+  .ticker-group {
+    gap: 22px;
+    padding-right: 22px;
+    font-size: 0.64rem;
+  }
+
+  .section {
+    padding: 66px 0;
+  }
+
+  .lead {
+    font-size: 0.97rem;
+  }
+
+  .feature-card,
+  .feature-card--lg,
+  .feature-card--md,
+  .feature-card--lg:last-child,
+  .feature-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .feature-card {
+    padding: 21px 19px;
+  }
+
+  .status-meters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .status-meters .meter-row {
+    grid-template-columns: 38px minmax(0, 1fr) 42px;
+  }
+
+  .status-meters .meter-row em {
+    grid-column: 3;
+    text-align: right;
+  }
+
+  .panel-chrome {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+
+  .panel-address {
+    justify-content: flex-start;
+    padding: 4px 8px;
+    font-size: 0.6rem;
+  }
+
+  .panel-chrome .demo-tag {
+    font-size: 0.55rem;
+    padding: 3px 6px;
+  }
+
+  .panel-main {
+    padding: 18px 14px 20px;
+  }
+
+  .panel-topline h3 {
+    font-size: 1.35rem;
+  }
+
+  .panel-tab {
+    min-height: 40px;
+    font-size: 0.76rem;
+  }
+
+  .demo-banner {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .demo-banner-copy {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .mock-actions {
+    width: 100%;
+  }
+
+  .mock-actions .mock-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .metric-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metric-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 12px 13px;
+  }
+
+  .metric-label {
+    margin-bottom: 0;
+  }
+
+  .metric-value {
+    grid-row: span 2;
+    margin-bottom: 0;
+    text-align: right;
+  }
+
+  .metric-value small {
+    display: inline;
+    margin-top: 0;
+  }
+
+  .metric-card .meter {
+    grid-column: 1 / -1;
+  }
+
+  .metric-meta {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .chart-card,
+  .feed-card {
+    padding: 13px;
+  }
+
+  .chart-svg {
+    height: 104px;
+  }
+
+  .console-body {
+    min-height: 0;
+    padding: 13px;
+    font-size: 0.64rem;
+  }
+
+  .console-head {
+    padding: 10px 12px;
+  }
+
+  .console-title {
+    font-size: 0.64rem;
+  }
+
+  .console-input {
+    padding: 9px 12px;
+    font-size: 0.65rem;
+  }
+
+  .backup-item {
+    flex-wrap: wrap;
+    gap: 9px 10px;
+    padding: 12px;
+  }
+
+  .backup-info {
+    flex-basis: calc(100% - 48px);
+  }
+
+  .state-pill {
+    margin-left: 44px;
+  }
+
+  .mock-icon-btn {
+    margin-left: auto;
+  }
+
+  .file-list {
+    padding: 6px 10px 8px;
+  }
+
+  .file-head,
+  .file-row {
+    grid-template-columns: minmax(0, 1fr) 68px;
+    gap: 6px;
+  }
+
+  .file-action {
+    padding: 4px 7px;
+    font-size: 0.62rem;
+  }
+
+  .panel-disclaimer {
+    font-size: 0.74rem;
+  }
+
+  .infra-copy h2,
+  .section-head h2,
+  .faq-intro h2 {
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
+  }
+
+  .infra-visual {
+    padding: 15px;
+  }
+
+  .vps-card {
+    padding: 15px;
+  }
+
+  .vps-title-row h3 {
+    font-size: 1.04rem;
+  }
+
+  .action-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .action-panel {
+    padding: 20px 16px;
+  }
+
+  .access-shell {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .access-copy h2 {
+    font-size: clamp(2.5rem, 13vw, 3.5rem);
+  }
+
+  .access-card {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 14px;
+  }
+
+  .access-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .access-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .faq-list summary {
+    padding: 18px 42px 18px 2px;
+    font-size: 0.97rem;
+  }
+
+  .faq-list details p {
+    padding-right: 8px;
+    font-size: 0.9rem;
+  }
+
+  .site-footer {
+    padding-top: 48px;
+  }
+
+  .footer-grid {
+    padding-bottom: 34px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-bottom: 22px;
+  }
+
+  .watermark {
+    align-self: flex-start;
+  }
+
+  .legal-placeholder {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .legal-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .float-card--backup {
+    left: 0;
+    bottom: 0;
+  }
+
+  .float-card--cpu {
+    top: -4%;
+  }
+
+  .status-pill {
+    font-size: 0.62rem;
+  }
+
+  .role-badge {
+    min-width: 56px;
+  }
+
+  .games-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-btn {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 0.79rem;
+  }
+
+  .game-tile {
+    min-height: 96px;
+    padding: 9px;
+  }
+
+  .game-glyph {
+    font-size: 1.65rem;
+  }
+
+  .game-tag {
+    top: 6px;
+    right: 6px;
+    padding: 2px 4px;
+    font-size: 0.5rem;
+  }
+
+  .game-name {
+    font-size: 0.85rem;
+  }
+
+  .game-detail {
+    font-size: 0.7rem;
+  }
+
+  .game-card--more {
+    align-items: flex-start;
+    padding: 13px 14px;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}
+
+/* ---------- Reduzierte Bewegung & Druck ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .terminal {
+    transform: none !important;
+  }
+
+  .ticker-track {
+    animation: none !important;
+  }
+
+  .ticker {
+    overflow-x: auto;
+  }
+
+  .float-card,
+  .status-dot--amber,
+  .visual-ring--outer,
+  .caret {
+    animation: none !important;
+  }
+
+  .caret {
+    opacity: 1;
+  }
+
+  .chart-svg .chart-line {
+    stroke-dashoffset: 0;
+  }
+
+  .chart-svg .chart-area {
+    opacity: 1;
+  }
+}
+
+@media print {
+  .topbar,
+  .site-header,
+  .ticker,
+  .hero-visual,
+  .access-list,
+  .action-panel,
+  .site-footer .footer-grid,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .section {
+    padding: 24px 0;
+  }
+}
