@@ -11,6 +11,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/features.css">
   <link rel="stylesheet" href="assets/css/panel.css">
@@ -40,7 +42,6 @@
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/></symbol>
     <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 9.5h8M8 13h5"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
     <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.4M20 4.5V11h-6.5"/></symbol>
@@ -302,24 +303,24 @@
           <div class="panel-app">
             <aside class="panel-side" aria-label="Beispielhafte Serverliste">
               <p class="side-label">Deine Server</p>
-              <div class="side-list">
-                <div class="side-server is-active">
+              <ul class="side-list">
+                <li class="side-server is-active">
                   <span class="status-dot status-dot--green" aria-hidden="true"></span>
                   <span><strong>survival-01</strong><small>Gameserver</small></span>
-                </div>
-                <div class="side-server">
+                </li>
+                <li class="side-server">
                   <span class="status-dot status-dot--green" aria-hidden="true"></span>
                   <span><strong>fivem-main</strong><small>Gameserver</small></span>
-                </div>
-                <div class="side-server">
+                </li>
+                <li class="side-server">
                   <span class="status-dot status-dot--amber" aria-hidden="true"></span>
                   <span><strong>rust-weekend</strong><small>Gameserver</small></span>
-                </div>
-                <div class="side-server">
+                </li>
+                <li class="side-server">
                   <span class="status-dot status-dot--cyan" aria-hidden="true"></span>
                   <span><strong>node-01</strong><small>VPS</small></span>
-                </div>
-              </div>
+                </li>
+              </ul>
               <div class="side-foot" aria-hidden="true">
                 <span class="side-foot-row"><svg class="icon"><use href="#i-activity"/></svg> Systemstatus</span>
                 <span class="side-foot-row"><svg class="icon"><use href="#i-shield"/></svg> Team &amp; Rechte</span>
@@ -404,7 +405,7 @@
                     <span class="console-title"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Konsole · survival-01</span>
                     <span class="demo-inline">Demo-Ausgabe</span>
                   </div>
-                  <div class="console-body" aria-label="Beispielhafte Konsolenausgabe">
+                  <div class="console-body" role="group" aria-label="Beispielhafte Konsolenausgabe">
                     <p><span class="con-time">21:04:10</span> <span class="con-info">INFO</span> Server wird gestartet …</p>
                     <p><span class="con-time">21:04:11</span> <span class="con-info">INFO</span> Welt <span class="con-str">"survival-01"</span> geladen</p>
                     <p><span class="con-time">21:04:12</span> <span class="con-info">INFO</span> Konfiguration übernommen</p>
@@ -428,33 +429,33 @@
                   <div><strong>Backup-Übersicht</strong><span>Beispieleinträge · Demo</span></div>
                   <span class="mock-btn mock-btn--primary" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg> Backup starten</span>
                 </div>
-                <div class="backup-table" role="list" aria-label="Beispielhafte Backup-Einträge">
-                  <div class="backup-item" role="listitem">
+                <ul class="backup-table" aria-label="Beispielhafte Backup-Einträge">
+                  <li class="backup-item">
                     <span class="backup-file" aria-hidden="true"><svg class="icon"><use href="#i-archive"/></svg></span>
                     <span class="backup-info"><strong>Welt-Backup</strong><small>Automatisch · täglich</small></span>
                     <span class="state-pill state-pill--green">Gesichert</span>
                     <span class="mock-icon-btn" aria-hidden="true"><svg class="icon"><use href="#i-restart"/></svg></span>
-                  </div>
-                  <div class="backup-item" role="listitem">
+                  </li>
+                  <li class="backup-item">
                     <span class="backup-file" aria-hidden="true"><svg class="icon"><use href="#i-archive"/></svg></span>
                     <span class="backup-info"><strong>Vor dem Update</strong><small>Manuell · letzter Stand</small></span>
                     <span class="state-pill state-pill--green">Gesichert</span>
                     <span class="mock-icon-btn" aria-hidden="true"><svg class="icon"><use href="#i-restart"/></svg></span>
-                  </div>
-                  <div class="backup-item" role="listitem">
+                  </li>
+                  <li class="backup-item">
                     <span class="backup-file" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
                     <span class="backup-info"><strong>Wöchentlich</strong><small>Automatisch · geplant</small></span>
                     <span class="state-pill state-pill--amber">Geplant</span>
                     <span class="mock-icon-btn" aria-hidden="true"><svg class="icon"><use href="#i-edit"/></svg></span>
-                  </div>
-                </div>
+                  </li>
+                </ul>
                 <p class="pane-caption">Backups laufen automatisch oder auf Knopfdruck. Alte Stände lassen sich gezielt wiederherstellen.</p>
               </section>
 
               <!-- Dateien -->
               <section class="panel-pane" id="pane-files" role="tabpanel" aria-labelledby="tab-files" tabindex="0" hidden>
                 <div class="file-demo">
-                  <div class="file-tree" aria-label="Beispielhafter Ordnerbaum">
+                  <div class="file-tree" role="group" aria-label="Beispielhafter Ordnerbaum">
                     <span class="tree-label">server/</span>
                     <span class="tree-item is-active" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> config</span>
                     <span class="tree-item"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> data</span>
@@ -462,7 +463,7 @@
                     <span class="tree-item"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> backups</span>
                     <span class="tree-item tree-item--file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> start.sh</span>
                   </div>
-                  <div class="file-list" aria-label="Beispielhafte Dateien">
+                  <div class="file-list" role="group" aria-label="Beispielhafte Dateien">
                     <div class="file-head" aria-hidden="true"><span>Name</span><span>Typ</span><span>Aktion</span></div>
                     <div class="file-row">
                       <span class="file-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><strong>server.properties</strong></span>
@@ -700,6 +701,7 @@
         <ul>
           <li><a href="impressum.html">Impressum</a></li>
           <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="agb.html">AGB</a></li>
           <li><a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenz (Apache 2.0) <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>

@@ -3,10 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Datenschutz · VxPanel</title>
-  <meta name="description" content="Datenschutzerklärung der VxPanel-Website. Platzhalter – die Angaben werden vor dem Livegang ergänzt.">
+  <title>Datenschutzerklärung · VxPanel</title>
+  <meta name="description" content="Datenschutzerklärung der VxPanel-Website: Hoster und Server-Logfiles, lokale Schriften, keine Cookies, kein Tracking, Rechte der Besucher und Datensicherheit.">
   <meta name="theme-color" content="#04090f">
+  <meta property="og:title" content="Datenschutzerklärung · VxPanel">
+  <meta property="og:description" content="Wie die Website von VxPanel mit Daten umgeht: kein Tracking, keine Cookies, keine externen Schriften.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/features.css">
   <link rel="stylesheet" href="assets/css/panel.css">
@@ -20,8 +26,6 @@
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/></symbol>
   </svg>
 
   <!-- Watermark oben -->
@@ -61,22 +65,119 @@
       <div class="container">
         <div class="legal-shell">
           <p class="kicker">Rechtliches</p>
-          <h1 id="legal-title">Datenschutz</h1>
-          <p class="legal-intro">Hier entsteht die Datenschutzerklärung für die VxPanel-Website. Die Seite ist bis zum Livegang bewusst leer.</p>
+          <h1 id="legal-title">Datenschutz&shy;erklärung</h1>
+          <p class="legal-intro">Diese Website ist bewusst schlank gebaut: keine Anmeldung, keine Formulare, keine Analyse, keine Werbung, keine Cookies und keine externen Schriften oder Karten. Hier steht, welche Daten trotzdem anfallen können und welche Rechte du hast.</p>
+          <p class="legal-meta"><span>Stand: Dezember 2026</span></p>
 
-          <!-- Platzhalter: Vor dem Livegang durch die vollständige Datenschutzerklärung ersetzen. -->
-          <div class="legal-placeholder">
-            <span class="legal-placeholder-icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
-            <div>
-              <h2>Inhalt folgt</h2>
-              <p>Vxlancity ergänzt hier vor der Veröffentlichung eine vollständige Datenschutzerklärung. Sobald Hosting, Login oder Discord dazukommen, müssen die Angaben zu den dann verarbeiteten Daten entsprechend erweitert werden.</p>
-            </div>
+          <nav class="legal-toc" aria-labelledby="toc-title">
+            <h2 id="toc-title">Inhalt</h2>
+            <ol>
+              <li><a href="#verantwortlicher">Verantwortlicher</a></li>
+              <li><a href="#hosting">Hosting und Server-Logfiles</a></li>
+              <li><a href="#drittland">Übermittlung in ein Drittland</a></li>
+              <li><a href="#schriften">Schriften und externe Inhalte</a></li>
+              <li><a href="#cookies">Cookies und Tracking</a></li>
+              <li><a href="#kontakt">E-Mail-Kontakt</a></li>
+              <li><a href="#links">Externe Links</a></li>
+              <li><a href="#rechte">Deine Rechte</a></li>
+              <li><a href="#dauer">Speicherdauer</a></li>
+              <li><a href="#sicherheit">Datensicherheit (SSL/HTTPS)</a></li>
+            </ol>
+          </nav>
+
+          <div class="legal-content">
+            <section class="legal-block" id="verantwortlicher" aria-labelledby="verantwortlicher-title">
+              <h2 id="verantwortlicher-title">1. Verantwortlicher</h2>
+              <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+              <div class="legal-contact">
+                <strong>Andrew Bressel</strong>
+                <span>Hauptstraße 68</span>
+                <span>29559 Wieren</span>
+                <span>Deutschland</span>
+                <span>E-Mail: <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a></span>
+              </div>
+              <p>Ein Datenschutzbeauftragter ist nicht bestellt, weil die Voraussetzungen dafür nicht vorliegen.</p>
+            </section>
+
+            <section class="legal-block" id="hosting" aria-labelledby="hosting-title">
+              <h2 id="hosting-title">2. Hosting und Server-Logfiles</h2>
+              <p>Diese Website ist derzeit noch nicht öffentlich freigeschaltet. Für den Betrieb ist die Bereitstellung als statische Seite über <strong>GitHub Pages</strong> vorgesehen. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (nachfolgend „GitHub“). GitHub ist ein Unternehmen der Microsoft-Gruppe.</p>
+              <p>Wird die Website stattdessen über Netlify (Netlify, Inc., 44 Montgomery Street, Suite 300, San Francisco, CA 94104, USA) oder Vercel (Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA) veröffentlicht, ist der jeweilige Anbieter Hoster im Sinne dieser Erklärung. Diese Erklärung wird dann vor der Veröffentlichung entsprechend angepasst.</p>
+              <p>Beim Aufruf einer Seite verarbeitet der Hoster technisch notwendige Daten, die dein Browser übermittelt. Dazu gehören in der Regel:</p>
+              <ul>
+                <li>deine IP-Adresse,</li>
+                <li>Datum und Uhrzeit des Zugriffs,</li>
+                <li>die aufgerufene Adresse und die übertragene Datenmenge,</li>
+                <li>die zuvor besuchte Seite (Referrer), sofern dein Browser sie sendet,</li>
+                <li>Browsertyp, Betriebssystem und Anfragestatus.</li>
+              </ul>
+              <p>Diese Daten werden in Server-Logfiles verarbeitet. Zweck ist die Auslieferung der Website, die Sicherstellung eines stabilen und sicheren Betriebs sowie die Aufklärung und Abwehr von Angriffen und Missbrauch. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der technisch sicheren und zuverlässigen Bereitstellung der Website.</p>
+              <p>Die Logfiles werden nicht mit anderen Datenquellen zusammengeführt und nicht zur Identifizierung einzelner Personen genutzt. Sie werden nur so lange gespeichert, wie es für die Bereitstellung und Sicherheit erforderlich ist; die genauen Fristen legt der jeweilige Hoster in seinen Datenschutzbestimmungen fest.</p>
+              <p>Mit dem Hoster ist eine Vereinbarung zur Auftragsverarbeitung nach Art. 28 DSGVO abzuschließen. GitHub stellt dafür sein Data Processing Addendum (GitHub-DPA) bereit.</p>
+            </section>
+
+            <section class="legal-block" id="drittland" aria-labelledby="drittland-title">
+              <h2 id="drittland-title">3. Übermittlung in ein Drittland</h2>
+              <p>GitHub, Netlify und Vercel haben ihren Sitz in den USA. Eine Übermittlung von Daten in die USA ist daher möglich. Für GitHub als Anbieter aus der Microsoft-Gruppe bestehen hierfür die Standardvertragsklauseln der EU-Kommission auf Grundlage des GitHub Data Processing Addendums. Weitere Informationen findest du in der Datenschutzerklärung von GitHub unter <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">docs.github.com</a>.</p>
+            </section>
+
+            <section class="legal-block" id="schriften" aria-labelledby="schriften-title">
+              <h2 id="schriften-title">4. Schriften und externe Inhalte</h2>
+              <p>Diese Website lädt keine externen Ressourcen. Es gibt keine Google Fonts, keine Content Delivery Networks (CDNs), keine Karten-Dienste, keine Social-Media-Einbettungen und keine sonstigen Skripte Dritter.</p>
+              <p>Als Schriften werden ausschließlich Schriften verwendet, die auf deinem Gerät vorhanden sind (Systemschriften). Schriften, Symbole und Bilder liegen als lokale Dateien auf demselben Server wie die Website und werden von dort geladen. Dadurch entsteht keine Verbindung zu Servern Dritter.</p>
+            </section>
+
+            <section class="legal-block" id="cookies" aria-labelledby="cookies-title">
+              <h2 id="cookies-title">5. Cookies und Tracking</h2>
+              <p>Diese Website setzt keine Cookies. Es werden keine Analyse- oder Marketing-Cookies, keine Pixel, kein Local Storage und keine ähnlichen Wiedererkennungstechniken verwendet. Deshalb gibt es auch keinen Cookie-Banner: Es gibt nichts, dem du zustimmen oder das du ablehnen müsstest.</p>
+              <p>Es findet keine Reichweitenmessung und kein Profiling statt. Dein Nutzungsverhalten wird nicht ausgewertet. Es gibt keine Anmeldung, keine Benutzerkonten und keine Eingabeformulare auf dieser Website.</p>
+            </section>
+
+            <section class="legal-block" id="kontakt" aria-labelledby="kontakt-title">
+              <h2 id="kontakt-title">6. E-Mail-Kontakt</h2>
+              <p>Wenn du uns per E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse, den Inhalt deiner Nachricht und die von dir darin mitgeteilten Angaben, um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um einen Vertrag oder die Anbahnung eines Vertrags geht, im Übrigen Art. 6 Abs. 1 lit. f DSGVO auf Grundlage unseres Interesses an der Beantwortung von Anfragen.</p>
+              <p>Das E-Mail-Postfach wird bei Google bereitgestellt (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei können deine E-Mail-Daten auch in den USA verarbeitet werden; Google stützt sich hierfür auf die Standardvertragsklauseln der EU-Kommission. Weitere Informationen findest du in der Datenschutzerklärung von Google unter <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">policies.google.com</a>.</p>
+              <p>Wir löschen deine Anfrage, sobald sie erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Schließe daraus keine Fristen für Verträge, die erst mit dem Panel entstehen; dafür gelten die dann geltenden Bestimmungen.</p>
+            </section>
+
+            <section class="legal-block" id="links" aria-labelledby="links-title">
+              <h2 id="links-title">7. Externe Links</h2>
+              <p>Die Website enthält Links zu externen Angeboten, zum Beispiel zu GitHub und später möglicherweise zu einem Discord-Server. Solange du solche Links nicht anklickst, werden keine Daten an diese Anbieter übertragen. Erst mit dem Klick rufst du die Seite des jeweiligen Anbieters auf; dort gelten dessen Datenschutzbestimmungen. Externe Links öffnen sich in einem neuen Tab.</p>
+            </section>
+
+            <section class="legal-block" id="rechte" aria-labelledby="rechte-title">
+              <h2 id="rechte-title">8. Deine Rechte</h2>
+              <p>Du hast gegenüber uns folgende Rechte hinsichtlich der dich betreffenden personenbezogenen Daten:</p>
+              <ul>
+                <li><strong>Auskunft</strong> (Art. 15 DSGVO): Du kannst erfahren, welche Daten wir über dich verarbeiten.</li>
+                <li><strong>Berichtigung</strong> (Art. 16 DSGVO): Du kannst unrichtige Daten korrigieren lassen.</li>
+                <li><strong>Löschung</strong> (Art. 17 DSGVO): Du kannst die Löschung deiner Daten verlangen, wenn die gesetzlichen Voraussetzungen vorliegen.</li>
+                <li><strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO).</li>
+                <li><strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO): Du kannst Daten, die du uns bereitgestellt hast, in einem gängigen Format erhalten.</li>
+                <li><strong>Widerspruch</strong> (Art. 21 DSGVO): Du kannst der Verarbeitung widersprechen, die auf einem berechtigten Interesse beruht (Art. 6 Abs. 1 lit. f DSGVO). Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen.</li>
+                <li><strong>Widerruf einer Einwilligung</strong> (Art. 7 Abs. 3 DSGVO): Eine erteilte Einwilligung kannst du jederzeit widerrufen. Die Rechtmäßigkeit der Verarbeitung bis zum Widerruf bleibt unberührt.</li>
+                <li><strong>Beschwerde bei einer Aufsichtsbehörde</strong> (Art. 77 DSGVO): Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat deines Aufenthaltsorts, deines Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes. Für uns ist die Landesbeauftragte für den Datenschutz Niedersachsen zuständig.</li>
+              </ul>
+              <p>Zur Ausübung deiner Rechte genügt eine E-Mail an <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>. Eine automatisierte Entscheidungsfindung oder ein Profiling nach Art. 22 DSGVO findet nicht statt.</p>
+            </section>
+
+            <section class="legal-block" id="dauer" aria-labelledby="dauer-title">
+              <h2 id="dauer-title">9. Speicherdauer</h2>
+              <p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen. Server-Logfiles beim Hoster werden nach den dort geltenden Fristen gelöscht. E-Mail-Anfragen löschen wir nach Erledigung, soweit keine gesetzlichen Pflichten entgegenstehen.</p>
+            </section>
+
+            <section class="legal-block" id="sicherheit" aria-labelledby="sicherheit-title">
+              <h2 id="sicherheit-title">10. Datensicherheit (SSL/HTTPS)</h2>
+              <p>Diese Website wird über HTTPS ausgeliefert. Die Verbindung zwischen deinem Browser und dem Server ist dadurch verschlüsselt, sodass Dritte die übertragenen Daten nicht ohne Weiteres mitlesen oder verändern können. Das erkennst du in der Regel am Schloss-Symbol in der Adressleiste deines Browsers.</p>
+              <p>Bei einer eigenen Domain oder einem eigenen Hoster muss das SSL-Zertifikat aktiviert und HTTPS erzwungen werden. Zusätzlich setzen die mitgelieferten Konfigurationen für Netlify und Vercel Sicherheitsheader (u. a. Content-Security-Policy, HSTS, X-Content-Type-Options) und Cache-Regeln. GitHub Pages erlaubt keine eigenen Header; dort gelten die Vorgaben von GitHub.</p>
+            </section>
           </div>
 
-          <div class="legal-actions">
-            <a class="btn btn-primary" href="index.html"><svg class="icon" aria-hidden="true" style="transform: rotate(180deg)"><use href="#i-arrow"/></svg> Zurück zur Startseite</a>
-            <a class="btn btn-ghost" href="impressum.html">Impressum ansehen</a>
-          </div>
+          <nav class="legal-back" aria-label="Weitere rechtliche Seiten">
+            <a href="index.html"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg> Zur Startseite</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="agb.html">AGB</a>
+          </nav>
         </div>
       </div>
     </section>
@@ -109,6 +210,7 @@
         <ul>
           <li><a href="impressum.html">Impressum</a></li>
           <li><a href="datenschutz.html" aria-current="page">Datenschutz</a></li>
+          <li><a href="agb.html">AGB</a></li>
           <li><a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenz (Apache 2.0) <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
