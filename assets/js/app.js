@@ -1,6 +1,6 @@
 /* ==========================================================================
    VxPanel – site logic
-   No dependencies. Navigation and scroll reveal.
+   No dependencies. Navigation, header state, scrollspy and scroll reveal.
    ========================================================================== */
 (function () {
   'use strict';
@@ -50,6 +50,47 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  /* ---------- Scrollspy: highlight the section in view (landing page) ---------- */
+
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('.primary-nav a[href^="#"]'));
+
+  if (spyLinks.length && 'IntersectionObserver' in window) {
+    var linkFor = {};
+
+    spyLinks.forEach(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      if (document.getElementById(id)) linkFor[id] = link;
+    });
+
+    var setActive = function (id) {
+      spyLinks.forEach(function (link) {
+        var on = link === linkFor[id];
+        link.classList.toggle('is-active', on);
+        if (on) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    var spyTargets = Object.keys(linkFor).map(function (id) {
+      return document.getElementById(id);
+    });
+    var hero = document.querySelector('.hero');
+    if (hero) spyTargets.push(hero);
+
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActive(entry.target.id || null);
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+
+    spyTargets.forEach(function (target) {
+      spy.observe(target);
+    });
+  }
+
   /* ---------- Scroll reveal ---------- */
 
   var revealElements = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
@@ -67,7 +108,7 @@
             revealObserver.unobserve(entry.target);
           }
         });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      }, { rootMargin: '0px 0px -7% 0px', threshold: 0.05 });
 
       revealElements.forEach(function (element) {
         revealObserver.observe(element);

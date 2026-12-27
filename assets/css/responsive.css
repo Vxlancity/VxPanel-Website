@@ -2,18 +2,25 @@
    VxPanel – responsive rules, reduced motion and print
    ========================================================================== */
 
-@media (max-width: 1000px) {
-  .hero-inner {
+@media (max-width: 1020px) {
+  .hero-body {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 36px;
   }
 
-  .hero h1 {
-    max-width: 16ch;
+  .pass {
+    justify-self: start;
+    max-width: 560px;
   }
 
-  .board {
-    max-width: 640px;
+  .bento .feat--people,
+  .bento .feat--teaser {
+    grid-column: span 12;
+  }
+
+  .feat--servers,
+  .feat--files {
+    grid-column: span 6;
   }
 
   .footer-grid {
@@ -21,14 +28,6 @@
   }
 
   .footer-brand {
-    grid-column: 1 / -1;
-  }
-
-  .feature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .feature-card--lead {
     grid-column: 1 / -1;
   }
 }
@@ -40,16 +39,16 @@
 
   .primary-nav {
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 10px);
     left: 0;
     right: 0;
     display: none;
     margin-left: 0;
-    padding: 8px;
+    padding: 10px;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
-    background: #101415;
-    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+    background: #0c110e;
+    box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.9);
   }
 
   .nav-open .primary-nav {
@@ -65,41 +64,30 @@
 
   .primary-nav a {
     height: 46px;
-    padding: 0 12px;
-    border-radius: var(--radius-sm);
+    padding: 0 14px;
+    border-radius: 12px;
     font-size: 0.95rem;
   }
 
-  .primary-nav a::after {
-    display: none;
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .primary-nav a:hover {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-
-  .section-head--split,
-  .license-grid,
-  .faq-grid,
   .install-grid {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
 
+  .roadmap-layout,
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .roadmap-intro,
   .faq-intro {
     position: static;
-  }
-
-  .roadmap-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .license-summary {
-    grid-template-columns: 1fr;
-  }
-
-  .install-grid {
-    gap: 36px;
   }
 }
 
@@ -114,58 +102,82 @@
   }
 
   .hero {
-    padding-top: calc(var(--header-h) + 44px);
+    padding-top: calc(var(--header-h) + 28px);
     padding-bottom: 64px;
   }
 
-  .hero-inner {
-    gap: 36px;
+  .hero-body {
+    gap: 32px;
+  }
+
+  .rail {
+    margin-bottom: 24px;
   }
 
   .section-head {
-    margin-bottom: 32px;
+    margin-bottom: 36px;
   }
 
-  .section-head--split {
-    gap: 14px;
+  .bento {
+    gap: 12px;
   }
 
-  .feature-grid {
+  .feat {
+    padding: 24px 20px;
+  }
+
+  .feat--servers,
+  .feat--files {
+    grid-column: span 12;
+  }
+
+  .soon-head {
+    padding: 14px 20px;
+  }
+
+  .soon-main {
+    padding: 26px 20px 24px;
+  }
+
+  .soon-meta {
     grid-template-columns: 1fr;
   }
 
-  .board-head,
-  .board-list li {
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
-  .board-foot {
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
-  .soon-body {
-    padding: 28px 18px 22px;
-  }
-
   .soon-meta > div {
-    padding: 12px 18px;
+    padding: 13px 20px 15px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .roadmap-col {
-    padding: 22px 18px 12px;
+  .soon-meta > div:last-child {
+    border-bottom: 0;
+  }
+
+  .license-points {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .license-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .rel--now {
+    padding: 22px 20px;
   }
 
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 24px;
-    padding: 48px 0 36px;
+    padding: 52px 0 36px;
   }
 
   .legal-page {
     padding-top: calc(var(--header-h) + 32px);
-    padding-bottom: 64px;
+    padding-bottom: 72px;
   }
 
   .legal-toc ol {
@@ -173,17 +185,35 @@
   }
 
   .license-summary {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
-  .license-summary li {
-    padding: 14px;
+  .license-text {
+    padding: 22px 18px;
+  }
+
+  .ticker-group li {
+    gap: 20px;
+    padding-right: 20px;
+    font-size: 0.9rem;
   }
 }
 
 @media (max-width: 560px) {
-  .license-summary {
-    grid-template-columns: 1fr;
+  .rail-note {
+    display: none;
+  }
+
+  .faq-answer {
+    padding-right: 20px;
+  }
+
+  .pass {
+    padding: 22px 20px 20px;
+  }
+
+  .soon-head {
+    flex-wrap: wrap;
   }
 
   .footer-grid {
@@ -196,29 +226,9 @@
     gap: 10px;
   }
 
-  .faq-answer {
-    padding-right: 0;
-  }
-
-  .license-text {
-    padding: 18px;
-  }
-
-  .board-list li {
-    gap: 10px;
-  }
-
-  .board-state {
-    font-size: 0.6rem;
-  }
-
-  .soon-meta > div {
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .soon-meta dd {
-    text-align: left;
+  .legal-back a:first-child {
+    height: 40px;
+    padding: 0 16px;
   }
 }
 
@@ -243,15 +253,15 @@
 
   .nav-soon {
     gap: 6px;
-    height: 32px;
-    padding: 0 9px;
-    font-size: 0.62rem;
+    height: 34px;
+    padding: 0 11px;
+    font-size: 0.6rem;
     letter-spacing: 0.06em;
   }
 
   .nav-toggle {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
 
   .hero-actions {
@@ -259,14 +269,44 @@
     align-items: stretch;
   }
 
-  .hero-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+  .hero-actions .btn {
+    width: 100%;
   }
 
-  .roadmap-head .badge {
+  .hero-facts {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .pass-list li {
+    gap: 8px;
+  }
+
+  .pass-name {
+    font-size: 0.93rem;
+  }
+
+  .pass-state {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
+
+  .pass-state--soon {
+    padding: 4px 8px;
+  }
+
+  .feat-ledger li {
+    grid-template-columns: 62px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .rel-head .badge {
     margin-left: 0;
+  }
+
+  .soon-big {
+    font-size: clamp(2.3rem, 11vw, 3rem);
   }
 }
 
@@ -279,8 +319,10 @@
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
   }
 
   .js .reveal {
@@ -288,8 +330,22 @@
     transform: none;
   }
 
-  .soon-caret {
+  .js .hero-top,
+  .js .hero-title,
+  .js .hero-lead,
+  .js .hero-actions,
+  .js .hero-facts,
+  .js .pass {
     animation: none;
+  }
+
+  .ticker-track,
+  .soon-caret,
+  .status-dot {
+    animation: none;
+  }
+
+  .soon-caret {
     visibility: visible;
   }
 }
@@ -297,28 +353,16 @@
 @media print {
   .site-header,
   .skip-link,
-  .hero-bg,
+  .hero-backdrop,
+  .ticker,
   .soon-caret,
-  .footer-bottom .watermark {
+  .footer-bottom .watermark,
+  .site-footer::after {
     display: none !important;
   }
 
-  body,
-  .hero,
-  .section,
-  .legal-page,
-  .site-footer,
-  .board,
-  .feature-card,
-  .roadmap-col,
-  .soon-panel,
-  .soon-bar,
-  .board-foot,
-  .license-points li,
-  .license-summary li,
-  .license-text,
-  .legal-toc,
-  .legal-contact {
+  html,
+  body {
     background: #fff !important;
     color: #000 !important;
   }
@@ -327,66 +371,67 @@
   .section,
   .legal-page,
   .site-footer {
-    padding-top: 16px;
-    padding-bottom: 16px;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+    background: #fff !important;
   }
 
-  .board,
-  .feature-card,
-  .roadmap-col,
-  .soon-panel,
-  .license-points li,
-  .license-summary li,
-  .license-text,
+  .hero *,
+  .section *,
+  .legal-page *,
+  .site-footer * {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-color: #bbb !important;
+  }
+
+  .pass,
+  .feat,
+  .soon-card,
+  .rel--now,
+  .license-bar,
   .legal-toc,
   .legal-contact,
-  .board-head,
-  .board-list li,
-  .board-foot,
-  .soon-bar,
-  .soon-meta > div,
-  .faq-list,
-  .faq-list details,
-  .site-footer,
-  .footer-bottom {
-    border-color: #bbb !important;
-    box-shadow: none !important;
+  .faq-list details {
+    border: 1px solid #bbb !important;
+    break-inside: avoid;
   }
 
-  .board *,
-  .feature-card *,
-  .roadmap-col *,
-  .soon-panel *,
-  .license-points *,
-  .license-summary *,
-  .license-text *,
-  .legal-toc *,
-  .legal-contact *,
-  .faq-list *,
-  .hero-copy *,
-  .site-footer *,
-  .legal-block *,
-  .kicker,
+  .pass-foot,
+  .pass-chip,
+  .pass-state--soon,
   .badge,
-  .lead,
-  .hero-lead,
-  .dim,
-  .accent-dot,
-  .roadmap-foot,
-  a {
-    color: #000 !important;
-    background: transparent !important;
+  .btn,
+  .footer-status,
+  .nav-soon,
+  .rel-ver,
+  .feat-tags li,
+  .feat-icon,
+  .soon-state,
+  .legal-meta span {
+    border: 1px solid #000 !important;
   }
 
   .kicker::before,
-  .status-dot {
+  .status-dot,
+  .feat-ledger li::before,
+  .legal-block ul li::before,
+  .license-text li::before,
+  .license-num {
     background: #000 !important;
+    color: #000 !important;
     box-shadow: none !important;
     animation: none !important;
   }
 
   .js .reveal {
-    opacity: 1;
-    transform: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  a {
+    text-decoration: underline;
   }
 }
