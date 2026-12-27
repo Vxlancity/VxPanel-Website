@@ -13,7 +13,7 @@ Live site: <https://vxlancity.github.io/VxPanel-Website/>
 
 ```text
 .
-├── index.html                 Landing page (hero + status board, features, install, roadmap, license, FAQ)
+├── index.html                 Landing page (hero + release pass, ticker, features, install, roadmap, license, FAQ)
 ├── license.html               The VxPanel License 1.0 (styled page)
 ├── impressum.html             Impressum (§ 5 DDG), last updated December 2026
 ├── datenschutz.html           Privacy Policy, last updated December 2026
@@ -21,11 +21,11 @@ Live site: <https://vxlancity.github.io/VxPanel-Website/>
 ├── install.sh                 Installer script (in the repo, not linked on the site yet)
 ├── assets/
 │   ├── css/
-│   │   ├── base.css           Tokens (:root), fonts, reset, buttons, header, footer
-│   │   ├── sections.css       Hero, status board, features, install panel, roadmap, license, FAQ, legal pages
+│   │   ├── base.css           Tokens (:root), fonts, reset, badges, buttons, header, footer, reveal, legal and license pages
+│   │   ├── sections.css       Hero, release pass, ticker, bento features, install card, roadmap, license section, FAQ
 │   │   └── responsive.css     Media queries, reduced motion, print
 │   ├── fonts/                 Space Grotesk and JetBrains Mono (woff2, latin) + OFL texts
-│   ├── js/app.js              Navigation and scroll reveal
+│   ├── js/app.js              Navigation, header state, scrollspy and scroll reveal
 │   └── img/                   Logo mark, favicon (SVG + PNG) and Apple touch icon
 ├── .github/workflows/pages.yml  Automatic deploy to GitHub Pages
 ├── netlify.toml               Netlify config (headers, cache)
@@ -35,6 +35,8 @@ Live site: <https://vxlancity.github.io/VxPanel-Website/>
 ```
 
 Every page has the same header and footer. The footer links **Impressum**, **Privacy Policy** and **Terms of Use** on every page. All internal paths are relative, so the site also works in a subfolder.
+
+The HTML files load the stylesheets and script with a version query (`assets/css/base.css?v=5`). Bump this number on every page when you change CSS or JS, so browsers and the GitHub Pages cache fetch the new files.
 
 ---
 
@@ -55,8 +57,8 @@ VxPanel has not been released yet, so the site shows **no install command**. The
 When the first release is ready:
 
 1. Publish the panel repository (`https://github.com/Vxlancity/VxPanel.git`, branch `main` by default).
-2. Replace the content of the `.soon-panel` block in `#install` with the install command and a copy button (or a link to the repository).
-3. Update the header button, the hero, the status board, the FAQ answers about installing and supported systems, and the status wording from “In development” to the new state.
+2. Replace the content of the `.soon-card` block in `#install` with the install command and a copy button (or a link to the repository).
+3. Update the header button, the hero, the release pass (`.pass`), the FAQ answers about installing and supported systems, and the status wording from “In development” to the new state.
 4. Update the “Last updated” date on the legal pages if their content changes.
 
 `install.sh` is already in the repository and is deployed with the site, but nothing on the website links to it yet.
@@ -78,14 +80,17 @@ Until the panel repository is public, the script stops with a clear message. Opt
 
 All texts are written directly in the HTML, in clearly marked sections:
 
-- **Hero**: claim, intro, buttons, meta list and the release board (`.board`, right side).
-- **Features** (`#features`): users, roles and teams (first release); game servers; files, configs and backups (planned).
-- **Install** (`#install`): “Nothing to install just yet” copy and the `.soon-panel` card with “Coming soon”.
-- **Roadmap** (`#roadmap`): what is in the first release and what follows step by step.
-- **License** (`#license`): summary of the license and the licence key reservation (`.legal-note`).
-- **FAQ** (`#faq`): one `<details>` block per question.
+- **Hero**: top meta line (`.hero-top`), oversized claim (`.hero-title`), intro, buttons, fact list (`.hero-facts`) and the lime release pass (`.pass`, right side) with the v1.0 scope.
+- **Ticker**: decorative, slowly scrolling band of scope words. It is `aria-hidden="true"`; the list is duplicated so the loop is seamless. Keep both copies identical.
+- **Features** (`#features`): a 12-column bento grid (`.bento`): users, roles and teams (first release, with a small ledger), game servers, files, configs and backups (planned), plus a lime teaser tile that links to the roadmap.
+- **Install** (`#install`): “Nothing to install just yet” copy and the `.soon-card` with “Coming soon”, a status row (`.soon-meta`) and the target systems.
+- **Roadmap** (`#roadmap`): sticky intro plus a release ledger (`.rel--now` for v1.0, `.rel` for the planned steps).
+- **License** (`#license`): three license points, the licence key reservation (`.legal-note`) and a link to `license.html`.
+- **FAQ** (`#faq`): one `<details>` block per question, styled as cards.
 
-If you change the header or footer, copy the same change to `license.html`, `impressum.html`, `datenschutz.html` and `agb.html`.
+Every landing section starts with a `.rail` (index, name, short note) and a `.section-title` (with `.accent` spans in lime).
+
+If you change the header or footer in `index.html`, copy the same change to `license.html`, `impressum.html`, `datenschutz.html` and `agb.html`. The oversized “VxPanel” wordmark at the bottom of the footer is generated in CSS (`.site-footer::after` in `base.css`), so it appears on every page without extra markup.
 
 ### Colors and fonts: `assets/css/base.css`
 
@@ -93,14 +98,15 @@ All tokens are in `:root`:
 
 | Variable | Meaning | Default |
 | --- | --- | --- |
-| `--bg`, `--bg-deep`, `--bg-footer` | Page and section backgrounds | `#0e1112` / `#0a0d0e` / `#090b0c` |
-| `--surface`, `--surface-2` | Cards and panels | `#141819` / `#1a2021` |
-| `--line`, `--line-strong` | Borders | off-white at 9 % / 18 % |
-| `--text`, `--text-soft`, `--muted`, `--dim` | Text colors | `#eef3ee` / `#b9c2ba` / `#8f998f` / `#859086` |
-| `--accent`, `--accent-strong`, `--accent-soft`, `--accent-line` | Lime accent and tints | `#c8f169` / `#d7f88a` / 10 % / 38 % |
+| `--bg`, `--bg-deep`, `--bg-footer` | Page and section backgrounds | `#0a0d0c` / `#070908` / `#060807` |
+| `--surface`, `--surface-2` | Cards and panels | `#101512` / `#151b17` |
+| `--line`, `--line-strong`, `--line-bright` | Borders | off-white at 9 % / 17 % / 32 % |
+| `--text`, `--text-soft`, `--muted`, `--dim` | Text colors | `#f2f5ee` / `#b9c2b5` / `#8d988a` / `#758074` |
+| `--accent`, `--accent-strong`, `--accent-soft`, `--accent-line` | Lime accent and tints | `#c8f169` / `#d9fb8f` / 10 % / 36 % |
+| `--radius-sm`, `--radius`, `--radius-lg`, `--radius-pill` | Corner radii | 10 / 16 / 24 / 999 px |
 | `--font-sans`, `--font-mono` | Font families | Space Grotesk, JetBrains Mono (local files) |
 
-The look is dark and technical with one lime accent: ink-green surfaces, off-white type, a full-width header with a thin accent line, square markers, left-aligned hero with a faint blueprint grid, and flat bordered panels with small radii.
+The look is dark, editorial and technical with one lime accent: near-black green surfaces, a giant Space Grotesk claim with a lime second line, a solid lime release pass, a faint dot grid and glow behind the hero, mono section rails, pill buttons, rounded panels, a slow scope ticker and an outlined footer wordmark. No blue or cyan tones are used.
 
 ### License: `LICENSE`, `license.html`
 
@@ -116,7 +122,7 @@ If you change the hoster or add features that process personal data (accounts, p
 
 ### Fonts
 
-Space Grotesk (text and headings) and JetBrains Mono (labels, numbers, code) are bundled as local `woff2` files (latin subset, variable fonts) in `assets/fonts/`. Both are licensed under the SIL Open Font License 1.1; the licence texts are `assets/fonts/SpaceGrotesk-OFL.txt` and `assets/fonts/JetBrainsMono-OFL.txt`. The page loads no fonts from Google or other third parties.
+Space Grotesk (text and headings) and JetBrains Mono (labels, numbers, code) are bundled as local `woff2` files (latin subset, variable fonts) in `assets/fonts/`. Both are licensed under the SIL Open Font License 1.1; the licence texts are `assets/fonts/SpaceGrotesk-OFL.txt` and `assets/fonts/JetBrainsMono-OFL.txt`. The page loads no fonts from Google or other third parties. `index.html` preloads the Space Grotesk file.
 
 ### Icons
 
@@ -171,9 +177,10 @@ The site sets **no cookies** and stores nothing in local storage, so there is no
 
 - Semantic HTML, a skip link on every page and visible focus styles.
 - Mobile navigation with `aria-expanded`, `aria-controls`, Escape to close and click-outside to close.
+- Scrollspy marks the section in the main navigation with `.is-active` and `aria-current="location"` (landing page only) and clears it in the hero.
 - FAQ uses native `<details>` elements and works without JavaScript.
-- Animations (status pulse, caret blink, scroll reveal) are disabled with `prefers-reduced-motion`; a print stylesheet is included.
-- No external resources; only local CSS, JS, two font files and small images.
+- The ticker is decorative and hidden from screen readers. Animations (status pulse, caret blink, ticker, reveal, FAQ fade) are disabled with `prefers-reduced-motion`; a print stylesheet is included.
+- No external resources; only local CSS, JS, two preloaded font files and small images. No images or screenshots of the panel are embedded.
 
 ---
 
