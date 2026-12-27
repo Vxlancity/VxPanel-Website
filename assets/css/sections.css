@@ -217,6 +217,7 @@
   padding: 96px 0;
   border-top: 1px solid var(--line);
   background-color: var(--bg);
+  scroll-margin-top: var(--header-h);
 }
 
 .section--alt {
