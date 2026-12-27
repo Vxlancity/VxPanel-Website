@@ -3,7 +3,7 @@
 Product website for **VxPanel**, a free, self-hosted control panel for game servers.
 The website is a pure static site: **no build step, no framework, no external fonts, no CDNs, no tracking**. It only loads local files.
 
-> **Status:** VxPanel is in development. The first release focuses on users, roles and team permissions. Server tools follow step by step. The website reflects that status and makes no claims about dates or features that do not exist yet.
+> **Status:** VxPanel is in development and nothing is finished yet. The first release focuses on users, roles and team permissions. The website reflects that status: the install command is marked as **coming soon**, and there are no claims about dates or features that do not exist yet.
 
 Live site: <https://vxlancity.github.io/VxPanel-Website/>
 
@@ -13,19 +13,19 @@ Live site: <https://vxlancity.github.io/VxPanel-Website/>
 
 ```text
 .
-├── index.html                 Landing page (hero, install, features, roadmap, license, FAQ)
+├── index.html                 Landing page (hero + status board, features, install, roadmap, license, FAQ)
 ├── license.html               The VxPanel License 1.0 (styled page)
 ├── impressum.html             Impressum (§ 5 DDG), last updated December 2026
 ├── datenschutz.html           Privacy Policy, last updated December 2026
 ├── agb.html                   Terms of Use (AGB), last updated December 2026
-├── install.sh                 Installer script (served at /install.sh on the live site)
+├── install.sh                 Installer script (in the repo, not linked on the site yet)
 ├── assets/
 │   ├── css/
 │   │   ├── base.css           Tokens (:root), fonts, reset, buttons, header, footer
-│   │   ├── sections.css       Hero, install card, features, roadmap, license, FAQ, legal pages
+│   │   ├── sections.css       Hero, status board, features, install panel, roadmap, license, FAQ, legal pages
 │   │   └── responsive.css     Media queries, reduced motion, print
-│   ├── fonts/                 Ubuntu and Ubuntu Mono (woff2, latin) + Ubuntu Font Licence
-│   ├── js/app.js              Navigation, copy button, scroll reveal
+│   ├── fonts/                 Space Grotesk and JetBrains Mono (woff2, latin) + OFL texts
+│   ├── js/app.js              Navigation and scroll reveal
 │   └── img/                   Logo mark, favicon (SVG + PNG) and Apple touch icon
 ├── .github/workflows/pages.yml  Automatic deploy to GitHub Pages
 ├── netlify.toml               Netlify config (headers, cache)
@@ -48,28 +48,27 @@ Then open <http://localhost:4173>. Any other static file server works too.
 
 ---
 
-## Installer (`install.sh`)
+## Install command: coming soon
 
-The website shows one command:
+VxPanel has not been released yet, so the site shows **no install command**. The install section (`id="install"` on `index.html`) explains that the command is coming soon and links to the roadmap.
 
-```bash
-curl -fsSL https://vxlancity.github.io/VxPanel-Website/install.sh | bash
-```
+When the first release is ready:
 
-What the script does:
+1. Publish the panel repository (`https://github.com/Vxlancity/VxPanel.git`, branch `main` by default).
+2. Replace the content of the `.soon-panel` block in `#install` with the install command and a copy button (or a link to the repository).
+3. Update the header button, the hero, the status board, the FAQ answers about installing and supported systems, and the status wording from “In development” to the new state.
+4. Update the “Last updated” date on the legal pages if their content changes.
+
+`install.sh` is already in the repository and is deployed with the site, but nothing on the website links to it yet.
+
+What the script does (for later):
 
 1. Checks that it runs as root on Linux with Ubuntu 22.04/24.04 LTS or Debian 11/12/13.
 2. Installs missing packages (`git`, `curl`) with `apt-get`.
-3. Clones the VxPanel panel repository (`https://github.com/Vxlancity/VxPanel.git`, branch `main` by default) into `/opt/vxpanel`.
-4. Runs `setup.sh` or `install.sh` from the panel repository if it ships one. The panel setup reads its input from the terminal (`/dev/tty`), so interactive prompts work even when the installer was started through `curl … | bash`.
+3. Clones the VxPanel panel repository into `/opt/vxpanel`.
+4. Runs `setup.sh` or `install.sh` from the panel repository if it ships one. The panel setup reads its input from the terminal (`/dev/tty`), so interactive prompts work even when the installer is started through `curl … | bash`.
 
-Until the first public VxPanel release exists, the clone fails and the script stops with a clear message. No panel files are installed in that case (on a host without `git` or `curl`, the script may already have installed those packages).
-
-Options: `--dir DIR`, `--branch NAME`, `--repo URL`, `--skip-deps`, `--help`.
-
-When the panel repository is published, keep the default URL or update `VXPANEL_REPO` in `install.sh`, and update the supported systems in `install.sh` and in the FAQ on `index.html` if they change.
-
-Test the script syntax with `bash -n install.sh`.
+Until the panel repository is public, the script stops with a clear message. Options: `--dir DIR`, `--branch NAME`, `--repo URL`, `--skip-deps`, `--help`. Test the syntax with `bash -n install.sh`.
 
 ---
 
@@ -79,8 +78,9 @@ Test the script syntax with `bash -n install.sh`.
 
 All texts are written directly in the HTML, in clearly marked sections:
 
-- **Hero + install**: claim, intro, install card (`id="install"`).
+- **Hero**: claim, intro, buttons, meta list and the release board (`.board`, right side).
 - **Features** (`#features`): users, roles and teams (first release); game servers; files, configs and backups (planned).
+- **Install** (`#install`): “Nothing to install just yet” copy and the `.soon-panel` card with “Coming soon”.
 - **Roadmap** (`#roadmap`): what is in the first release and what follows step by step.
 - **License** (`#license`): summary of the license.
 - **FAQ** (`#faq`): one `<details>` block per question.
@@ -93,13 +93,14 @@ All tokens are in `:root`:
 
 | Variable | Meaning | Default |
 | --- | --- | --- |
-| `--bg`, `--bg-deep`, `--bg-footer` | Page and section backgrounds | `#0c0c0c` / `#090909` / `#080808` |
-| `--surface`, `--surface-2` | Cards and panels | `#111111` / `#161616` |
-| `--line`, `--line-strong` | Borders | white at 9 % / 18 % |
-| `--text`, `--text-soft`, `--muted`, `--dim` | Text colors | white / `#c4c4c4` / `#949494` / `#8a8a8a` |
-| `--font-sans`, `--font-mono` | Font families | Ubuntu, Ubuntu Mono (local files) |
+| `--bg`, `--bg-deep`, `--bg-footer` | Page and section backgrounds | `#0e1112` / `#0a0d0e` / `#090b0c` |
+| `--surface`, `--surface-2` | Cards and panels | `#141819` / `#1a2021` |
+| `--line`, `--line-strong` | Borders | off-white at 9 % / 18 % |
+| `--text`, `--text-soft`, `--muted`, `--dim` | Text colors | `#eef3ee` / `#b9c2ba` / `#8f998f` / `#859086` |
+| `--accent`, `--accent-strong`, `--accent-soft`, `--accent-line` | Lime accent and tints | `#c8f169` / `#d7f88a` / 10 % / 38 % |
+| `--font-sans`, `--font-mono` | Font families | Space Grotesk, JetBrains Mono (local files) |
 
-The look is intentionally monochrome: near-black surfaces, white type, thin lines and white primary buttons. Section backgrounds alternate between `--bg` and `--bg-deep`, separated by `1px` lines.
+The look is dark and technical with one lime accent: ink-green surfaces, off-white type, a full-width header with a thin accent line, square markers, left-aligned hero with a faint blueprint grid, and flat bordered panels with small radii.
 
 ### License: `LICENSE`, `license.html`
 
@@ -115,11 +116,11 @@ If you change the hoster or add features that process personal data (accounts, p
 
 ### Fonts
 
-Ubuntu and Ubuntu Mono are bundled as local `woff2` files (latin subset) in `assets/fonts/` and licensed under the Ubuntu Font Licence 1.0 (`assets/fonts/UbuntuFontLicence.txt`). The page loads no fonts from Google or other third parties.
+Space Grotesk (text and headings) and JetBrains Mono (labels, numbers, code) are bundled as local `woff2` files (latin subset, variable fonts) in `assets/fonts/`. Both are licensed under the SIL Open Font License 1.1; the licence texts are `assets/fonts/SpaceGrotesk-OFL.txt` and `assets/fonts/JetBrainsMono-OFL.txt`. The page loads no fonts from Google or other third parties.
 
 ### Icons
 
-- `assets/img/logo-mark.svg` – brand mark used in header, hero and footer.
+- `assets/img/logo-mark.svg` – brand mark used in header and footer.
 - `assets/img/favicon.svg` and `favicon-32.png` – tab icon.
 - `assets/img/apple-touch-icon.png` – iOS home screen icon (180 × 180, opaque).
 
@@ -135,7 +136,7 @@ The repository is public and GitHub Pages is set to **GitHub Actions**. The work
 
 You can also start it manually: **Actions → Website auf GitHub Pages veröffentlichen → Run workflow**. If Pages is ever switched off, set **Settings → Pages → Source** back to **GitHub Actions**.
 
-Because the whole repository root is deployed, `install.sh` is available at <https://vxlancity.github.io/VxPanel-Website/install.sh>.
+Because the whole repository root is deployed, `install.sh` is technically reachable at `/install.sh`, but the website does not link to it yet.
 
 **Custom domain / other hoster:** GitHub Pages provides HTTPS automatically. If you add a custom domain, set it under **Settings → Pages → Custom domain** and enable **Enforce HTTPS**. On Netlify or Vercel, enable HTTPS and **Force HTTPS**.
 
@@ -171,9 +172,8 @@ The site sets **no cookies** and stores nothing in local storage, so there is no
 - Semantic HTML, a skip link on every page and visible focus styles.
 - Mobile navigation with `aria-expanded`, `aria-controls`, Escape to close and click-outside to close.
 - FAQ uses native `<details>` elements and works without JavaScript.
-- Copy button has a live status message for screen readers and a fallback when the Clipboard API is not available.
-- Animations are disabled with `prefers-reduced-motion`; a print stylesheet is included.
-- No external resources; only local CSS, JS, fonts and small images.
+- Animations (status pulse, caret blink, scroll reveal) are disabled with `prefers-reduced-motion`; a print stylesheet is included.
+- No external resources; only local CSS, JS, two font files and small images.
 
 ---
 
