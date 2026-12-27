@@ -61,9 +61,9 @@ What the script does:
 1. Checks that it runs as root on Linux with Ubuntu 22.04/24.04 LTS or Debian 11/12/13.
 2. Installs missing packages (`git`, `curl`) with `apt-get`.
 3. Clones the VxPanel panel repository (`https://github.com/Vxlancity/VxPanel.git`, branch `main` by default) into `/opt/vxpanel`.
-4. Runs `setup.sh` or `install.sh` from the panel repository if it ships one.
+4. Runs `setup.sh` or `install.sh` from the panel repository if it ships one. The panel setup reads its input from the terminal (`/dev/tty`), so interactive prompts work even when the installer was started through `curl … | bash`.
 
-Until the first public VxPanel release exists, the clone fails and the script stops with a clear message. Nothing is changed on the server in that case.
+Until the first public VxPanel release exists, the clone fails and the script stops with a clear message. No panel files are installed in that case (on a host without `git` or `curl`, the script may already have installed those packages).
 
 Options: `--dir DIR`, `--branch NAME`, `--repo URL`, `--skip-deps`, `--help`.
 
@@ -96,7 +96,7 @@ All tokens are in `:root`:
 | `--bg`, `--bg-deep`, `--bg-footer` | Page and section backgrounds | `#0c0c0c` / `#090909` / `#080808` |
 | `--surface`, `--surface-2` | Cards and panels | `#111111` / `#161616` |
 | `--line`, `--line-strong` | Borders | white at 9 % / 18 % |
-| `--text`, `--text-soft`, `--muted`, `--dim` | Text colors | white / `#c4c4c4` / `#949494` / `#6b6b6b` |
+| `--text`, `--text-soft`, `--muted`, `--dim` | Text colors | white / `#c4c4c4` / `#949494` / `#8a8a8a` |
 | `--font-sans`, `--font-mono` | Font families | Ubuntu, Ubuntu Mono (local files) |
 
 The look is intentionally monochrome: near-black surfaces, white type, thin lines and white primary buttons. Section backgrounds alternate between `--bg` and `--bg-deep`, separated by `1px` lines.
@@ -152,7 +152,7 @@ Because the whole repository root is deployed, `install.sh` is available at <htt
 
 ### Data processing agreements (AVV / DPA)
 
-- **GitHub Pages:** GitHub provides the *Data Processing Addendum (GitHub-DPA)* for accounts and GitHub Pages. Accept it in your GitHub account and keep a copy.
+- **GitHub Pages:** GitHub’s privacy statement and terms of service apply to GitHub Pages, including public repositories on free accounts. GitHub offers a *Data Processing Addendum (GitHub-DPA)* for its enterprise offerings (Enterprise Cloud, Enterprise, Teams, Copilot); for a public Pages site, no separate acceptance step is required.
 - **Netlify / Vercel:** each offers its own Data Processing Addendum; accept it in the respective account.
 - **Own hoster:** sign a data processing agreement under Art. 28 GDPR before going live.
 
@@ -181,4 +181,4 @@ The site sets **no cookies** and stores nothing in local storage, so there is no
 
 - © 2026 Vxlancity (Andrew Bressel)
 - VxPanel software and this website are provided under the **VxPanel License 1.0** – see [`LICENSE`](LICENSE) and the [license page](https://vxlancity.github.io/VxPanel-Website/license.html).
-- Website and design: **Made By Vxlancity** – <https://github.com/Vxlancity>
+- Website and design: **Made by Vxlancity** – <https://github.com/Vxlancity>
