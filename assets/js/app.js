@@ -1,6 +1,6 @@
 /* ==========================================================================
    VxPanel – site logic
-   No dependencies. Navigation, copy buttons and scroll reveal.
+   No dependencies. Navigation and scroll reveal.
    ========================================================================== */
 (function () {
   'use strict';
@@ -49,69 +49,6 @@
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
-
-  /* ---------- Copy buttons (install command) ---------- */
-
-  function fallbackCopy(text) {
-    var field = document.createElement('textarea');
-    field.value = text;
-    field.setAttribute('readonly', '');
-    field.style.position = 'fixed';
-    field.style.top = '0';
-    field.style.left = '0';
-    field.style.opacity = '0';
-    document.body.appendChild(field);
-    field.select();
-
-    var ok = false;
-    try {
-      ok = document.execCommand('copy');
-    } catch (error) {
-      ok = false;
-    }
-
-    document.body.removeChild(field);
-    return ok;
-  }
-
-  Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(function (button) {
-    button.addEventListener('click', function () {
-      var target = document.querySelector(button.getAttribute('data-copy'));
-      if (!target) return;
-
-      var text = (target.textContent || '').trim();
-      var status = document.querySelector('[data-copy-status]');
-      var timer = button._copyTimer;
-
-      function finish(ok) {
-        window.clearTimeout(timer);
-
-        if (!ok) {
-          if (status) status.textContent = 'Copy failed. Select the command and copy it manually.';
-          return;
-        }
-
-        button.textContent = 'Copied';
-        button.classList.add('is-copied');
-        if (status) status.textContent = 'Command copied to clipboard.';
-
-        button._copyTimer = window.setTimeout(function () {
-          button.textContent = 'Copy';
-          button.classList.remove('is-copied');
-          if (status) status.textContent = '';
-        }, 2400);
-      }
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(
-          function () { finish(true); },
-          function () { finish(fallbackCopy(text)); }
-        );
-      } else {
-        finish(fallbackCopy(text));
-      }
-    });
-  });
 
   /* ---------- Scroll reveal ---------- */
 
