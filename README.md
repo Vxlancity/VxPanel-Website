@@ -82,7 +82,7 @@ All texts are written directly in the HTML, in clearly marked sections:
 - **Features** (`#features`): users, roles and teams (first release); game servers; files, configs and backups (planned).
 - **Install** (`#install`): “Nothing to install just yet” copy and the `.soon-panel` card with “Coming soon”.
 - **Roadmap** (`#roadmap`): what is in the first release and what follows step by step.
-- **License** (`#license`): summary of the license.
+- **License** (`#license`): summary of the license and the licence key reservation (`.legal-note`).
 - **FAQ** (`#faq`): one `<details>` block per question.
 
 If you change the header or footer, copy the same change to `license.html`, `impressum.html`, `datenschutz.html` and `agb.html`.
@@ -104,7 +104,7 @@ The look is dark and technical with one lime accent: ink-green surfaces, off-whi
 
 ### License: `LICENSE`, `license.html`
 
-`LICENSE` holds the canonical **VxPanel License 1.0** text. `license.html` shows the same text as a styled page with a short summary. If you change the license, update both files, bump the version and date, and check the FAQ and footer references.
+`LICENSE` holds the canonical **VxPanel License 1.0** text. `license.html` shows the same text as a styled page with a short summary. Section 7 (“Licence key”) records that VxPanel stays free of charge and that a licence key system may be added later, only for security and fairness; the landing page (`#license` and FAQ) repeats this in short. If you change the license, update both files, bump the version and date, and check the FAQ and footer references.
 
 ### Legal pages
 
