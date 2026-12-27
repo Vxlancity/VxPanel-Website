@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VxPanel – One panel. Every game server.</title>
-  <meta name="description" content="VxPanel is a free, self-hosted control panel for game servers. In development: the first release focuses on users, roles and team permissions. Install script and license included.">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="VxPanel is a free, self-hosted control panel for game servers. Still in development: the install command is coming soon and the first release focuses on users, roles and team permissions.">
+  <meta name="theme-color" content="#0e1112">
   <meta property="og:title" content="VxPanel – One panel. Every game server.">
-  <meta property="og:description" content="A free, self-hosted control panel for game servers. In development: users, roles and team permissions first, the rest step by step.">
+  <meta property="og:description" content="A free, self-hosted control panel for game servers. In development: install command coming soon, users, roles and team permissions first.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VxPanel">
   <meta property="og:locale" content="en_US">
@@ -53,7 +53,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="#install">Install</a>
+        <a class="nav-soon" href="#install"><span class="status-dot" aria-hidden="true"></span>Coming soon</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu" data-nav-toggle>
           <span></span><span></span>
         </button>
@@ -63,91 +63,56 @@
 
   <main id="main">
 
-    <!-- ================= HERO + INSTALL ================= -->
+    <!-- ================= HERO ================= -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-rays" aria-hidden="true"></div>
+      <div class="hero-bg" aria-hidden="true"></div>
 
       <div class="container hero-inner">
-        <p class="hero-brand reveal">
-          <img src="assets/img/logo-mark.svg" width="26" height="26" alt="">
-          <span>VxPanel</span>
-          <span class="hero-brand-tag"><span class="status-dot" aria-hidden="true"></span> In development</span>
-        </p>
+        <div class="hero-copy">
+          <p class="kicker reveal">In development · v1 on the way</p>
 
-        <h1 id="hero-title" class="reveal">One panel.<br><span class="dim">Every game server.</span></h1>
+          <h1 id="hero-title" class="reveal">One panel.<br><span class="dim">Every game server</span><span class="accent-dot">.</span></h1>
 
-        <p class="hero-lead reveal">VxPanel is a free, self-hosted control panel for game servers. It is in active development: the first release focuses on users, roles and team permissions, and the rest follows step by step.</p>
+          <p class="hero-lead reveal">VxPanel is a free, self-hosted control panel for game servers. It is still in development and nothing is finished yet: the first release focuses on users, roles and team permissions, and the rest follows step by step.</p>
 
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary btn-lg" href="#install">Install VxPanel <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost btn-lg" href="#features">Explore features</a>
-        </div>
-
-        <ul class="hero-meta reveal">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free under the VxPanel License</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Self-hosted on your server</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No account needed</li>
-        </ul>
-
-        <!-- Install card -->
-        <div class="install-card reveal" id="install">
-          <div class="install-head">
-            <div>
-              <p class="kicker kicker--line">Self-host</p>
-              <h2 class="install-title">Install VxPanel</h2>
-              <p class="install-sub">SSH into a fresh Linux host as root, paste the command, and follow the prompts.</p>
-            </div>
-            <span class="badge badge--soft">In development</span>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary btn-lg" href="#features">Explore the features <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="#install">Install status</a>
           </div>
 
-          <div class="install-body">
-            <ol class="install-steps">
-              <li><span class="step-num" aria-hidden="true">1</span><span>Copy the install command</span></li>
-              <li><span class="step-num" aria-hidden="true">2</span><span>Run it on the server as root</span></li>
-              <li><span class="step-num" aria-hidden="true">3</span><span>Follow the on-screen setup</span></li>
-            </ol>
-
-            <div>
-              <div class="install-cmd-head">
-                <span class="install-cmd-label" id="install-command-label">Install command</span>
-                <span class="copy-status" role="status" aria-live="polite" data-copy-status></span>
-              </div>
-              <div class="install-cmd">
-                <pre><code id="install-command">curl -fsSL https://vxlancity.github.io/VxPanel-Website/install.sh | bash</code></pre>
-                <button class="install-cmd-copy" type="button" data-copy="#install-command" aria-describedby="install-command-label">Copy</button>
-              </div>
-            </div>
-
-            <div>
-              <div class="platforms-head">
-                <span>Supported platforms</span>
-                <span>Best on Ubuntu LTS or Debian LTS</span>
-              </div>
-              <dl class="platforms">
-                <div><dt>Ubuntu</dt><dd>22.04 · 24.04 LTS</dd></div>
-                <div><dt>Debian</dt><dd>11 · 12 · 13</dd></div>
-              </dl>
-            </div>
-
-            <p class="install-note">
-              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-              <span>VxPanel is in development. The installer is ready and fetches the first public release from the VxPanel repository as soon as it is published; until then it stops with a clear message. <a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/install.sh" target="_blank" rel="noopener noreferrer">Read the script</a> · <a href="#roadmap">See the roadmap</a>.</span>
-            </p>
-          </div>
+          <ul class="hero-meta reveal">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free under the VxPanel License</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Self-hosted on your server</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No account needed</li>
+          </ul>
         </div>
+
+        <!-- Release board -->
+        <aside class="board reveal" aria-labelledby="board-title">
+          <div class="board-head">
+            <h2 class="board-title" id="board-title">First release · v1.0</h2>
+            <span class="board-tag"><span class="status-dot" aria-hidden="true"></span> In development</span>
+          </div>
+          <ol class="board-list">
+            <li><span class="board-num" aria-hidden="true">01</span><span class="board-name">User accounts</span><span class="board-state board-state--work">In progress</span></li>
+            <li><span class="board-num" aria-hidden="true">02</span><span class="board-name">Roles</span><span class="board-state board-state--work">In progress</span></li>
+            <li><span class="board-num" aria-hidden="true">03</span><span class="board-name">Team permissions</span><span class="board-state board-state--work">In progress</span></li>
+            <li><span class="board-num" aria-hidden="true">04</span><span class="board-name">Install command</span><span class="board-state board-state--soon">Coming soon</span></li>
+          </ol>
+          <p class="board-foot"><span class="board-prompt" aria-hidden="true">&gt;_</span> Nothing is finished yet. v1.0 ships when it is ready.</p>
+        </aside>
       </div>
     </section>
 
     <!-- ================= FEATURES ================= -->
-    <section class="section section--alt" id="features" aria-labelledby="features-title">
+    <section class="section" id="features" aria-labelledby="features-title">
       <div class="container">
         <div class="section-head section-head--split reveal">
           <div>
-            <p class="kicker kicker--line">Platform</p>
-            <h2 id="features-title">One panel for<br><span class="dim">your game servers.</span></h2>
+            <p class="kicker">01 / Platform</p>
+            <h2 id="features-title">One panel for<br><span class="dim">your game servers</span><span class="accent-dot">.</span></h2>
           </div>
-          <p class="lead">VxPanel is being built as a self-hosted control panel for game servers. The first release lays the foundation with accounts, roles and team permissions. Server tools follow step by step.</p>
+          <p class="lead">VxPanel is being built as a self-hosted control panel for game servers. Nothing is finished yet: the first release lays the foundation with accounts, roles and team permissions. Server tools follow step by step.</p>
         </div>
 
         <div class="feature-grid">
@@ -186,15 +151,49 @@
       </div>
     </section>
 
+    <!-- ================= INSTALL (COMING SOON) ================= -->
+    <section class="section section--alt" id="install" aria-labelledby="install-title">
+      <div class="container install-grid">
+        <div class="install-copy reveal">
+          <p class="kicker">02 / Install</p>
+          <h2 id="install-title">Nothing to install<br><span class="dim">just yet</span><span class="accent-dot">.</span></h2>
+          <p class="lead">VxPanel is still in development, so there is no install command yet. As soon as the first release is ready, the one-line install command for your Linux server will appear right here on this page.</p>
+          <dl class="install-platforms">
+            <div><dt>Planned for</dt><dd>Ubuntu 22.04 / 24.04 LTS</dd></div>
+            <div><dt>Also planned</dt><dd>Debian 11 / 12 / 13</dd></div>
+          </dl>
+          <a class="btn btn-ghost" href="#roadmap">See the roadmap <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="soon-panel reveal" role="group" aria-label="Installer status">
+          <div class="soon-bar">
+            <span class="soon-bar-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="soon-bar-title">vxpanel installer</span>
+            <span class="soon-bar-state">Not available yet</span>
+          </div>
+          <div class="soon-body">
+            <p class="soon-big">Coming soon<span class="accent-dot">.</span></p>
+            <p class="soon-text">The install command is not published yet. VxPanel has not been released — we are still building the first version.</p>
+            <span class="soon-caret" aria-hidden="true"></span>
+          </div>
+          <dl class="soon-meta">
+            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>Install command</dt><dd class="soon-meta-accent">Coming soon</dd></div>
+            <div><dt>Target systems</dt><dd>Ubuntu LTS · Debian 11–13</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= ROADMAP ================= -->
     <section class="section" id="roadmap" aria-labelledby="roadmap-title">
       <div class="container">
         <div class="section-head section-head--split reveal">
           <div>
-            <p class="kicker kicker--line">Roadmap</p>
-            <h2 id="roadmap-title">First release.<br><span class="dim">Then step by step.</span></h2>
+            <p class="kicker">03 / Roadmap</p>
+            <h2 id="roadmap-title">First release.<br><span class="dim">Then step by step</span><span class="accent-dot">.</span></h2>
           </div>
-          <p class="lead">VxPanel grows in small, honest steps. No release dates we cannot keep — just a clear order and a status you can check here.</p>
+          <p class="lead">VxPanel grows in small, honest steps. Nothing is finished yet — this is the order in which things get built. No release dates we cannot keep.</p>
         </div>
 
         <div class="roadmap-grid">
@@ -238,8 +237,8 @@
     <section class="section section--alt" id="license" aria-labelledby="license-title">
       <div class="container license-grid">
         <div class="license-copy reveal">
-          <p class="kicker kicker--line">License</p>
-          <h2 id="license-title">Free to use.<br><span class="dim">No strings attached.</span></h2>
+          <p class="kicker">04 / License</p>
+          <h2 id="license-title">Free to use.<br><span class="dim">No strings attached</span><span class="accent-dot">.</span></h2>
           <p class="lead">VxPanel is free of charge under the VxPanel License. Run it on your own hardware, for private projects or your community — no fees, no licence keys, no lock-in.</p>
           <a class="btn btn-ghost" href="license.html">Read the license <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -265,8 +264,8 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container faq-grid">
         <div class="faq-intro reveal">
-          <p class="kicker kicker--line">FAQ</p>
-          <h2 id="faq-title">Common<br><span class="dim">questions.</span></h2>
+          <p class="kicker">05 / FAQ</p>
+          <h2 id="faq-title">Common<br><span class="dim">questions</span><span class="accent-dot">.</span></h2>
           <p class="lead">Straight answers about VxPanel, its status and how to get it.</p>
           <p class="faq-help">Still have a question? Write to <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>.</p>
         </div>
@@ -274,11 +273,11 @@
         <div class="faq-list reveal">
           <details>
             <summary>What is VxPanel?</summary>
-            <div class="faq-answer"><p>VxPanel is a free, self-hosted control panel for game servers, built to manage servers from one place. It is in active development: the first release focuses on users, roles and team permissions, and server tools follow step by step.</p></div>
+            <div class="faq-answer"><p>VxPanel is a free, self-hosted control panel for game servers, built to manage servers from one place. It is in active development and nothing is finished yet: the first release focuses on users, roles and team permissions, and server tools follow step by step.</p></div>
           </details>
           <details>
             <summary>Can I install VxPanel now?</summary>
-            <div class="faq-answer"><p>VxPanel itself has not been released yet. The install script on this page is ready and installs the first public release as soon as it is published. Until then it stops with a clear message instead of installing an unfinished panel.</p></div>
+            <div class="faq-answer"><p>No. VxPanel has not been released yet, so there is no install command for now. As soon as the first release is ready, the install command will appear on this page.</p></div>
           </details>
           <details>
             <summary>What does VxPanel cost?</summary>
@@ -290,7 +289,7 @@
           </details>
           <details>
             <summary>Which systems does VxPanel run on?</summary>
-            <div class="faq-answer"><p>The installer supports a fresh Linux host with root access running Ubuntu 22.04 or 24.04 LTS, or Debian 11, 12 or 13. Other distributions are not supported yet.</p></div>
+            <div class="faq-answer"><p>VxPanel is planned for a fresh Linux host with root access running Ubuntu 22.04 or 24.04 LTS, or Debian 11, 12 or 13. These are the target systems; support starts with the first release.</p></div>
           </details>
           <details>
             <summary>Do I need an account on this website?</summary>
