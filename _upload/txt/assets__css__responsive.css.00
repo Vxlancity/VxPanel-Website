@@ -1,0 +1,305 @@
+/* ==========================================================================
+   VxPanel – responsive rules, reduced motion and print
+   ========================================================================== */
+
+@media (max-width: 1000px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-card--lead {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 920px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .primary-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: none;
+    padding: 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: #0e0e0e;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+  }
+
+  .nav-open .primary-nav {
+    display: flex;
+  }
+
+  .primary-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: 100%;
+  }
+
+  .primary-nav a {
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 0.95rem;
+  }
+
+  .section-head--split,
+  .license-grid,
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-intro {
+    position: static;
+  }
+
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .license-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 18px;
+    --header-h: 72px;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .hero {
+    padding-top: calc(var(--header-h) + 32px);
+    padding-bottom: 64px;
+  }
+
+  .hero-rays {
+    top: -40px;
+    height: 560px;
+  }
+
+  .section-head {
+    margin-bottom: 32px;
+  }
+
+  .section-head--split {
+    gap: 14px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .install-card {
+    margin-top: 44px;
+  }
+
+  .install-head {
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 18px 18px;
+  }
+
+  .install-body {
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .install-steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .platforms {
+    grid-template-columns: 1fr;
+  }
+
+  .platforms > div + div {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .install-cmd {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .install-cmd-copy {
+    height: 38px;
+  }
+
+  .roadmap-col {
+    padding: 22px 18px 12px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    padding: 48px 0 36px;
+  }
+
+  .legal-page {
+    padding-top: calc(var(--header-h) + 32px);
+    padding-bottom: 64px;
+  }
+
+  .legal-toc ol {
+    grid-template-columns: 1fr;
+  }
+
+  .license-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .license-summary li {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .license-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .faq-answer {
+    padding-right: 0;
+  }
+
+  .license-text {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-shell {
+    padding-right: 8px;
+    padding-left: 12px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 0.98rem;
+  }
+
+  .brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .nav-actions {
+    gap: 4px;
+  }
+
+  .nav-actions .btn {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 0.8rem;
+  }
+
+  .hero-brand {
+    font-size: 0.9rem;
+  }
+
+  .hero-meta {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .install-title {
+    font-size: 1.3rem;
+  }
+
+  .roadmap-head .badge {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .site-header,
+  .skip-link,
+  .hero-rays,
+  .hero-glow,
+  .install-cmd-copy,
+  .footer-bottom .watermark {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .hero,
+  .section,
+  .legal-page,
+  .site-footer {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    background: #fff;
+    color: #000;
+    border-color: #bbb;
+  }
+
+  .lead,
+  .hero-lead,
+  .feature-card p,
+  .legal-block p,
+  .legal-block li,
+  a {
+    color: #000 !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
