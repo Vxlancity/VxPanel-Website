@@ -3,6 +3,19 @@
    ========================================================================== */
 
 @media (max-width: 1000px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+  }
+
+  .board {
+    max-width: 640px;
+  }
+
   .footer-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -31,10 +44,11 @@
     left: 0;
     right: 0;
     display: none;
+    margin-left: 0;
     padding: 8px;
     border: 1px solid var(--line-strong);
-    border-radius: 14px;
-    background: #0e0e0e;
+    border-radius: var(--radius);
+    background: #101415;
     box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
   }
 
@@ -51,14 +65,24 @@
 
   .primary-nav a {
     height: 46px;
-    padding: 0 14px;
-    border-radius: 9px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
     font-size: 0.95rem;
+  }
+
+  .primary-nav a::after {
+    display: none;
+  }
+
+  .primary-nav a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
   }
 
   .section-head--split,
   .license-grid,
-  .faq-grid {
+  .faq-grid,
+  .install-grid {
     grid-template-columns: 1fr;
   }
 
@@ -73,12 +97,16 @@
   .license-summary {
     grid-template-columns: 1fr;
   }
+
+  .install-grid {
+    gap: 36px;
+  }
 }
 
 @media (max-width: 760px) {
   :root {
     --gutter: 18px;
-    --header-h: 72px;
+    --header-h: 66px;
   }
 
   .section {
@@ -86,13 +114,12 @@
   }
 
   .hero {
-    padding-top: calc(var(--header-h) + 32px);
+    padding-top: calc(var(--header-h) + 44px);
     padding-bottom: 64px;
   }
 
-  .hero-rays {
-    top: -40px;
-    height: 560px;
+  .hero-inner {
+    gap: 36px;
   }
 
   .section-head {
@@ -107,44 +134,23 @@
     grid-template-columns: 1fr;
   }
 
-  .install-card {
-    margin-top: 44px;
+  .board-head,
+  .board-list li {
+    padding-right: 16px;
+    padding-left: 16px;
   }
 
-  .install-head {
-    flex-direction: column;
-    gap: 14px;
-    padding: 20px 18px 18px;
+  .board-foot {
+    padding-right: 16px;
+    padding-left: 16px;
   }
 
-  .install-body {
-    gap: 18px;
-    padding: 18px;
+  .soon-body {
+    padding: 28px 18px 22px;
   }
 
-  .install-steps {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .platforms {
-    grid-template-columns: 1fr;
-  }
-
-  .platforms > div + div {
-    border-top: 1px solid var(--line);
-    border-left: 0;
-  }
-
-  .install-cmd {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding: 12px;
-  }
-
-  .install-cmd-copy {
-    height: 38px;
+  .soon-meta > div {
+    padding: 12px 18px;
   }
 
   .roadmap-col {
@@ -197,17 +203,29 @@
   .license-text {
     padding: 18px;
   }
+
+  .board-list li {
+    gap: 10px;
+  }
+
+  .board-state {
+    font-size: 0.6rem;
+  }
+
+  .soon-meta > div {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .soon-meta dd {
+    text-align: left;
+  }
 }
 
 @media (max-width: 420px) {
-  .nav-shell {
-    padding-right: 8px;
-    padding-left: 12px;
-  }
-
   .brand {
     gap: 8px;
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
 
   .brand img {
@@ -215,28 +233,36 @@
     height: 26px;
   }
 
+  .nav-shell {
+    gap: 8px;
+  }
+
   .nav-actions {
-    gap: 4px;
+    gap: 6px;
   }
 
-  .nav-actions .btn {
+  .nav-soon {
+    gap: 6px;
+    height: 32px;
+    padding: 0 9px;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .nav-toggle {
+    width: 34px;
     height: 34px;
-    padding: 0 11px;
-    font-size: 0.8rem;
   }
 
-  .hero-brand {
-    font-size: 0.9rem;
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .hero-meta {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 6px;
-  }
-
-  .install-title {
-    font-size: 1.3rem;
   }
 
   .roadmap-head .badge {
@@ -261,14 +287,18 @@
     opacity: 1;
     transform: none;
   }
+
+  .soon-caret {
+    animation: none;
+    visibility: visible;
+  }
 }
 
 @media print {
   .site-header,
   .skip-link,
-  .hero-rays,
-  .hero-glow,
-  .install-cmd-copy,
+  .hero-bg,
+  .soon-caret,
   .footer-bottom .watermark {
     display: none !important;
   }
