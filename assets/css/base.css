@@ -1,82 +1,65 @@
 /* ==========================================================================
    VxPanel – base styles
-   Monochrome dark theme: near-black surfaces, white type, thin lines.
+   Dark, technical look: ink-green surfaces, off-white type, one lime accent.
    Colors, fonts and spacing live in :root and can be changed there.
    ========================================================================== */
 
 /* ---------- Fonts (local files, no external requests) ---------- */
 
 @font-face {
-  font-family: "Ubuntu";
+  font-family: "Space Grotesk";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 700;
   font-display: swap;
-  src: url("../fonts/ubuntu-400.woff2") format("woff2");
+  src: url("../fonts/space-grotesk.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Ubuntu";
+  font-family: "JetBrains Mono";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 100 800;
   font-display: swap;
-  src: url("../fonts/ubuntu-500.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Ubuntu";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/ubuntu-700.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Ubuntu Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../fonts/ubuntu-mono-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Ubuntu Mono";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/ubuntu-mono-700.woff2") format("woff2");
+  src: url("../fonts/jetbrains-mono.woff2") format("woff2");
 }
 
 :root {
   /* Surfaces */
-  --bg: #0c0c0c;
-  --bg-deep: #090909;
-  --bg-footer: #080808;
-  --surface: #111111;
-  --surface-2: #161616;
+  --bg: #0e1112;
+  --bg-deep: #0a0d0e;
+  --bg-footer: #090b0c;
+  --surface: #141819;
+  --surface-2: #1a2021;
 
   /* Lines */
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.18);
-  --line-bright: rgba(255, 255, 255, 0.34);
+  --line: rgba(232, 242, 235, 0.09);
+  --line-strong: rgba(232, 242, 235, 0.18);
+  --line-bright: rgba(232, 242, 235, 0.34);
+  --grid: rgba(232, 242, 235, 0.045);
 
   /* Text */
-  --text: #ffffff;
-  --text-soft: #c4c4c4;
-  --muted: #949494;
-  --dim: #8a8a8a;
-  --ink: #0a0a0a;
+  --text: #eef3ee;
+  --text-soft: #b9c2ba;
+  --muted: #8f998f;
+  --dim: #859086;
+  --ink: #0c1106;
+
+  /* Accent */
+  --accent: #c8f169;
+  --accent-strong: #d7f88a;
+  --accent-soft: rgba(200, 241, 105, 0.1);
+  --accent-line: rgba(200, 241, 105, 0.38);
 
   /* Radii & layout */
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 16px;
-  --container: 1160px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 10px;
+  --container: 1180px;
   --gutter: 24px;
-  --header-h: 80px;
+  --header-h: 70px;
 
   /* Typography */
-  --font-sans: "Ubuntu", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Ubuntu Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -159,12 +142,12 @@ pre {
 }
 
 ::selection {
-  background: var(--text);
+  background: var(--accent);
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -199,9 +182,9 @@ pre {
   z-index: 200;
   padding: 10px 16px;
   border-radius: var(--radius-sm);
-  background: var(--text);
+  background: var(--accent);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
   transform: translateY(-160%);
@@ -217,31 +200,36 @@ pre {
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
 
-.kicker--line::before {
+.kicker::before {
   content: "";
-  width: 22px;
-  height: 1px;
-  background: var(--line-bright);
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--accent);
 }
 
 .lead {
   color: var(--text-soft);
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   line-height: 1.7;
-  max-width: 62ch;
+  max-width: 60ch;
 }
 
 .dim {
   color: var(--muted);
+}
+
+.accent-dot {
+  color: var(--accent);
 }
 
 .badge {
@@ -249,31 +237,31 @@ pre {
   align-items: center;
   gap: 0.4rem;
   height: 24px;
-  padding: 0 10px;
+  padding: 0 9px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 5px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  background: var(--text);
+  background: var(--accent);
   color: var(--ink);
 }
 
 .badge--soft {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--line);
-  color: var(--text);
-  font-weight: 400;
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+  font-weight: 500;
 }
 
 .badge--muted {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: var(--line);
+  background: transparent;
+  border-color: var(--line-strong);
   color: var(--muted);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .status-dot {
@@ -282,17 +270,17 @@ pre {
   height: 7px;
   flex: none;
   border-radius: 50%;
-  background: var(--text);
+  background: var(--accent);
   animation: status-pulse 2.6s ease-out infinite;
 }
 
 @keyframes status-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.45);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0);
+    box-shadow: 0 0 0 7px rgba(200, 241, 105, 0);
   }
 }
 
@@ -306,10 +294,10 @@ pre {
   height: 46px;
   padding: 0 20px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius);
   font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.94rem;
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -323,15 +311,15 @@ pre {
 }
 
 .btn-primary {
-  background: var(--text);
-  border-color: var(--text);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--ink);
   font-weight: 700;
 }
 
 .btn-primary:hover {
-  background: #dedede;
-  border-color: #dedede;
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
 }
 
 .btn-ghost {
@@ -341,22 +329,15 @@ pre {
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--line-bright);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
 }
 
 .btn-lg {
-  height: 52px;
-  padding: 0 24px;
-  border-radius: 11px;
-  font-size: 1rem;
-}
-
-.btn-sm {
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 8px;
-  font-size: 0.84rem;
+  height: 50px;
+  padding: 0 22px;
+  font-size: 0.98rem;
 }
 
 /* ---------- Header & navigation ---------- */
@@ -367,7 +348,26 @@ pre {
   left: 0;
   right: 0;
   z-index: 60;
-  padding: 12px 0 0;
+  background: rgba(10, 13, 14, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 28%, rgba(200, 241, 105, 0.25) 62%, transparent 100%);
+}
+
+.site-header.is-scrolled {
+  background: rgba(10, 13, 14, 0.96);
+  border-color: var(--line-strong);
 }
 
 .nav-shell {
@@ -375,20 +375,7 @@ pre {
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 56px;
-  padding: 0 10px 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(12, 12, 12, 0.72);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
-}
-
-.site-header.is-scrolled .nav-shell,
-.site-header.nav-open .nav-shell {
-  background: rgba(10, 10, 10, 0.94);
-  border-color: var(--line-strong);
+  height: calc(var(--header-h) - 2px);
 }
 
 .brand {
@@ -397,54 +384,94 @@ pre {
   gap: 10px;
   flex: none;
   color: var(--text);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
 .brand img {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
 }
 
 .primary-nav {
   flex: 1 1 auto;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  margin-left: 22px;
 }
 
 .primary-nav ul {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 26px;
 }
 
 .primary-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   height: 36px;
-  padding: 0 13px;
-  border-radius: 8px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.875rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
-  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+  transition: color 0.2s var(--ease);
+}
+
+.primary-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s var(--ease);
 }
 
 .primary-nav a:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.06);
+}
+
+.primary-nav a:hover::after {
+  transform: scaleX(1);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-left: auto;
   flex: none;
+}
+
+.nav-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.nav-soon:hover {
+  border-color: var(--accent);
+  background: rgba(200, 241, 105, 0.16);
 }
 
 .nav-toggle {
@@ -456,15 +483,16 @@ pre {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text);
-  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .nav-toggle:hover {
-  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--accent-line);
+  color: var(--accent);
 }
 
 .nav-toggle span {
@@ -517,19 +545,20 @@ pre {
   gap: 0.55rem;
   margin-top: 18px;
   padding: 5px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-soft);
+  color: var(--accent);
 }
 
 .footer-col h2 {
   margin-bottom: 16px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -546,13 +575,13 @@ pre {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(238, 243, 238, 0.74);
   text-decoration: none;
   transition: color 0.2s var(--ease);
 }
 
 .footer-col a:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .footer-col a .icon {
@@ -578,7 +607,7 @@ pre {
 }
 
 .footer-bottom a:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .watermark {
@@ -592,7 +621,7 @@ pre {
 }
 
 .watermark:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .watermark .icon {
