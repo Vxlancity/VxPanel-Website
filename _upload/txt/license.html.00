@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>License · VxPanel</title>
+  <meta name="description" content="The VxPanel License 1.0: VxPanel is free to use, modify and share, including for commercial use. Keep the copyright notice when you share it.">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta property="og:title" content="License · VxPanel">
+  <meta property="og:description" content="VxPanel is free to use under the VxPanel License 1.0.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <header class="site-header" data-header>
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="VxPanel – home">
+        <img src="assets/img/logo-mark.svg" width="28" height="28" alt="">
+        <span>VxPanel</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#install">Install</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#license">License</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="index.html#install">Install</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu" data-nav-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="legal-page" aria-labelledby="legal-title">
+      <div class="container">
+        <div class="legal-shell">
+          <p class="kicker kicker--line">License</p>
+          <h1 id="legal-title">The VxPanel License</h1>
+          <p class="legal-intro">VxPanel is free to use. The VxPanel License 1.0 lets you run, change and share the panel — with only a few simple conditions.</p>
+          <p class="legal-meta"><span>Version 1.0</span><span>Last updated: December 2026</span></p>
+
+          <ul class="license-summary">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              <strong>Free of charge</strong>
+              <span>No fees, no licence keys and no account. Private and commercial use are allowed.</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              <strong>Change and share</strong>
+              <span>Modify VxPanel for your needs and pass it on under the same license.</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+              <strong>Keep the notice</strong>
+              <span>When you share VxPanel, keep the copyright notice and this license with it.</span>
+            </li>
+          </ul>
+
+          <div class="legal-content">
+            <article class="license-text" aria-labelledby="license-text-title">
+              <div class="license-head">
+                <strong id="license-text-title">VxPanel License 1.0</strong>
+                <span>Copyright (c) 2026 Vxlancity (Andrew Bressel)</span>
+              </div>
+
+              <p>This license applies to VxPanel and its associated files (the “Software”), including the panel, the installer script, the documentation and this website.</p>
+
+              <h2>1. Permission</h2>
+              <p>You may use, run, copy, modify, merge, publish and distribute the Software free of charge for any lawful purpose, including private and commercial use. No licence key, account or registration is required.</p>
+
+              <h2>2. Conditions</h2>
+              <p>If you share the Software or a modified version of it, you must:</p>
+              <ul>
+                <li>keep this license and the copyright notice above in all copies; and</li>
+                <li>state clearly in the documentation or the interface that the Software was modified, if you changed it.</li>
+              </ul>
+              <p>You may not:</p>
+              <ul>
+                <li>remove or hide the copyright notice, this license or the attribution “VxPanel” / “Made By Vxlancity” from the Software or the website, or present it as your own work; or</li>
+                <li>use the name “VxPanel” or the VxPanel logo in a way that suggests endorsement or affiliation without prior written permission.</li>
+              </ul>
+
+              <h2>3. No warranty</h2>
+              <p class="license-caps">THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</p>
+
+              <h2>4. Limitation of liability</h2>
+              <p class="license-caps">IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+              <p>Nothing in this license excludes or limits liability that cannot be excluded or limited by applicable law.</p>
+
+              <h2>5. Support</h2>
+              <p>The copyright holder is not obliged to provide support, updates or fixes, but may publish them on a voluntary basis.</p>
+
+              <h2>6. Third-party components</h2>
+              <p>Third-party components included with the Software remain under their own licenses. This license does not restrict rights granted under those licenses. The Ubuntu and Ubuntu Mono fonts used on this website are provided under the Ubuntu Font Licence 1.0.</p>
+
+              <p class="legal-note">This text is also stored in the repository as <a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>.</p>
+            </article>
+          </div>
+
+          <nav class="legal-back" aria-label="More legal pages">
+            <a href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back to home</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Privacy Policy</a>
+            <a href="agb.html">Terms of Use</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="VxPanel – home">
+          <img src="assets/img/logo-mark.svg" width="28" height="28" alt="">
+          <span>VxPanel</span>
+        </a>
+        <p>A free, self-hosted control panel for game servers. Built by Vxlancity, one piece at a time.</p>
+        <span class="footer-status"><span class="status-dot" aria-hidden="true"></span> In development</span>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-product">
+        <h2 id="footer-product">Product</h2>
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#install">Install</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#license">License</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-project">
+        <h2 id="footer-project">Project</h2>
+        <ul>
+          <li><a href="mailto:bresselandrew61@gmail.com">Contact</a></li>
+          <li><a href="license.html" aria-current="page">VxPanel License</a></li>
+          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelled
