@@ -1,204 +1,141 @@
 <!DOCTYPE html>
-<html lang="de" class="no-js">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AGB (Entwurf) · VxPanel</title>
-  <meta name="description" content="Allgemeine Geschäftsbedingungen für VxPanel als Entwurf: Geltungsbereich, Vertragsschluss, Leistungen, Preise, Laufzeit, Pflichten, Haftung und Widerruf.">
-  <meta name="theme-color" content="#04090f">
-  <meta property="og:title" content="AGB (Entwurf) · VxPanel">
-  <meta property="og:description" content="Allgemeine Geschäftsbedingungen für das geplante Panel VxPanel – Entwurfsstand Dezember 2026.">
+  <title>Terms of Use (AGB) · VxPanel</title>
+  <meta name="description" content="Terms of use for the VxPanel website: scope, website content, license, availability, liability, external links, copyright and governing law.">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta property="og:title" content="Terms of Use (AGB) · VxPanel">
+  <meta property="og:description" content="General terms for using the VxPanel website and the free VxPanel software.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale" content="en_US">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/features.css">
-  <link rel="stylesheet" href="assets/css/panel.css">
   <link rel="stylesheet" href="assets/css/sections.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
-  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></symbol>
   </svg>
 
-  <!-- Watermark oben -->
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <p class="topbar-status"><span class="status-dot status-dot--amber" aria-hidden="true"></span><span class="topbar-long">VxPanel ist in Entwicklung</span><span class="topbar-short">In Entwicklung</span></p>
-      <a class="topbar-credit" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-
   <header class="site-header" data-header>
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="VxPanel – zur Startseite">
-        <img src="assets/img/logo-mark.svg" width="38" height="38" alt="">
-        <span class="brand-name">VxPanel<span class="brand-dot">.</span></span>
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="VxPanel – home">
+        <img src="assets/img/logo-mark.svg" width="28" height="28" alt="">
+        <span>VxPanel</span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen" data-nav-toggle>
-        <span></span><span></span>
-      </button>
-
-      <nav class="primary-nav" id="primary-nav" aria-label="Hauptnavigation">
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <ul>
-          <li><a href="index.html#funktionen">Funktionen</a></li>
-          <li><a href="index.html#panel">Panel</a></li>
-          <li><a href="index.html#infrastruktur">VPS &amp; Root</a></li>
-          <li><a href="index.html#spiele">Spiele</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#install">Install</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#license">License</a></li>
           <li><a href="index.html#faq">FAQ</a></li>
         </ul>
-        <a class="btn btn-primary btn-sm nav-cta" data-link="panel" data-link-label-active="Panel öffnen" href="index.html#verfuegbar">Panel-Login</a>
       </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="index.html#install">Install</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu" data-nav-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="inhalt">
+  <main id="main">
     <section class="legal-page" aria-labelledby="legal-title">
       <div class="container">
         <div class="legal-shell">
-          <p class="kicker">Rechtliches</p>
-          <h1 id="legal-title">Allgemeine Geschäfts&shy;bedingungen</h1>
-          <p class="legal-intro">Diese AGB sollen künftig für die Nutzung von VxPanel und der dazugehörigen Leistungen gelten. Sie beschreiben, wie Verträge zustande kommen, welche Leistungen es geben soll und welche Rechte und Pflichten beide Seiten haben.</p>
-          <p class="legal-meta"><span>Entwurf</span><span>Stand: Dezember 2026</span></p>
-
-          <div class="legal-draft" role="note" aria-label="Hinweis zum Entwurfsstand">
-            <span class="legal-draft-icon" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
-            <div>
-              <strong>Entwurf – vor dem Livegang rechtlich prüfen lassen</strong>
-              <p>Dies ist ein unverbindlicher Entwurf (Stand: Dezember 2026), keine Rechtsberatung. Die AGB gelten erst mit dem Start des Panels in der dann veröffentlichten Fassung. Vor dem Livegang sollten sie durch eine Rechtsanwältin, einen Rechtsanwalt oder eine Verbraucherzentrale geprüft und an die tatsächlichen Preise, Laufzeiten und Zahlungsarten angepasst werden.</p>
-            </div>
-          </div>
+          <p class="kicker kicker--line">Legal · AGB</p>
+          <h1 id="legal-title">Terms of Use</h1>
+          <p class="legal-intro">General terms (Allgemeine Geschäftsbedingungen) for using the VxPanel website and the free VxPanel software. VxPanel is free of charge, and nothing is sold on this website.</p>
+          <p class="legal-meta"><span>Last updated: December 2026</span></p>
 
           <nav class="legal-toc" aria-labelledby="toc-title">
-            <h2 id="toc-title">Inhalt</h2>
+            <h2 id="toc-title">Contents</h2>
             <ol>
-              <li><a href="#geltungsbereich">Geltungsbereich</a></li>
-              <li><a href="#vertragsschluss">Vertragsschluss</a></li>
-              <li><a href="#leistungen">Leistungen</a></li>
-              <li><a href="#preise">Preise und Zahlung</a></li>
-              <li><a href="#laufzeit">Laufzeit und Kündigung</a></li>
-              <li><a href="#verfuegbarkeit">Verfügbarkeit und Wartung</a></li>
-              <li><a href="#pflichten">Pflichten und Inhalte des Kunden</a></li>
-              <li><a href="#haftung">Haftung und Haftungsbegrenzung</a></li>
-              <li><a href="#widerruf">Widerrufshinweis für Verbraucher</a></li>
-              <li><a href="#aenderungen">Änderungen der AGB</a></li>
-              <li><a href="#schluss">Schlussbestimmungen</a></li>
+              <li><a href="#scope">Scope</a></li>
+              <li><a href="#website-content">Website content</a></li>
+              <li><a href="#license">License and use of the software</a></li>
+              <li><a href="#availability">Availability of the website</a></li>
+              <li><a href="#liability">Liability</a></li>
+              <li><a href="#external-links">External links</a></li>
+              <li><a href="#copyright">Copyright</a></li>
+              <li><a href="#changes">Changes to these terms</a></li>
+              <li><a href="#final">Governing law and final provisions</a></li>
             </ol>
           </nav>
 
           <div class="legal-content">
-            <section class="legal-block" id="geltungsbereich" aria-labelledby="geltungsbereich-title">
-              <h2 id="geltungsbereich-title">1. Geltungsbereich</h2>
-              <p>Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge zwischen Andrew Bressel (nachfolgend „Anbieter“), Hauptstraße 68, 29559 Wieren, Deutschland, E-Mail <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>, und den Kundinnen und Kunden (nachfolgend „Kunde“) über die Nutzung von VxPanel.</p>
-              <p>VxPanel ist ein Panel zur Verwaltung von Gameservern und Anwendungen. Auf Wunsch sollen Leistungen im Bereich VPS und Rootserver hinzukommen.</p>
-              <p>Die AGB gelten für Verbraucher im Sinne des § 13 BGB und für Unternehmer im Sinne des § 14 BGB. Verbraucher sind natürliche Personen, die ein Rechtsgeschäft zu überwiegend weder gewerblichen noch selbstständigen beruflichen Zwecken abschließen. Unternehmer sind natürliche oder juristische Personen oder rechtsfähige Personengesellschaften, die bei Abschluss eines Rechtsgeschäfts in Ausübung einer gewerblichen oder selbstständigen beruflichen Tätigkeit handeln.</p>
-              <p>Entgegenstehende oder abweichende Bedingungen des Kunden werden nicht Vertragsbestandteil, es sei denn, der Anbieter stimmt ihnen ausdrücklich schriftlich zu.</p>
+            <section class="legal-block" id="scope" aria-labelledby="scope-title">
+              <h2 id="scope-title">1. Scope</h2>
+              <p>These General Terms and Conditions (Allgemeine Geschäftsbedingungen, AGB) apply to the use of the VxPanel website and the information provided on it. The provider is Andrew Bressel, Hauptstraße 68, 29559 Wieren, Germany, email <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a> (hereinafter “Provider”).</p>
+              <p>VxPanel is a self-hosted control panel for game servers in development. The website is an information page; in particular, no paid services, hosting or user accounts are offered on it.</p>
+              <p>These terms apply to consumers within the meaning of § 13 BGB and to entrepreneurs within the meaning of § 14 BGB. Consumers are natural persons who conclude a legal transaction for purposes that are predominantly neither commercial nor self-employed. Entrepreneurs are natural or legal persons or legal partnerships that act in the exercise of a commercial or self-employed activity. Conflicting or deviating terms of the user do not become part of the agreement unless the Provider expressly agrees to them in writing.</p>
             </section>
 
-            <section class="legal-block" id="vertragsschluss" aria-labelledby="vertragsschluss-title">
-              <h2 id="vertragsschluss-title">2. Vertragsschluss</h2>
-              <p>Das Panel und die damit verbundenen Leistungen sind derzeit noch nicht verfügbar („Bald verfügbar“). Die Website stellt kein bindendes Angebot dar. Angaben zu Spielen, Konfigurationen und Preisen auf der Website sind Beispiele oder Platzhalter, solange sie nicht ausdrücklich als verbindlich gekennzeichnet sind.</p>
-              <p>Sobald das Panel verfügbar ist, kann der Kunde Leistungen im Panel auswählen und bestellen. Der Vertrag kommt mit der ausdrücklichen Bestätigung der Bestellung durch den Anbieter zustande, zum Beispiel per E-Mail oder direkt im Panel. Der Vertragstext wird beim Anbieter gespeichert und dem Kunden in der Bestätigung zugänglich gemacht.</p>
-              <p>Der Vertragsschluss steht unter dem Vorbehalt der Verfügbarkeit der jeweiligen Leistung. Wird eine Leistung nicht verfügbar sein, teilt der Anbieter dies unverzüglich mit und erstattet bereits geleistete Zahlungen zurück.</p>
+            <section class="legal-block" id="website-content" aria-labelledby="website-content-title">
+              <h2 id="website-content-title">2. Website content — no binding offer</h2>
+              <p>The website is for information only. Descriptions of features, roadmap items, status information (such as “in development”) and the install command are not binding offers and do not establish any entitlement to a particular feature, scope, release date or availability.</p>
+              <p>The content is created with care, but no guarantee is given for accuracy, completeness or timeliness. VxPanel is in development; features can change or be postponed.</p>
             </section>
 
-            <section class="legal-block" id="leistungen" aria-labelledby="leistungen-title">
-              <h2 id="leistungen-title">3. Leistungen</h2>
-              <p>Der Anbieter stellt dem Kunden das Panel VxPanel zur Verfügung. Je nach gebuchter Leistung umfasst das insbesondere:</p>
-              <ul>
-                <li>die Verwaltung von Gameservern, etwa Starten, Stoppen und Neustarten,</li>
-                <li>Mods und Plugins, Backups, Konsole und Dateien,</li>
-                <li>Nutzerkonten und Rollen mit abgestuften Rechten,</li>
-                <li>Status- und Auslastungsanzeigen,</li>
-                <li>auf Wunsch VPS- und Rootserver-Leistungen.</li>
-              </ul>
-              <p>Art und Umfang der jeweils gebuchten Leistung ergeben sich aus der Leistungsbeschreibung im Panel und aus der Bestellbestätigung. VPS- und Rootserver-Leistungen sind optionale Erweiterungen. Sie sind keine Voraussetzung, um Gameserver über das Panel zu verwalten.</p>
-              <p>Die auf der Website gezeigte Panel-Oberfläche mit ihren Zahlen, Servernamen und Abläufen ist eine Demo-Vorschau mit Beispieldaten. Sie zeigt nicht das fertige Panel und begründet keinen Anspruch auf eine bestimmte Gestaltung oder einen bestimmten Funktionsumfang.</p>
-              <p>Der Anbieter entwickelt das Panel fortlaufend weiter. Funktionen können sich ändern, solange der vereinbarte Kernumfang erhalten bleibt und der Kunde dadurch nicht unangemessen benachteiligt wird.</p>
+            <section class="legal-block" id="license" aria-labelledby="license-title">
+              <h2 id="license-title">3. License and use of the software</h2>
+              <p>The VxPanel software and the installer script are provided free of charge under the VxPanel License, in the version published on the <a href="license.html">license page</a> at the time of use. That license governs use, modification and distribution of the software and contains the warranty disclaimer and limitation of liability for the software.</p>
+              <p>You install and operate VxPanel on your own infrastructure and at your own risk. You are responsible for the server, its configuration and security, backups of your data and compliance with the laws applicable to you.</p>
+              <p>Nothing is sold on this website. Therefore there are no distance contracts for paid services between you and the Provider, and the statutory right of withdrawal for consumers does not apply.</p>
             </section>
 
-            <section class="legal-block" id="preise" aria-labelledby="preise-title">
-              <h2 id="preise-title">4. Preise und Zahlung</h2>
-              <p>Die Preise ergeben sich aus der Preisliste im Panel zum Zeitpunkt der Bestellung. Auf der Website genannte Preisangaben sind Platzhalter („Preis folgt“), solange dort keine Preise genannt sind.</p>
-              <p>Für Verbraucher gelten die im Panel genannten Endpreise einschließlich der gesetzlichen Umsatzsteuer. Für Unternehmer gelten die dort genannten Nettopreise zuzüglich der gesetzlichen Umsatzsteuer.</p>
-              <p>Die Abrechnung erfolgt im Voraus für den jeweiligen Abrechnungszeitraum. Die verfügbaren Zahlungsarten werden im Panel vor der Bestellung angezeigt. Gerät der Kunde mit einer fälligen Zahlung in Verzug, gelten die gesetzlichen Vorschriften (§§ 286, 288 BGB). Der Anbieter kann die Leistung nach erfolgloser Mahnung vorübergehend sperren. Weitergehende Rechte bleiben unberührt.</p>
+            <section class="legal-block" id="availability" aria-labelledby="availability-title">
+              <h2 id="availability-title">4. Availability of the website</h2>
+              <p>The Provider strives to keep the website available. A certain availability is not guaranteed. The Provider may change, supplement or remove content at any time.</p>
             </section>
 
-            <section class="legal-block" id="laufzeit" aria-labelledby="laufzeit-title">
-              <h2 id="laufzeit-title">5. Laufzeit und Kündigung</h2>
-              <p>Die Laufzeit des Vertrags ergibt sich aus der Bestellung. Sie beginnt mit der Bereitstellung der Leistung und verlängert sich nur dann automatisch, wenn dies in der Bestellung ausdrücklich angegeben ist.</p>
-              <p>Der Kunde kann den Vertrag über die im Panel vorgesehene Funktion oder per E-Mail an <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a> kündigen. Die Kündigungsfrist ergibt sich aus der Bestellung. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt für beide Seiten unberührt.</p>
-              <p>Nach Ende des Vertrags kann der Anbieter die beim Kunden liegenden Daten löschen. Der Kunde kann vorher eine Sicherung (Backup) seiner Inhalte erstellen. Gesetzliche Aufbewahrungspflichten bleiben unberührt.</p>
+            <section class="legal-block" id="liability" aria-labelledby="liability-title">
+              <h2 id="liability-title">5. Liability</h2>
+              <p>The Provider is liable without limitation for intent and gross negligence as well as for damage resulting from injury to life, body or health. In the case of slightly negligent breach of essential contractual obligations (cardinal obligations), the Provider is liable up to the foreseeable damage typical for the contract. Essential contractual obligations are those whose fulfilment is necessary to enable the proper performance of the contract at all and on whose compliance the user may regularly rely.</p>
+              <p>Otherwise, liability for slight negligence is excluded. The Provider is in particular not liable for data loss to the extent that the damage is based on the fact that the user did not create their own backups. The above limitations of liability do not apply insofar as liability is mandatory by law or the Provider has fraudulently concealed a defect.</p>
             </section>
 
-            <section class="legal-block" id="verfuegbarkeit" aria-labelledby="verfuegbarkeit-title">
-              <h2 id="verfuegbarkeit-title">6. Verfügbarkeit und Wartung</h2>
-              <p>Der Anbieter bemüht sich um eine hohe Verfügbarkeit der Dienste. Eine bestimmte Verfügbarkeit (etwa eine bestimmte Prozentzahl) wird nicht garantiert, solange sie nicht ausdrücklich in der Leistungsbeschreibung zugesagt ist.</p>
-              <p>Geplante Wartungsarbeiten werden, wenn möglich, vorher angekündigt und in Zeiten mit geringer Nutzung gelegt. Von der Verfügbarkeit ausgenommen sind Ausfälle, die der Anbieter nicht zu vertreten hat, zum Beispiel höhere Gewalt, Störungen von Netzen, Angriffe Dritter oder Ausfälle von Rechenzentren und Vorleistern.</p>
+            <section class="legal-block" id="external-links" aria-labelledby="external-links-title">
+              <h2 id="external-links-title">6. External links</h2>
+              <p>This website contains links to external websites of third parties, on whose content the Provider has no influence. The respective provider or operator is responsible for the content of the linked pages. The linked pages were checked at the time of linking for possible legal violations; unlawful content was not apparent at that time.</p>
+              <p>Permanent control of the linked pages is not reasonable without concrete evidence of an infringement. If legal violations become known, such links will be removed immediately.</p>
             </section>
 
-            <section class="legal-block" id="pflichten" aria-labelledby="pflichten-title">
-              <h2 id="pflichten-title">7. Pflichten und Inhalte des Kunden</h2>
-              <p>Der Kunde ist für die Inhalte und Anwendungen verantwortlich, die er über das Panel betreibt oder bereitstellt. Er verpflichtet sich,</p>
-              <ul>
-                <li>keine rechtswidrigen Inhalte zu hosten oder zu verbreiten, insbesondere keine Inhalte, die Urheberrechte, Persönlichkeitsrechte oder sonstige Rechte Dritter verletzen, und keine jugendgefährdenden oder verfassungsfeindlichen Inhalte,</li>
-                <li>keine Angriffe auf Systeme, keine Überlastungs-, Umgehungs- oder Ausspähversuche und keine Manipulationen am Panel oder an der Infrastruktur vorzunehmen,</li>
-                <li>keine Spam-Nachrichten, Schadsoftware oder sonstige schädliche Programme zu versenden oder zu verbreiten,</li>
-                <li>seine Zugangsdaten sicher zu verwahren und Dritten keinen unbefugten Zugang zu ermöglichen,</li>
-                <li>nur Spiele, Anwendungen und Software einzusetzen, für die er die nötigen Rechte hat,</li>
-                <li>regelmäßig eigene Sicherungen seiner Daten zu erstellen, soweit ihm dies zumutbar ist.</li>
-              </ul>
-              <p>Verstößt der Kunde erheblich gegen diese Pflichten, kann der Anbieter Inhalte sperren oder entfernen und den Vertrag nach vorheriger Abmahnung aus wichtigem Grund kündigen. Bei schwerwiegenden Verstößen kann eine Abmahnung entfallen. Gesetzliche Ansprüche bleiben unberührt.</p>
+            <section class="legal-block" id="copyright" aria-labelledby="copyright-title">
+              <h2 id="copyright-title">7. Copyright</h2>
+              <p>The content and works on this website are subject to German copyright law. Further details are stated in the <a href="impressum.html">Impressum</a>. The VxPanel License applies to the VxPanel software and the source code of this website as stated there.</p>
             </section>
 
-            <section class="legal-block" id="haftung" aria-labelledby="haftung-title">
-              <h2 id="haftung-title">8. Haftung und Haftungsbegrenzung</h2>
-              <p>Der Anbieter haftet unbeschränkt für Vorsatz und grobe Fahrlässigkeit sowie für Schäden aus der Verletzung von Leben, Körper oder Gesundheit.</p>
-              <p>Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten (Kardinalpflichten) haftet der Anbieter begrenzt auf den vertragstypischen, vorhersehbaren Schaden. Wesentliche Vertragspflichten sind solche, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung der Kunde regelmäßig vertrauen darf.</p>
-              <p>Im Übrigen ist die Haftung bei leichter Fahrlässigkeit ausgeschlossen. Der Anbieter haftet insbesondere nicht für Datenverluste, soweit der Schaden darauf beruht, dass der Kunde keine eigenen Sicherungen angelegt hat. Die vorstehenden Haftungsbegrenzungen gelten nicht, soweit eine Haftung gesetzlich zwingend vorgeschrieben ist oder der Anbieter einen Mangel arglistig verschwiegen hat.</p>
+            <section class="legal-block" id="changes" aria-labelledby="changes-title">
+              <h2 id="changes-title">8. Changes to these terms</h2>
+              <p>The Provider may amend these terms for future use if users are appropriately informed of the change and it is reasonable for them. The version published on this website at the time of use applies. The date of the last update is shown at the top of this page.</p>
             </section>
 
-            <section class="legal-block" id="widerruf" aria-labelledby="widerruf-title">
-              <h2 id="widerruf-title">9. Widerrufshinweis für Verbraucher</h2>
-              <p>Verbraucher haben ein gesetzliches Widerrufsrecht für Fernabsatzverträge. Du kannst deine Vertragserklärung ohne Angabe von Gründen innerhalb von 14 Tagen widerrufen.</p>
-              <h3>Widerrufsbelehrung (Entwurf)</h3>
-              <p>Du hast das Recht, binnen 14 Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt 14 Tage ab dem Tag des Vertragsabschlusses. Um dein Widerrufsrecht auszuüben, musst du uns (Andrew Bressel, Hauptstraße 68, 29559 Wieren, Deutschland, E-Mail <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>) mittels einer eindeutigen Erklärung (zum Beispiel per E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest.</p>
-              <p>Wenn du diesen Vertrag widerrufst, erstatten wir alle Zahlungen, die wir von dir erhalten haben, unverzüglich und spätestens binnen 14 Tagen ab dem Tag zurück, an dem uns deine Mitteilung über den Widerruf zugegangen ist. Für die Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der ursprünglichen Zahlung eingesetzt hast, es sei denn, wir haben ausdrücklich etwas anderes vereinbart.</p>
-              <p>Beginnt die Leistung auf deinen ausdrücklichen Wunsch vor Ablauf der Widerrufsfrist, musst du uns einen angemessenen Betrag für die bis zum Widerruf erbrachten Leistungen zahlen. Dein Widerrufsrecht erlischt, wenn wir die Leistung vollständig erbracht haben und du vor Beginn ausdrücklich zugestimmt hast, dass wir mit der Leistung beginnen, und du bestätigt hast, dass du mit dem Beginn der Leistung dein Widerrufsrecht verlierst.</p>
-              <h3>Muster-Widerrufsformular</h3>
-              <p>Wenn du den Vertrag widerrufen willst, kannst du dieses Formular ausfüllen und per E-Mail senden:</p>
-              <p>An: Andrew Bressel, Hauptstraße 68, 29559 Wieren, E-Mail bresselandrew61@gmail.com<br>Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung: [Leistung eintragen]<br>Bestellt am: [Datum]<br>Name: [Name]<br>Anschrift: [Anschrift]<br>Datum: [Datum]</p>
-              <p><em>Hinweis:</em> Auch diese Widerrufsbelehrung ist Teil des Entwurfs und muss vor dem Livegang rechtlich geprüft werden.</p>
-            </section>
-
-            <section class="legal-block" id="aenderungen" aria-labelledby="aenderungen-title">
-              <h2 id="aenderungen-title">10. Änderungen der AGB</h2>
-              <p>Der Anbieter kann diese AGB mit Wirkung für die Zukunft ändern, soweit der Kunde angemessen über die Änderung informiert wird, die Änderung für den Kunden zumutbar ist und den Vertragszweck nicht beeinträchtigt.</p>
-              <p>Die geänderten AGB gelten als genehmigt, wenn der Kunde nicht innerhalb einer angemessenen Frist nach der Mitteilung widerspricht. Auf das Widerspruchsrecht und die Folgen eines Widerspruchs wird der Anbieter in der Mitteilung ausdrücklich hinweisen. Widerspricht der Kunde, gilt der Vertrag zu den bisherigen Bedingungen weiter; der Kunde kann ihn in diesem Fall bis zum Wirksamwerden der Änderung kündigen. Änderungen von Preisen oder Hauptleistungspflichten gelten nicht als automatisch genehmigt.</p>
-            </section>
-
-            <section class="legal-block" id="schluss" aria-labelledby="schluss-title">
-              <h2 id="schluss-title">11. Schlussbestimmungen</h2>
-              <p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Sind Kunde und Anbieter Unternehmer, ist Gerichtsstand der Sitz des Anbieters. Bei Verbrauchern gelten die gesetzlichen Gerichtsstandsregeln.</p>
-              <p>Der Anbieter ist nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).</p>
-              <p>Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt. An die Stelle der unwirksamen Bestimmung tritt die gesetzliche Regelung.</p>
-              <p>Stand: Dezember 2026 (Entwurf).</p>
+            <section class="legal-block" id="final" aria-labelledby="final-title">
+              <h2 id="final-title">9. Governing law and final provisions</h2>
+              <p>The law of the Federal Republic of Germany applies, excluding the UN Convention on Contracts for the International Sale of Goods. If the user is an entrepreneur, the place of jurisdiction is the Provider’s place of business. For consumers, the statutory rules on jurisdiction apply.</p>
+              <p>The Provider is neither obliged nor willing to participate in dispute resolution proceedings before a consumer arbitration board (§ 36 VSBG). Should individual provisions of these terms be or become invalid, the validity of the remaining provisions remains unaffected. The statutory provision takes the place of the invalid provision.</p>
             </section>
           </div>
 
-          <nav class="legal-back" aria-label="Weitere rechtliche Seiten">
-            <a href="index.html"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg> Zur Startseite</a>
+          <nav class="legal-back" aria-label="More legal pages">
+            <a href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back to home</a>
             <a href="impressum.html">Impressum</a>
-            <a href="datenschutz.html">Datenschutz</a>
+            <a href="datenschutz.html">Privacy Policy</a>
+            <a href="license.html">License</a>
           </nav>
         </div>
       </div>
@@ -208,52 +145,50 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="VxPanel – zur Startseite">
-          <img src="assets/img/logo-mark.svg" width="38" height="38" alt="">
-          <span class="brand-name">VxPanel<span class="brand-dot">.</span></span>
+        <a class="brand" href="index.html" aria-label="VxPanel – home">
+          <img src="assets/img/logo-mark.svg" width="28" height="28" alt="">
+          <span>VxPanel</span>
         </a>
-        <p>Das Control Panel für Gameserver, Anwendungen und eigene Infrastruktur. In Entwicklung – mit klarem Plan.</p>
-        <span class="footer-status"><span class="status-dot status-dot--amber" aria-hidden="true"></span> Panel in Entwicklung</span>
+        <p>A free, self-hosted control panel for game servers. Built by Vxlancity, one piece at a time.</p>
+        <span class="footer-status"><span class="status-dot" aria-hidden="true"></span> In development</span>
       </div>
 
-      <div class="footer-col">
-        <h2>Entdecken</h2>
+      <nav class="footer-col" aria-labelledby="footer-product">
+        <h2 id="footer-product">Product</h2>
         <ul>
-          <li><a href="index.html#funktionen">Funktionen</a></li>
-          <li><a href="index.html#panel">Panel-Vorschau</a></li>
-          <li><a href="index.html#infrastruktur">VPS &amp; Root</a></li>
-          <li><a href="index.html#spiele">Spiele</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#install">Install</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#license">License</a></li>
           <li><a href="index.html#faq">FAQ</a></li>
         </ul>
-      </div>
+      </nav>
 
-      <div class="footer-col">
-        <h2>Rechtliches</h2>
+      <nav class="footer-col" aria-labelledby="footer-project">
+        <h2 id="footer-project">Project</h2>
+        <ul>
+          <li><a href="mailto:bresselandrew61@gmail.com">Contact</a></li>
+          <li><a href="license.html">VxPanel License</a></li>
+          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-legal">
+        <h2 id="footer-legal">Legal</h2>
         <ul>
           <li><a href="impressum.html">Impressum</a></li>
-          <li><a href="datenschutz.html">Datenschutz</a></li>
-          <li><a href="agb.html" aria-current="page">AGB</a></li>
-          <li><a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenz (Apache 2.0) <span aria-hidden="true">↗</span></a></li>
+          <li><a href="datenschutz.html">Privacy Policy</a></li>
+          <li><a href="agb.html" aria-current="page">Terms of Use</a></li>
         </ul>
-      </div>
-
-      <div class="footer-col">
-        <h2>Projekt</h2>
-        <ul>
-          <li><a href="index.html#verfuegbar">Zugang</a></li>
-          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </div>
+      </nav>
     </div>
 
     <div class="container footer-bottom">
-      <p>© 2026 Vxlancity · VxPanel. Lizenziert unter <a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>.</p>
+      <p>© 2026 Vxlancity · VxPanel. Free to use under the <a href="license.html">VxPanel License</a>.</p>
       <a class="watermark" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </footer>
 
-  <script src="assets/js/site-data.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# VxPanel-Website – statisches Hosting ohne Build-Schritt
+# VxPanel-Website – static hosting, no build step
 [build]
   publish = "."
 
@@ -23,3 +23,8 @@
   for = "/assets/img/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

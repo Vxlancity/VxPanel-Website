@@ -1,195 +1,184 @@
 # VxPanel – Website
 
-Landingpage für **VxPanel**, das geplante Control Panel für Gameserver, Anwendungen und eigene Infrastruktur (VPS/Rootserver bei Bedarf).
+Product website for **VxPanel**, a free, self-hosted control panel for game servers.
+The website is a pure static site: **no build step, no framework, no external fonts, no CDNs, no tracking**. It only loads local files.
 
-Die Seite ist eine reine statische Website: **kein Build-Schritt, kein Framework, keine externen Schriften, keine CDNs, kein Tracking**. Sie lädt nur lokale Dateien und lässt sich überall hosten, wo statische Dateien ausgeliefert werden.
+> **Status:** VxPanel is in development. The first release focuses on users, roles and team permissions. Server tools follow step by step. The website reflects that status and makes no claims about dates or features that do not exist yet.
 
-> **Stand:** Das Hauptpanel ist noch in Entwicklung. Die Website zeigt eine Vorschau. Alle Oberflächen, Spiele, Konfigurationen und Zahlen auf der Seite sind klar als Beispiele bzw. Demo-Daten gekennzeichnet.
+Live site: <https://vxlancity.github.io/VxPanel-Website/>
 
 ---
 
-## Aufbau
+## Structure
 
 ```text
 .
-├── index.html                 Startseite (Hero, Funktionen, Panel-Vorschau, VPS, Spiele, Zugang, FAQ)
-├── impressum.html             Impressum (§ 5 DDG), Stand Dezember 2026
-├── datenschutz.html           Datenschutzerklärung, Stand Dezember 2026
-├── agb.html                   AGB-Entwurf, Stand Dezember 2026 (vor dem Livegang prüfen lassen)
+├── index.html                 Landing page (hero, install, features, roadmap, license, FAQ)
+├── license.html               The VxPanel License 1.0 (styled page)
+├── impressum.html             Impressum (§ 5 DDG), last updated December 2026
+├── datenschutz.html           Privacy Policy, last updated December 2026
+├── agb.html                   Terms of Use (AGB), last updated December 2026
+├── install.sh                 Installer script (served at /install.sh on the live site)
 ├── assets/
 │   ├── css/
-│   │   ├── base.css           Grundwerte/Farben (:root), Header, Hero, Ticker
-│   │   ├── features.css       Feature-Bento
-│   │   ├── panel.css          Panel-Vorschau
-│   │   ├── sections.css       VPS, Spiele, Zugang, FAQ, Footer, Rechtliches
-│   │   └── responsive.css     Animationen, Media Queries, reduzierte Bewegung, Druck
-│   ├── js/site-data.js        zentrale Inhalte: Links, Spiele, VPS-Beispiele
-│   ├── js/app.js              Navigation, Filter, Tabs, Links, Scroll-Animationen
-│   └── img/                   Logo-Marke, Favicon (SVG + PNG) und Apple-Touch-Icon
-├── .github/workflows/pages.yml  automatische Veröffentlichung auf GitHub Pages
-├── netlify.toml               Konfiguration für Netlify (Header, Cache)
-├── vercel.json                Konfiguration für Vercel (Header, Cache)
-├── LICENSE                    Apache License 2.0 (unverändert)
+│   │   ├── base.css           Tokens (:root), fonts, reset, buttons, header, footer
+│   │   ├── sections.css       Hero, install card, features, roadmap, license, FAQ, legal pages
+│   │   └── responsive.css     Media queries, reduced motion, print
+│   ├── fonts/                 Ubuntu and Ubuntu Mono (woff2, latin) + Ubuntu Font Licence
+│   ├── js/app.js              Navigation, copy button, scroll reveal
+│   └── img/                   Logo mark, favicon (SVG + PNG) and Apple touch icon
+├── .github/workflows/pages.yml  Automatic deploy to GitHub Pages
+├── netlify.toml               Netlify config (headers, cache)
+├── vercel.json                Vercel config (headers, cache)
+├── LICENSE                    VxPanel License 1.0
 └── README.md
 ```
 
-Jede Seite enthält oben in der Statusleiste und unten im Footer die Watermark **„Made By Vxlancity“** mit Link auf <https://github.com/Vxlancity>. Im Footer jeder Seite stehen außerdem **Impressum**, **Datenschutz** und **AGB** – auf dem Handy ohne Aufklappmenü, also mit einem Klick erreichbar.
+Every page has the same header and footer. The footer links **Impressum**, **Privacy Policy** and **Terms of Use** on every page. All internal paths are relative, so the site also works in a subfolder.
 
 ---
 
-## Lokal starten
-
-Im Projektordner:
+## Run locally
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Danach <http://localhost:4173> öffnen. Alternativ geht jeder andere einfache Webserver, zum Beispiel:
+Then open <http://localhost:4173>. Any other static file server works too.
+
+---
+
+## Installer (`install.sh`)
+
+The website shows one command:
 
 ```bash
-npx serve .
+curl -fsSL https://vxlancity.github.io/VxPanel-Website/install.sh | bash
 ```
 
-Ein Doppelklick auf `index.html` funktioniert meistens auch, für ein realistisches Verhalten (Links, Pages-Pfade) ist der lokale Server aber besser.
+What the script does:
+
+1. Checks that it runs as root on Linux with Ubuntu 22.04/24.04 LTS or Debian 11/12/13.
+2. Installs missing packages (`git`, `curl`) with `apt-get`.
+3. Clones the VxPanel panel repository (`https://github.com/Vxlancity/VxPanel.git`, branch `main` by default) into `/opt/vxpanel`.
+4. Runs `setup.sh` or `install.sh` from the panel repository if it ships one.
+
+Until the first public VxPanel release exists, the clone fails and the script stops with a clear message. Nothing is changed on the server in that case.
+
+Options: `--dir DIR`, `--branch NAME`, `--repo URL`, `--skip-deps`, `--help`.
+
+When the panel repository is published, keep the default URL or update `VXPANEL_REPO` in `install.sh`, and update the supported systems in `install.sh` and in the FAQ on `index.html` if they change.
+
+Test the script syntax with `bash -n install.sh`.
 
 ---
 
-## Inhalte ändern
+## Editing content
 
-### 1. Links, Spiele und VPS-Beispiele: `assets/js/site-data.js`
+### Landing page: `index.html`
 
-Die Datei ist kommentiert und enthält drei Bereiche:
+All texts are written directly in the HTML, in clearly marked sections:
 
-- **`links`**
-  - `panel`: Adresse des Panel-Logins, z. B. `"https://panel.vxpanel.de"`.
-  - `discord`: Einladungslink zum Discord, z. B. `"https://discord.gg/xxxxxxxx"`.
-  - Solange ein Feld leer (`""`) ist, bleibt der zugehörige Bereich als **„Bald verfügbar“** markiert und die Buttons in den Zugangs-Karten sind deaktiviert. Sobald du eine Adresse einträgst, werden die Buttons automatisch aktiv und öffnen den Link in einem neuen Tab. Das gilt auch für den „Panel-Login“-Button im Header.
-- **`gameCategories` und `games`**
-  - Die Kategorien erscheinen automatisch als Filter über der Spiele-Auswahl.
-  - Jedes Spiel hat `name`, `category`, `detail`, `glyph` (Kürzel auf der Kachel) und `tone` (1–6 für die Farbvariante).
-  - Die Liste ist eine Beispielauswahl. Bitte vor dem Start durch die tatsächlich unterstützten Titel ersetzen oder den Hinweis „Beispielauswahl“ stehen lassen, solange sie nicht final ist.
-- **`vpsPlans`**
-  - Beispielhafte Konfigurationen für den VPS-/Rootserver-Bereich. `price` ist bewusst „Preis folgt“. Echte Preise erst eintragen, wenn sie feststehen; die Kennzeichnung „Beispiel“ ggf. anpassen.
+- **Hero + install**: claim, intro, install card (`id="install"`).
+- **Features** (`#features`): users, roles and teams (first release); game servers; files, configs and backups (planned).
+- **Roadmap** (`#roadmap`): what is in the first release and what follows step by step.
+- **License** (`#license`): summary of the license.
+- **FAQ** (`#faq`): one `<details>` block per question.
 
-### 2. Texte, FAQ und Struktur: `index.html`
+If you change the header or footer, copy the same change to `license.html`, `impressum.html`, `datenschutz.html` and `agb.html`.
 
-Alle übrigen Texte stehen direkt und lesbar im HTML:
+### Colors and fonts: `assets/css/base.css`
 
-- **Hero:** Claim, Einleitungstext und Buttons im Abschnitt `<!-- HERO -->`.
-- **Funktionen:** die sieben Karten im Abschnitt `<!-- FEATURES -->`.
-- **Panel-Vorschau:** die vier Bereiche Übersicht, Konsole, Backups und Dateien im Abschnitt `<!-- PANEL-VORSCHAU -->`. Die Werte dort sind Demo-Daten.
-- **VPS/Rootserver:** Einleitung und Listen im Abschnitt `<!-- VPS / ROOT -->`. Die Karten selbst kommen aus `site-data.js`.
-- **Spiele & Aktionen:** Überschrift, Hinweis und das Aktionspanel im Abschnitt `<!-- SPIELE -->`.
-- **Bald verfügbar:** Texte und Karten im Abschnitt `<!-- BALD VERFÜGBAR -->`.
-- **FAQ:** die Fragen und Antworten im Abschnitt `<!-- FAQ -->` (jeweils ein `<details>`-Block).
-- **Footer:** Links, Copyright und Lizenzhinweis. Der Footer ist auf allen vier Seiten gleich aufgebaut. Wenn du dort etwas änderst, ziehe die Änderung auf `impressum.html`, `datenschutz.html` und `agb.html` nach.
+All tokens are in `:root`:
 
-### 3. Farben und Design: `assets/css/base.css`
-
-Die Grundwerte stehen in `assets/css/base.css` in `:root`. Für einen neuen Look reichen meist diese Variablen:
-
-| Variable | Bedeutung | Standard |
+| Variable | Meaning | Default |
 | --- | --- | --- |
-| `--bg` | Seitenhintergrund | `#04090f` |
-| `--surface`, `--surface-2`, `--surface-3` | Karten und Flächen | dunkle Blautöne |
-| `--cyan`, `--cyan-bright`, `--cyan-deep` | Hauptakzent | `#4cdcf6` / `#8cefff` / `#0aa8cc` |
-| `--amber` | Hinweise, „Bald verfügbar“, Demo-Markierungen | `#ffb454` |
-| `--green` | Status „läuft“ / „gesichert“ | `#58e3a4` |
-| `--text`, `--text-soft`, `--muted` | Schriftfarben | helle Blau-/Grautöne |
-| `--font-sans`, `--font-mono` | Schriftfamilien | Systemschriften (keine externen Downloads) |
+| `--bg`, `--bg-deep`, `--bg-footer` | Page and section backgrounds | `#0c0c0c` / `#090909` / `#080808` |
+| `--surface`, `--surface-2` | Cards and panels | `#111111` / `#161616` |
+| `--line`, `--line-strong` | Borders | white at 9 % / 18 % |
+| `--text`, `--text-soft`, `--muted`, `--dim` | Text colors | white / `#c4c4c4` / `#949494` / `#6b6b6b` |
+| `--font-sans`, `--font-mono` | Font families | Ubuntu, Ubuntu Mono (local files) |
 
-Die Spielkacheln haben zusätzlich sechs eigene Farbvarianten (`.tone-1` bis `.tone-6`) in `assets/css/sections.css`. Die übrigen Dateien bauen darauf auf: `features.css` (Feature-Karten), `panel.css` (Panel-Vorschau), `sections.css` (VPS, Spiele, Zugang, FAQ, Footer, Rechtliches) und `responsive.css` (Animationen, Media Queries, Druck). Die Reihenfolge im HTML nicht ändern.
+The look is intentionally monochrome: near-black surfaces, white type, thin lines and white primary buttons. Section backgrounds alternate between `--bg` and `--bg-deep`, separated by `1px` lines.
 
-### 4. Rechtliches: `impressum.html`, `datenschutz.html`, `agb.html`
+### License: `LICENSE`, `license.html`
 
-- **`impressum.html`** enthält die Angaben gemäß § 5 DDG (Andrew Bressel, Hauptstraße 68, 29559 Wieren, Deutschland, E-Mail bresselandrew61@gmail.com), die Verantwortlichkeit für den Inhalt, Haftungsausschlüsse und das Urheberrecht.
-- **`datenschutz.html`** beschreibt ehrlich, was tatsächlich passiert: Hosting über GitHub Pages (oder Netlify/Vercel, falls du umstellst), Server-Logfiles, Systemschriften ohne externe requests, keine Cookies, kein Tracking, kein Cookie-Banner. Wenn du einen Hoster wechselst, musst du den Abschnitt „Hosting und Server-Logfiles“ anpassen.
-- **`agb.html`** ist ein **Entwurf** (Stand Dezember 2026) und oben sowie unten klar als solcher gekennzeichnet. Preise, Laufzeiten und Zahlungsarten sind noch nicht fest und müssen vor dem Livegang ergänzt und rechtlich geprüft werden.
+`LICENSE` holds the canonical **VxPanel License 1.0** text. `license.html` shows the same text as a styled page with a short summary. If you change the license, update both files, bump the version and date, and check the FAQ and footer references.
 
-Wenn du das Panel live schaltest (Login, Discord, Bestellungen, Zahlungen), müssen Datenschutzerklärung und AGB erweitert werden (z. B. Konto-, Bestell- und Zahlungsdaten, Zahlungsdienstleister). Das ist keine Rechtsberatung.
+### Legal pages
 
-### 5. Favicon und Apple-Touch-Icon
+- `impressum.html` – information pursuant to § 5 DDG: Andrew Bressel, Hauptstraße 68, 29559 Wieren, Germany, email bresselandrew61@gmail.com, plus liability and copyright notes.
+- `datenschutz.html` – describes what actually happens: hosting with GitHub Pages, server log files, no cookies, no tracking, local fonts, email contact via Google, rights under the GDPR.
+- `agb.html` – terms for the website and the free software. The site sells nothing; the VxPanel License governs the software.
 
-- `assets/img/favicon.svg` – modernes Tab-Icon.
-- `assets/img/favicon-32.png` – PNG-Fallback (32 × 32).
-- `assets/img/apple-touch-icon.png` – Icon für iOS-Homescreens (180 × 180, volle Fläche ohne Transparenz).
+If you change the hoster or add features that process personal data (accounts, payments, analytics), update the privacy policy and terms before you ship. This is not legal advice.
 
-Alle drei sind eigene, aus dem Logo abgeleitete Dateien und in allen vier HTML-Seiten eingebunden.
+### Fonts
+
+Ubuntu and Ubuntu Mono are bundled as local `woff2` files (latin subset) in `assets/fonts/` and licensed under the Ubuntu Font Licence 1.0 (`assets/fonts/UbuntuFontLicence.txt`). The page loads no fonts from Google or other third parties.
+
+### Icons
+
+- `assets/img/logo-mark.svg` – brand mark used in header, hero and footer.
+- `assets/img/favicon.svg` and `favicon-32.png` – tab icon.
+- `assets/img/apple-touch-icon.png` – iOS home screen icon (180 × 180, opaque).
+
+All icons are original files derived from the VxPanel mark. The inline SVG sprite in each page holds the small interface icons (`<use href="#i-...">`).
 
 ---
 
-## Veröffentlichen
+## Deploying
 
-### GitHub Pages (Workflow liegt bereit)
+### GitHub Pages (current setup)
 
-Der Workflow `.github/workflows/pages.yml` ist enthalten. Er prüft zuerst, ob GitHub Pages im Repository auf **GitHub Actions** gestellt ist. Nur dann wird veröffentlicht; sonst endet der Lauf mit einem Hinweis und ohne Fehler.
+The repository is public and GitHub Pages is set to **GitHub Actions**. The workflow `.github/workflows/pages.yml` runs on every push to `main` and deploys the repository root to <https://vxlancity.github.io/VxPanel-Website/>.
 
-GitHub Pages ist im GitHub-Free-Plan nur für **öffentliche** Repositories verfügbar. Das Repository muss also öffentlich sein (oder du nutzt einen Plan, der Pages für private Repositories enthält).
+You can also start it manually: **Actions → Website auf GitHub Pages veröffentlichen → Run workflow**. If Pages is ever switched off, set **Settings → Pages → Source** back to **GitHub Actions**.
 
-Danach einmalig:
+Because the whole repository root is deployed, `install.sh` is available at <https://vxlancity.github.io/VxPanel-Website/install.sh>.
 
-1. Im Repository **Settings → Pages** öffnen.
-2. Unter **Build and deployment → Source** die Option **GitHub Actions** wählen.
-3. Auf `main` pushen oder unter **Actions → Website auf GitHub Pages veröffentlichen → Run workflow** manuell starten.
+**Custom domain / other hoster:** GitHub Pages provides HTTPS automatically. If you add a custom domain, set it under **Settings → Pages → Custom domain** and enable **Enforce HTTPS**. On Netlify or Vercel, enable HTTPS and **Force HTTPS**.
 
-Die Seite läuft dann unter `https://vxlancity.github.io/VxPanel-Website/`. Alle Pfade sind relativ, damit das Projekt auch in einem Unterordner funktioniert. Ist Pages einmal aktiv, veröffentlicht jeder weitere Push auf `main` automatisch.
+### Netlify and Vercel
 
-**HTTPS:** GitHub Pages liefert die Seite automatisch über HTTPS aus und leitet HTTP auf HTTPS um. Sobald du eine **eigene Domain** oder einen **eigenen Hoster** nutzt, musst du dort ein SSL-Zertifikat aktivieren und HTTPS erzwingen (z. B. „Force HTTPS“ bei Netlify, „HTTPS Only“ bzw. Redirect bei Vercel). Trage die Domain unter **Settings → Pages → Custom domain** ein und richte sie beim Domain-Anbieter ein.
+`netlify.toml` and `vercel.json` deploy the repository root without a build step. Both set:
 
-### Netlify
-
-`netlify.toml` ist enthalten. In Netlify das Repository verbinden (das geht auch mit privaten GitHub-Repositories), als Publish-Verzeichnis wird `.` genutzt, ein Build-Befehl ist nicht nötig. Netlify liefert HTTPS automatisch; die Option **Force HTTPS** kannst du zusätzlich aktivieren.
-
-### Vercel
-
-`vercel.json` ist enthalten. In Vercel das Repository importieren (auch privat möglich); das Framework-Preset kann auf „Other“ stehen bleiben, Output-Verzeichnis ist das Projekt-Root. Vercel liefert HTTPS automatisch.
-
-### Sicherheits- und Cache-Header
-
-`netlify.toml` und `vercel.json` setzen für alle Seiten:
-
-- `Content-Security-Policy` (nur eigene Quellen, keine externen Skripte, Schriften oder Bilder),
+- `Content-Security-Policy` (own sources only),
 - `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`,
-- `Strict-Transport-Security` (HSTS) und `Cross-Origin-Opener-Policy`,
-- `Cache-Control: no-cache` für HTML, damit Änderungen sofort ankommen, und längere Cache-Zeiten für `/assets/` (`max-age=3600`, Bilder `max-age=86400`).
+- `Strict-Transport-Security` (HSTS) and `Cross-Origin-Opener-Policy`,
+- `Cache-Control: no-cache` for HTML pages and longer cache times for `/assets/`.
 
-**GitHub Pages erlaubt keine eigenen Header.** Dort gelten die Vorgaben von GitHub; CSP, HSTS und eigene Cache-Regeln sind nur bei Netlify, Vercel oder einem eigenen Server möglich.
+**GitHub Pages does not allow custom headers.** CSP, HSTS and custom cache rules only apply on Netlify, Vercel or your own server.
 
-### Auftragsverarbeitung (AVV)
+### Data processing agreements (AVV / DPA)
 
-- **GitHub Pages:** GitHub bietet das *Data Processing Addendum (GitHub-DPA)* für die Auftragsverarbeitung an. Es gilt für GitHub-Konten und deckt auch GitHub Pages ab. Zeichne es ab bzw. akzeptiere es über dein GitHub-Konto und bewahre es auf.
-- **Netlify / Vercel:** Auch dort gibt es ein Data Processing Addendum; schließe es im jeweiligen Konto ab.
-- **Eigener Webhoster:** Schließe vor dem Livegang einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO (AVV) mit dem Hoster ab. Ohne AVV darfst du dort keine personenbezogenen Daten (auch keine IP-Adressen in Logfiles) verarbeiten lassen.
-
-Das ist keine Rechtsberatung; prüfe den AVV im Zweifel mit einem Anwalt oder einer Verbraucherzentrale.
-
-### Andere Hoster
-
-Den kompletten Ordner hochladen (ohne `.github`). Es gibt keine Server-Logik und keine Datenbank.
+- **GitHub Pages:** GitHub provides the *Data Processing Addendum (GitHub-DPA)* for accounts and GitHub Pages. Accept it in your GitHub account and keep a copy.
+- **Netlify / Vercel:** each offers its own Data Processing Addendum; accept it in the respective account.
+- **Own hoster:** sign a data processing agreement under Art. 28 GDPR before going live.
 
 ---
 
-## Datenschutz & externe Anfragen
+## Privacy & external requests
 
-Die Seite erzeugt **keine externen Netzwerkanfragen**. Es gibt keine Google Fonts, kein Google Analytics, keine CDNs und keine Karten-Dienste. Schriften sind Systemschriften; Logos, Icons und Favicons liegen als lokale Dateien im Repo. Das kann im Browser unter Entwicklertools → Netzwerk geprüft werden: Alle Anfragen gehen an die eigene Domain.
+The site makes **no external network requests**: no Google Fonts, no analytics, no CDNs, no maps. Fonts, icons and images are local files. You can verify this in the browser dev tools under Network: every request goes to your own domain.
 
-Es werden **keine Cookies** gesetzt – deshalb gibt es auch keinen Cookie-Banner.
-
----
-
-## Barrierefreiheit & Tempo
-
-- Semantisches HTML, „Zum Inhalt springen“-Link, sichtbare Fokus-Stile.
-- Mobile Navigation mit `aria-expanded`, Panel-Tabs mit Tastatursteuerung (Pfeiltasten, Pos1, Ende), Filter mit `aria-pressed`.
-- FAQ ohne JavaScript nutzbar (`<details>`).
-- Animationen werden bei `prefers-reduced-motion` abgeschaltet.
-- Keine externen Schriften, Skripte, Bilder oder Tracker; nur lokale CSS-/JS-Dateien und kleine SVGs/PNGs.
+The site sets **no cookies** and stores nothing in local storage, so there is no cookie banner.
 
 ---
 
-## Lizenz & Credits
+## Accessibility & performance
 
-- © 2026 Vxlancity
-- Lizenziert unter der **Apache License 2.0** – siehe [`LICENSE`](LICENSE). Die Lizenzdatei bleibt unverändert im Repository.
-- Website und Design: **Made By Vxlancity** – <https://github.com/Vxlancity>
+- Semantic HTML, a skip link on every page and visible focus styles.
+- Mobile navigation with `aria-expanded`, `aria-controls`, Escape to close and click-outside to close.
+- FAQ uses native `<details>` elements and works without JavaScript.
+- Copy button has a live status message for screen readers and a fallback when the Clipboard API is not available.
+- Animations are disabled with `prefers-reduced-motion`; a print stylesheet is included.
+- No external resources; only local CSS, JS, fonts and small images.
+
+---
+
+## License & credits
+
+- © 2026 Vxlancity (Andrew Bressel)
+- VxPanel software and this website are provided under the **VxPanel License 1.0** – see [`LICENSE`](LICENSE) and the [license page](https://vxlancity.github.io/VxPanel-Website/license.html).
+- Website and design: **Made By Vxlancity** – <https://github.com/Vxlancity>

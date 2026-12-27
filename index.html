@@ -1,672 +1,308 @@
 <!DOCTYPE html>
-<html lang="de" class="no-js">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VxPanel – Deine Server. Ein Panel. Keine Grenzen.</title>
-  <meta name="description" content="VxPanel wird das Control Panel für Gameserver, Anwendungen und eigene Infrastruktur. Verwalte Server, Mods, Backups, Dateien und dein Team an einem Ort – bald verfügbar.">
-  <meta name="theme-color" content="#04090f">
-  <meta property="og:title" content="VxPanel – Deine Server. Ein Panel. Keine Grenzen.">
-  <meta property="og:description" content="Das Control Panel für Gameserver, Anwendungen und eigene Infrastruktur. Bald verfügbar.">
+  <title>VxPanel – One panel. Every game server.</title>
+  <meta name="description" content="VxPanel is a free, self-hosted control panel for game servers. In development: the first release focuses on users, roles and team permissions. Install script and license included.">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta property="og:title" content="VxPanel – One panel. Every game server.">
+  <meta property="og:description" content="A free, self-hosted control panel for game servers. In development: users, roles and team permissions first, the rest step by step.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="VxPanel">
+  <meta property="og:locale" content="en_US">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/features.css">
-  <link rel="stylesheet" href="assets/css/panel.css">
   <link rel="stylesheet" href="assets/css/sections.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
-  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Icon-Sprite (dekorativ, wird über <use> eingebunden) -->
+  <!-- Icon sprite (decorative, referenced via <use>) -->
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h2a4.5 4.5 0 0 1 4.5 4.5V20M16 5.2a3.2 3.2 0 0 1 0 6.1M20.5 20v-1.5a4.5 4.5 0 0 0-3-4.2"/></symbol>
     <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
-    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7.5 8h9a5 5 0 0 1 4.8 6.3l-.8 2.9a2.5 2.5 0 0 1-4.4.9L14.5 16h-5l-1.6 2.1a2.5 2.5 0 0 1-4.4-.9l-.8-2.9A5 5 0 0 1 7.5 8Z"/><path d="M7 12.5h3M8.5 11v3M15.5 11.5h.01M18 13.5h.01"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></symbol>
     <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="1"/><path d="M5 8.5V20h14V8.5M9.5 12.5h5"/></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7.5 9.5 3.2 2.8-3.2 2.8M12.5 15h4"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h2a4.5 4.5 0 0 1 4.5 4.5V20M16 5.2a3.2 3.2 0 0 1 0 6.1M20.5 20v-1.5a4.5 4.5 0 0 0-3-4.2"/></symbol>
-    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14L17 12h4"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 2.5v4M14.5 2.5v4M9.5 17.5v4M14.5 17.5v4M2.5 9.5h4M2.5 14.5h4M17.5 9.5h4M17.5 14.5h4"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6l8-3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.2"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6.5l2 2H21V19H3V6.5Z"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/></symbol>
-    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 9.5h8M8 13h5"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
-    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.4M20 4.5V11h-6.5"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
-    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M13 6c3.5-3.5 7.5-3.5 8-3.5.5.5.5 4.5-3.5 8.5l-3.5 3.5-4.5-4.5L13 6Z"/><path d="M9.5 10 5 11.5 3 17l4.5-1M14 14.5 12.5 19 7 21l1-4.5M7.5 16.5l-2.5 2.5"/><circle cx="15.8" cy="8.2" r="1.3"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.5 1.4-4.5-2.3-6-3m12 6v-3.6c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.6 1.4a12.3 12.3 0 0 0-6.4 0C6.1 2.5 5 2.8 5 2.8a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.6 9.4c0 4.6 2.7 5.7 5.5 6-.5.5-.6.9-.6 1.6V22"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></symbol>
   </svg>
 
-  <!-- Watermark oben -->
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <p class="topbar-status"><span class="status-dot status-dot--amber" aria-hidden="true"></span><span class="topbar-long">VxPanel ist in Entwicklung</span><span class="topbar-short">In Entwicklung</span></p>
-      <a class="topbar-credit" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-
   <header class="site-header" data-header>
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="VxPanel – zur Startseite">
-        <img src="assets/img/logo-mark.svg" width="38" height="38" alt="">
-        <span class="brand-name">VxPanel<span class="brand-dot">.</span></span>
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="VxPanel – home">
+        <img src="assets/img/logo-mark.svg" width="28" height="28" alt="">
+        <span>VxPanel</span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen" data-nav-toggle>
-        <span></span><span></span>
-      </button>
-
-      <nav class="primary-nav" id="primary-nav" aria-label="Hauptnavigation">
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <ul>
-          <li><a href="#funktionen">Funktionen</a></li>
-          <li><a href="#panel">Panel</a></li>
-          <li><a href="#infrastruktur">VPS &amp; Root</a></li>
-          <li><a href="#spiele">Spiele</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#license">License</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
-        <a class="btn btn-primary btn-sm nav-cta" data-link="panel" data-link-label-active="Panel öffnen" href="#verfuegbar">Panel-Login</a>
       </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#install">Install</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu" data-nav-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="inhalt">
+  <main id="main">
 
-    <!-- ================= HERO ================= -->
+    <!-- ================= HERO + INSTALL ================= -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="kicker kicker--hero reveal">Games · Apps · Infrastructure</p>
-          <h1 id="hero-title" class="reveal" style="--delay: 60ms">Deine Server.<br><span class="text-cyan">Ein Panel.</span><br>Keine Grenzen.</h1>
-          <p class="hero-lead reveal" style="--delay: 120ms">VxPanel wird das Control Panel für Gameserver, Anwendungen und eigene Infrastruktur. Verwalte deine Welten, dein Team und deine Ressourcen an einem Ort – bald auch mit VPS und Rootserver, wenn du mehr brauchst.</p>
-          <div class="hero-actions reveal" style="--delay: 180ms">
-            <a class="btn btn-primary" href="#panel">Panel-Vorschau ansehen <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-ghost" href="#verfuegbar"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Was kommt?</a>
-          </div>
-          <ul class="hero-points reveal" style="--delay: 240ms" aria-label="Was VxPanel bietet">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Für Games &amp; Anwendungen</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> VPS &amp; Root bei Bedarf</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Für dein ganzes Team</li>
-          </ul>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-rays" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <p class="hero-brand reveal">
+          <img src="assets/img/logo-mark.svg" width="26" height="26" alt="">
+          <span>VxPanel</span>
+          <span class="hero-brand-tag"><span class="status-dot" aria-hidden="true"></span> In development</span>
+        </p>
+
+        <h1 id="hero-title" class="reveal">One panel.<br><span class="dim">Every game server.</span></h1>
+
+        <p class="hero-lead reveal">VxPanel is a free, self-hosted control panel for game servers. It is in active development: the first release focuses on users, roles and team permissions, and the rest follows step by step.</p>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary btn-lg" href="#install">Install VxPanel <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost btn-lg" href="#features">Explore features</a>
         </div>
 
-        <div class="hero-visual reveal" style="--delay: 160ms" aria-hidden="true">
-          <span class="visual-ring visual-ring--outer"></span>
-          <span class="visual-ring visual-ring--inner"></span>
+        <ul class="hero-meta reveal">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free under the VxPanel License</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Self-hosted on your server</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No account needed</li>
+        </ul>
 
-          <div class="terminal">
-            <div class="terminal-bar">
-              <span class="terminal-dots"><i></i><i></i><i></i></span>
-              <span class="terminal-title">vxpanel / bootstrap</span>
+        <!-- Install card -->
+        <div class="install-card reveal" id="install">
+          <div class="install-head">
+            <div>
+              <p class="kicker kicker--line">Self-host</p>
+              <h2 class="install-title">Install VxPanel</h2>
+              <p class="install-sub">SSH into a fresh Linux host as root, paste the command, and follow the prompts.</p>
             </div>
-            <div class="terminal-body">
-              <p class="t-line"><span class="t-prompt">$</span> vxpanel boot --stack game</p>
-              <p class="t-line t-ok"><span class="t-mark">✓</span> Node verbunden <span class="t-dim">node-eu-01</span></p>
-              <p class="t-line t-ok"><span class="t-mark">✓</span> Server <span class="t-strong">survival-01</span> gestartet</p>
-              <p class="t-line t-ok"><span class="t-mark">✓</span> Backup-Zeitplan aktiv</p>
-              <p class="t-line t-ok"><span class="t-mark">✓</span> Team-Rollen geladen</p>
-              <p class="t-line t-cmd"><span class="t-prompt">$</span> server status<span class="caret"></span></p>
-              <p class="t-line t-status"><span class="t-status-dot"></span> survival-01 <span class="t-dim">läuft</span></p>
-            </div>
-            <div class="terminal-foot"><span class="terminal-foot-dot"></span> Vorschau · keine Live-Daten</div>
+            <span class="badge badge--soft">In development</span>
           </div>
 
-          <div class="float-card float-card--cpu">
-            <div class="float-card-top"><span>CPU-Last</span><span class="float-demo">Demo</span></div>
-            <strong>38<small>%</small></strong>
-            <div class="meter"><span style="--value: 38%"></span></div>
-          </div>
+          <div class="install-body">
+            <ol class="install-steps">
+              <li><span class="step-num" aria-hidden="true">1</span><span>Copy the install command</span></li>
+              <li><span class="step-num" aria-hidden="true">2</span><span>Run it on the server as root</span></li>
+              <li><span class="step-num" aria-hidden="true">3</span><span>Follow the on-screen setup</span></li>
+            </ol>
 
-          <div class="float-card float-card--backup">
-            <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>
-            <span><strong>Backup geplant</strong><small>Automatisch · täglich</small></span>
+            <div>
+              <div class="install-cmd-head">
+                <span class="install-cmd-label" id="install-command-label">Install command</span>
+                <span class="copy-status" role="status" aria-live="polite" data-copy-status></span>
+              </div>
+              <div class="install-cmd">
+                <pre><code id="install-command">curl -fsSL https://vxlancity.github.io/VxPanel-Website/install.sh | bash</code></pre>
+                <button class="install-cmd-copy" type="button" data-copy="#install-command" aria-describedby="install-command-label">Copy</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="platforms-head">
+                <span>Supported platforms</span>
+                <span>Best on Ubuntu LTS or Debian LTS</span>
+              </div>
+              <dl class="platforms">
+                <div><dt>Ubuntu</dt><dd>22.04 · 24.04 LTS</dd></div>
+                <div><dt>Debian</dt><dd>11 · 12 · 13</dd></div>
+              </dl>
+            </div>
+
+            <p class="install-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+              <span>VxPanel is in development. The installer is ready and fetches the first public release from the VxPanel repository as soon as it is published; until then it stops with a clear message. <a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/install.sh" target="_blank" rel="noopener noreferrer">Read the script</a> · <a href="#roadmap">See the roadmap</a>.</span>
+            </p>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Laufband -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <span>Gameserver</span><i>+</i><span>Anwendungen</span><i>+</i><span>VPS</span><i>+</i><span>Rootserver</span><i>+</i><span>Backups</span><i>+</i><span>Mods &amp; Plugins</span><i>+</i><span>Live-Konsole</span><i>+</i><span>Dateien</span><i>+</i><span>Team &amp; Rollen</span><i>+</i><span>Status</span><i>+</i>
-        </div>
-        <div class="ticker-group">
-          <span>Gameserver</span><i>+</i><span>Anwendungen</span><i>+</i><span>VPS</span><i>+</i><span>Rootserver</span><i>+</i><span>Backups</span><i>+</i><span>Mods &amp; Plugins</span><i>+</i><span>Live-Konsole</span><i>+</i><span>Dateien</span><i>+</i><span>Team &amp; Rollen</span><i>+</i><span>Status</span><i>+</i>
-        </div>
-      </div>
-    </div>
 
     <!-- ================= FEATURES ================= -->
-    <section class="section" id="funktionen" aria-labelledby="funktionen-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker"><span>01</span> Funktionen</p>
-          <h2 id="funktionen-title">Alles unter Kontrolle.<br><span class="text-cyan">Ohne Kontrollverlust.</span></h2>
-          <p class="lead">Server starten, Mods pflegen, Backups sichern, Rechte verteilen: VxPanel bündelt die täglichen Handgriffe in einer klaren Oberfläche. Die kleinen Vorschauen unten zeigen Beispieldaten.</p>
-        </div>
-
-        <div class="features-grid">
-          <!-- 1: Gameserver-Verwaltung -->
-          <article class="feature-card feature-card--lg reveal">
-            <span class="feature-index" aria-hidden="true">01</span>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span>
-            <h3>Gameserver-Verwaltung</h3>
-            <p>Starte, stoppe und starte deine Server neu, ohne dich durch Configs zu kämpfen. Ressourcen und Zustand bleiben dabei immer sichtbar.</p>
-            <div class="visual server-demo" aria-hidden="true">
-              <div class="visual-head">
-                <span class="visual-title"><svg class="icon"><use href="#i-server"/></svg> survival-01</span>
-                <span class="demo-tag">Beispiel</span>
-              </div>
-              <div class="visual-status-row">
-                <span class="status-pill status-pill--green"><span class="status-dot status-dot--green"></span> Läuft</span>
-                <span class="mock-controls">
-                  <span class="mock-ctl mock-ctl--accent"><svg class="icon"><use href="#i-restart"/></svg></span>
-                  <span class="mock-ctl"><svg class="icon"><use href="#i-stop"/></svg></span>
-                </span>
-              </div>
-              <div class="meter-row"><span>CPU</span><div class="meter"><span style="--value: 38%"></span></div><em>38 %</em></div>
-              <div class="meter-row"><span>RAM</span><div class="meter"><span style="--value: 26%"></span></div><em>26 %</em></div>
-            </div>
-          </article>
-
-          <!-- 2: Alle Spiele -->
-          <article class="feature-card feature-card--md reveal" style="--delay: 80ms">
-            <span class="feature-index" aria-hidden="true">02</span>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
-            <h3>Für alle Spiele &amp; Apps</h3>
-            <p>Ob Sandbox, Shooter oder eigene Anwendung: VxPanel ist als offenes Panel für viele Einsatzzwecke gedacht – nicht nur für ein einziges Spiel.</p>
-            <div class="visual game-stack" aria-hidden="true">
-              <div class="stack-row"><span class="mini-glyph tone-1">MC</span><span><strong>Minecraft</strong><small>Gameserver</small></span><span class="stack-arrow">→</span></div>
-              <div class="stack-row"><span class="mini-glyph tone-5">5M</span><span><strong>FiveM</strong><small>Gameserver</small></span><span class="stack-arrow">→</span></div>
-              <div class="stack-row"><span class="mini-glyph tone-3">RU</span><span><strong>Rust</strong><small>Gameserver</small></span><span class="stack-arrow">→</span></div>
-              <div class="stack-row stack-row--more"><span class="mini-glyph mini-glyph--plus"><svg class="icon"><use href="#i-plus"/></svg></span><span><strong>Dein Spiel</strong><small>oder deine App</small></span><span class="stack-arrow">→</span></div>
-            </div>
-          </article>
-
-          <!-- 3: Mods -->
-          <article class="feature-card reveal">
-            <span class="feature-index" aria-hidden="true">03</span>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
-            <h3>Mods &amp; Plugins</h3>
-            <p>Erweitere deinen Server, aktiviere Erweiterungen gezielt und behalte den Überblick, was gerade geladen ist.</p>
-            <div class="visual mod-demo" aria-hidden="true">
-              <div class="visual-head"><span class="visual-title">Erweiterungen</span><span class="demo-tag">Beispiel</span></div>
-              <div class="mod-row"><span class="mod-name"><i>01</i> map-pack</span><span class="switch switch--on"></span></div>
-              <div class="mod-row"><span class="mod-name"><i>02</i> voice-bridge</span><span class="switch switch--on"></span></div>
-              <div class="mod-row"><span class="mod-name"><i>03</i> economy-core</span><span class="switch"></span></div>
-            </div>
-          </article>
-
-          <!-- 4: Backups -->
-          <article class="feature-card reveal" style="--delay: 80ms">
-            <span class="feature-index" aria-hidden="true">04</span>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>
-            <h3>Backups</h3>
-            <p>Spielstände und Konfigurationen regelmäßig sichern. Wenn etwas schiefgeht, holst du den letzten Stand zurück.</p>
-            <div class="visual backup-demo" aria-hidden="true">
-              <div class="visual-head"><span class="visual-title">Backup-Plan</span><span class="demo-tag">Beispiel</span></div>
-              <div class="backup-step"><span class="step-dot step-dot--green"><svg class="icon"><use href="#i-check"/></svg></span><span><strong>Automatisch geplant</strong><small>Täglich zur ruhigen Stunde</small></span></div>
-              <div class="backup-step"><span class="step-dot"><svg class="icon"><use href="#i-archive"/></svg></span><span><strong>Snapshot erstellt</strong><small>Spielstand &amp; Konfiguration</small></span></div>
-              <div class="backup-step"><span class="step-dot step-dot--amber"><svg class="icon"><use href="#i-restart"/></svg></span><span><strong>Jederzeit zurück</strong><small>Ein Klick zum Wiederherstellen</small></span></div>
-            </div>
-          </article>
-
-          <!-- 5: Konsole & Dateien -->
-          <article class="feature-card reveal" style="--delay: 160ms">
-            <span class="feature-index" aria-hidden="true">05</span>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
-            <h3>Konsole &amp; Dateien</h3>
-            <p>Befehle direkt senden, Ausgaben live lesen und Dateien dort bearbeiten, wo sie gebraucht werden.</p>
-            <div class="visual code-demo" aria-hidden="true">
-              <div class="visual-head"><span class="visual-title">Konsole</span><span class="demo-tag">Beispiel</span></div>
-              <p><span class="c-dim">$</span> backup create world-01</p>
-              <p><span class="c-ok">✓</span> Snapshot gespeichert</p>
-              <p><span class="c-dim">$</span> ls /server</p>
-              <p class="c-files"><span>config/</span><span>data/</span><span>logs/</span></p>
-            </div>
-          </article>
-
-          <!-- 6: Nutzerrollen -->
-          <article class="feature-card feature-card--md reveal">
-            <span class="feature-index" aria-hidden="true">06</span>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
-            <h3>Nutzer &amp; Rollen</h3>
-            <p>Lade Freunde, Teammitglieder oder Supporter ein und gib jedem genau die Rechte, die er braucht.</p>
-            <div class="visual role-demo" aria-hidden="true">
-              <div class="visual-head"><span class="visual-title">Zugriff</span><span class="demo-tag">Beispiel</span></div>
-              <div class="role-row"><span class="role-badge role-badge--owner">Owner</span><span class="role-perms">Alles</span><span class="role-dots"><i></i><i></i><i></i></span></div>
-              <div class="role-row"><span class="role-badge">Admin</span><span class="role-perms">Server &amp; Dateien</span><span class="role-dots"><i></i><i></i><i class="is-off"></i></span></div>
-              <div class="role-row"><span class="role-badge">Support</span><span class="role-perms">Konsole &amp; Status</span><span class="role-dots"><i></i><i class="is-off"></i><i class="is-off"></i></span></div>
-            </div>
-          </article>
-
-          <!-- 7: Status -->
-          <article class="feature-card feature-card--lg reveal" style="--delay: 80ms">
-            <span class="feature-index" aria-hidden="true">07</span>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></span>
-            <h3>Status &amp; Monitoring</h3>
-            <p>Sieh auf einen Blick, ob dein Server läuft und wie viel Leistung er gerade zieht. So erkennst du Engpässe, bevor sie zum Problem werden.</p>
-            <div class="visual status-demo" aria-hidden="true">
-              <div class="visual-head"><span class="visual-title">Auslastung</span><span class="demo-tag">Beispiel</span></div>
-              <div class="status-chart">
-                <svg viewBox="0 0 420 76" preserveAspectRatio="none" focusable="false">
-                  <path class="chart-grid" d="M0 20h420M0 40h420M0 60h420"/>
-                  <path class="chart-area" d="M0 58 30 54 60 56 90 44 120 48 150 36 180 40 210 30 240 34 270 22 300 28 330 20 360 26 390 18 420 22V76H0Z"/>
-                  <path class="chart-line" d="M0 58 30 54 60 56 90 44 120 48 150 36 180 40 210 30 240 34 270 22 300 28 330 20 360 26 390 18 420 22"/>
-                </svg>
-              </div>
-              <div class="status-meters">
-                <div class="meter-row"><span>CPU</span><div class="meter"><span style="--value: 38%"></span></div><em>38 %</em></div>
-                <div class="meter-row"><span>RAM</span><div class="meter"><span style="--value: 26%"></span></div><em>26 %</em></div>
-                <div class="meter-row"><span>Netz</span><div class="meter"><span style="--value: 12%"></span></div><em>12 %</em></div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PANEL-VORSCHAU ================= -->
-    <section class="section section--panel" id="panel" aria-labelledby="panel-title">
+    <section class="section section--alt" id="features" aria-labelledby="features-title">
       <div class="container">
         <div class="section-head section-head--split reveal">
           <div>
-            <p class="kicker"><span>02</span> Panel-Vorschau</p>
-            <h2 id="panel-title">Ein Blick ins Panel.<br><span class="text-cyan">Bevor es live geht.</span></h2>
+            <p class="kicker kicker--line">Platform</p>
+            <h2 id="features-title">One panel for<br><span class="dim">your game servers.</span></h2>
           </div>
-          <div class="section-aside">
-            <p>So soll sich VxPanel anfühlen: aufgeräumt, direkt und ohne Umwege. Klick dich durch die Bereiche – die Vorschau nutzt Demo-Daten und zeigt noch nicht das fertige Panel.</p>
-          </div>
+          <p class="lead">VxPanel is being built as a self-hosted control panel for game servers. The first release lays the foundation with accounts, roles and team permissions. Server tools follow step by step.</p>
         </div>
 
-        <div class="panel-window reveal" role="group" aria-label="Beispielhafte VxPanel-Oberfläche mit Demo-Daten">
-          <div class="panel-chrome">
-            <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="panel-address" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg> panel.vxpanel.de / vorschau</span>
-            <span class="demo-tag demo-tag--amber">Demo-Vorschau</span>
-          </div>
-
-          <div class="panel-app">
-            <aside class="panel-side" aria-label="Beispielhafte Serverliste">
-              <p class="side-label">Deine Server</p>
-              <ul class="side-list">
-                <li class="side-server is-active">
-                  <span class="status-dot status-dot--green" aria-hidden="true"></span>
-                  <span><strong>survival-01</strong><small>Gameserver</small></span>
-                </li>
-                <li class="side-server">
-                  <span class="status-dot status-dot--green" aria-hidden="true"></span>
-                  <span><strong>fivem-main</strong><small>Gameserver</small></span>
-                </li>
-                <li class="side-server">
-                  <span class="status-dot status-dot--amber" aria-hidden="true"></span>
-                  <span><strong>rust-weekend</strong><small>Gameserver</small></span>
-                </li>
-                <li class="side-server">
-                  <span class="status-dot status-dot--cyan" aria-hidden="true"></span>
-                  <span><strong>node-01</strong><small>VPS</small></span>
-                </li>
-              </ul>
-              <div class="side-foot" aria-hidden="true">
-                <span class="side-foot-row"><svg class="icon"><use href="#i-activity"/></svg> Systemstatus</span>
-                <span class="side-foot-row"><svg class="icon"><use href="#i-shield"/></svg> Team &amp; Rechte</span>
-              </div>
-            </aside>
-
-            <div class="panel-main">
-              <div class="panel-topline">
-                <div>
-                  <p class="panel-eyebrow">Demo-Vorschau · survival-01</p>
-                  <h3>Server-Übersicht</h3>
-                </div>
-                <div class="panel-tabs" role="tablist" aria-label="Bereiche der Panel-Vorschau">
-                  <button class="panel-tab" type="button" role="tab" id="tab-overview" aria-controls="pane-overview" aria-selected="true" tabindex="0" data-panel-title="Server-Übersicht">Übersicht</button>
-                  <button class="panel-tab" type="button" role="tab" id="tab-console" aria-controls="pane-console" aria-selected="false" tabindex="-1" data-panel-title="Live-Konsole">Konsole</button>
-                  <button class="panel-tab" type="button" role="tab" id="tab-backups" aria-controls="pane-backups" aria-selected="false" tabindex="-1" data-panel-title="Backups">Backups</button>
-                  <button class="panel-tab" type="button" role="tab" id="tab-files" aria-controls="pane-files" aria-selected="false" tabindex="-1" data-panel-title="Dateien">Dateien</button>
-                </div>
-              </div>
-
-              <!-- Übersicht -->
-              <section class="panel-pane" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
-                <div class="demo-banner">
-                  <span class="demo-banner-icon" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>
-                  <div class="demo-banner-copy"><strong>survival-01</strong><span><i class="status-dot status-dot--green" aria-hidden="true"></i> Läuft · Beispieldaten</span></div>
-                  <div class="mock-actions" aria-hidden="true"><span class="mock-btn mock-btn--primary"><svg class="icon"><use href="#i-restart"/></svg> Neustart</span><span class="mock-btn"><svg class="icon"><use href="#i-stop"/></svg> Stopp</span></div>
-                </div>
-
-                <div class="metric-grid">
-                  <div class="metric-card">
-                    <span class="metric-label">CPU</span>
-                    <strong class="metric-value">38<small>%</small></strong>
-                    <div class="meter"><span style="--value: 38%"></span></div>
-                    <span class="metric-meta">von 4 Kernen · Demo</span>
-                  </div>
-                  <div class="metric-card">
-                    <span class="metric-label">Arbeitsspeicher</span>
-                    <strong class="metric-value">2,1<small> / 8 GB</small></strong>
-                    <div class="meter"><span style="--value: 26%"></span></div>
-                    <span class="metric-meta">frei: 5,9 GB · Demo</span>
-                  </div>
-                  <div class="metric-card">
-                    <span class="metric-label">Speicher</span>
-                    <strong class="metric-value">14<small> / 40 GB</small></strong>
-                    <div class="meter"><span style="--value: 35%"></span></div>
-                    <span class="metric-meta">26 GB frei · Demo</span>
-                  </div>
-                </div>
-
-                <div class="overview-lower">
-                  <div class="chart-card">
-                    <div class="card-head"><span>Auslastung</span><span class="demo-inline">24 Stunden · Demo</span></div>
-                    <svg class="chart-svg" viewBox="0 0 420 120" preserveAspectRatio="none" aria-label="Beispielhafte Auslastungskurve" role="img">
-                      <defs>
-                        <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0" stop-color="#4cdcf6" stop-opacity=".32"/>
-                          <stop offset="1" stop-color="#4cdcf6" stop-opacity="0"/>
-                        </linearGradient>
-                      </defs>
-                      <path class="chart-grid" d="M0 20h420M0 50h420M0 80h420M0 110h420"/>
-                      <path class="chart-area" fill="url(#chartFill)" d="M0 92 30 86 60 90 90 72 120 78 150 60 180 66 210 48 240 56 270 38 300 46 330 30 360 40 390 26 420 34V120H0Z"/>
-                      <path class="chart-line" d="M0 92 30 86 60 90 90 72 120 78 150 60 180 66 210 48 240 56 270 38 300 46 330 30 360 40 390 26 420 34"/>
-                    </svg>
-                    <div class="chart-axis" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>Jetzt</span></div>
-                  </div>
-
-                  <div class="feed-card">
-                    <div class="card-head"><span>Letzte Ereignisse</span><span class="demo-inline">Demo</span></div>
-                    <ul class="feed-list">
-                      <li><span class="feed-icon feed-icon--green" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><span><strong>Backup erstellt</strong><small>Welt &amp; Konfiguration gesichert</small></span></li>
-                      <li><span class="feed-icon" aria-hidden="true"><svg class="icon"><use href="#i-edit"/></svg></span><span><strong>Konfiguration gespeichert</strong><small>Änderung übernommen</small></span></li>
-                      <li><span class="feed-icon" aria-hidden="true"><svg class="icon"><use href="#i-restart"/></svg></span><span><strong>Server neu gestartet</strong><small>Erfolgreich in wenigen Sekunden</small></span></li>
-                    </ul>
-                  </div>
-                </div>
-              </section>
-
-              <!-- Konsole -->
-              <section class="panel-pane" id="pane-console" role="tabpanel" aria-labelledby="tab-console" tabindex="0" hidden>
-                <div class="console-demo">
-                  <div class="console-head">
-                    <span class="console-title"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Konsole · survival-01</span>
-                    <span class="demo-inline">Demo-Ausgabe</span>
-                  </div>
-                  <div class="console-body" role="group" aria-label="Beispielhafte Konsolenausgabe">
-                    <p><span class="con-time">21:04:10</span> <span class="con-info">INFO</span> Server wird gestartet …</p>
-                    <p><span class="con-time">21:04:11</span> <span class="con-info">INFO</span> Welt <span class="con-str">"survival-01"</span> geladen</p>
-                    <p><span class="con-time">21:04:12</span> <span class="con-info">INFO</span> Konfiguration übernommen</p>
-                    <p><span class="con-time">21:04:13</span> <span class="con-info">INFO</span> Backup-Zeitplan aktiv</p>
-                    <p><span class="con-time">21:04:13</span> <span class="con-ok">OK</span> Server bereit – <span class="con-str">Port 25565</span></p>
-                    <p class="con-command"><span class="con-prompt">$</span> backup create world-01<span class="caret" aria-hidden="true"></span></p>
-                  </div>
-                  <div class="console-input" aria-hidden="true"><span>Befehl eingeben …</span><kbd>Enter</kbd></div>
-                </div>
-                <p class="pane-caption">Befehle senden, Ausgaben live mitlesen und Fehler schneller finden – ohne extra Programm.</p>
-                <div class="pane-tips">
-                  <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Live-Ausgabe</span>
-                  <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Befehlsverlauf</span>
-                  <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Direkt im Browser</span>
-                </div>
-              </section>
-
-              <!-- Backups -->
-              <section class="panel-pane" id="pane-backups" role="tabpanel" aria-labelledby="tab-backups" tabindex="0" hidden>
-                <div class="pane-head-row">
-                  <div><strong>Backup-Übersicht</strong><span>Beispieleinträge · Demo</span></div>
-                  <span class="mock-btn mock-btn--primary" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg> Backup starten</span>
-                </div>
-                <ul class="backup-table" aria-label="Beispielhafte Backup-Einträge">
-                  <li class="backup-item">
-                    <span class="backup-file" aria-hidden="true"><svg class="icon"><use href="#i-archive"/></svg></span>
-                    <span class="backup-info"><strong>Welt-Backup</strong><small>Automatisch · täglich</small></span>
-                    <span class="state-pill state-pill--green">Gesichert</span>
-                    <span class="mock-icon-btn" aria-hidden="true"><svg class="icon"><use href="#i-restart"/></svg></span>
-                  </li>
-                  <li class="backup-item">
-                    <span class="backup-file" aria-hidden="true"><svg class="icon"><use href="#i-archive"/></svg></span>
-                    <span class="backup-info"><strong>Vor dem Update</strong><small>Manuell · letzter Stand</small></span>
-                    <span class="state-pill state-pill--green">Gesichert</span>
-                    <span class="mock-icon-btn" aria-hidden="true"><svg class="icon"><use href="#i-restart"/></svg></span>
-                  </li>
-                  <li class="backup-item">
-                    <span class="backup-file" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
-                    <span class="backup-info"><strong>Wöchentlich</strong><small>Automatisch · geplant</small></span>
-                    <span class="state-pill state-pill--amber">Geplant</span>
-                    <span class="mock-icon-btn" aria-hidden="true"><svg class="icon"><use href="#i-edit"/></svg></span>
-                  </li>
-                </ul>
-                <p class="pane-caption">Backups laufen automatisch oder auf Knopfdruck. Alte Stände lassen sich gezielt wiederherstellen.</p>
-              </section>
-
-              <!-- Dateien -->
-              <section class="panel-pane" id="pane-files" role="tabpanel" aria-labelledby="tab-files" tabindex="0" hidden>
-                <div class="file-demo">
-                  <div class="file-tree" role="group" aria-label="Beispielhafter Ordnerbaum">
-                    <span class="tree-label">server/</span>
-                    <span class="tree-item is-active" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> config</span>
-                    <span class="tree-item"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> data</span>
-                    <span class="tree-item"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> logs</span>
-                    <span class="tree-item"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> backups</span>
-                    <span class="tree-item tree-item--file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> start.sh</span>
-                  </div>
-                  <div class="file-list" role="group" aria-label="Beispielhafte Dateien">
-                    <div class="file-head" aria-hidden="true"><span>Name</span><span>Typ</span><span>Aktion</span></div>
-                    <div class="file-row">
-                      <span class="file-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><strong>server.properties</strong></span>
-                      <span class="file-type">Konfiguration</span>
-                      <span class="file-action" aria-hidden="true">Bearbeiten</span>
-                    </div>
-                    <div class="file-row">
-                      <span class="file-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><strong>whitelist.json</strong></span>
-                      <span class="file-type">Daten</span>
-                      <span class="file-action" aria-hidden="true">Bearbeiten</span>
-                    </div>
-                    <div class="file-row">
-                      <span class="file-name"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><strong>mods</strong></span>
-                      <span class="file-type">Ordner</span>
-                      <span class="file-action" aria-hidden="true">Öffnen</span>
-                    </div>
-                    <div class="file-row">
-                      <span class="file-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><strong>start.sh</strong></span>
-                      <span class="file-type">Skript</span>
-                      <span class="file-action" aria-hidden="true">Öffnen</span>
-                    </div>
-                  </div>
-                </div>
-                <p class="pane-caption">Dateien ansehen, bearbeiten, hochladen oder löschen – direkt aus dem Panel, ohne FTP-Programm.</p>
-              </section>
+        <div class="feature-grid">
+          <article class="feature-card feature-card--lead reveal">
+            <div class="feature-top">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+              <span class="badge">First release</span>
             </div>
-          </div>
-        </div>
-
-        <p class="panel-disclaimer"><span class="demo-dot" aria-hidden="true"></span> Beispielhafte Oberfläche. Das echte Panel entsteht gerade und kann im Detail anders aussehen.</p>
-      </div>
-    </section>
-
-    <!-- ================= VPS / ROOT ================= -->
-    <section class="section section--infra" id="infrastruktur" aria-labelledby="infrastruktur-title">
-      <div class="container infra-grid">
-        <div class="infra-copy reveal">
-          <p class="kicker"><span>03</span> VPS &amp; Rootserver</p>
-          <h2 id="infrastruktur-title">Mehr als Games.<br><span class="text-cyan">Wenn du mehr brauchst.</span></h2>
-          <p class="lead">Nicht jedes Projekt passt in einen Gameserver. Deshalb soll VxPanel über den Gameserver-Bereich hinauswachsen: mit VPS und Rootserver als Option, wenn du eigene Anwendungen, mehr Leistung oder volle Kontrolle brauchst.</p>
-
-          <ul class="infra-list">
-            <li>
-              <span class="infra-icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span>
-              <div><h3>VPS für Projekte</h3><p>Für Bots, Webanwendungen, kleine Dienste und alles, was dauerhaft laufen soll.</p></div>
-            </li>
-            <li>
-              <span class="infra-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>
-              <div><h3>Rootserver für volle Kontrolle</h3><p>Wenn du eigene Software installieren, Ressourcen frei aufteilen und alles selbst bestimmen willst.</p></div>
-            </li>
-            <li>
-              <span class="infra-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
-              <div><h3>Gameserver und mehr verbinden</h3><p>Eine Oberfläche für deine Gameserver – und später für die Infrastruktur dahinter.</p></div>
-            </li>
-          </ul>
-
-          <p class="infra-note"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg> VPS und Rootserver sind optionale Erweiterungen. Du brauchst sie nicht, um Gameserver zu verwalten.</p>
-        </div>
-
-        <div class="infra-visual reveal" style="--delay: 100ms">
-          <div class="infra-head">
-            <span class="visual-title">Konfigurationen</span>
-            <span class="demo-tag demo-tag--amber">Beispiel · keine echten Angebote</span>
-          </div>
-          <div class="vps-grid" data-vps-grid></div>
-          <noscript>
-            <p class="noscript-note">Beispielkonfigurationen: VPS Starter (2 vCPU, 4 GB RAM, 80 GB NVMe), VPS Performance (4 vCPU, 8 GB RAM, 160 GB NVMe), Rootserver (8 vCPU, 32 GB RAM, 2 × 1 TB NVMe). Preise folgen.</p>
-          </noscript>
-          <p class="infra-disclaimer">Namen, Ausstattung und „Preis folgt“ sind Platzhalter. Die echten Angebote und Preise trägst du vor dem Start in <code>assets/js/site-data.js</code> ein.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= SPIELE ================= -->
-    <section class="section section--games" id="spiele" aria-labelledby="spiele-title">
-      <div class="container">
-        <div class="section-head section-head--split reveal">
-          <div>
-            <p class="kicker"><span>04</span> Spiele &amp; Aktionen</p>
-            <h2 id="spiele-title">Deine Welt.<br><span class="text-cyan">Dein Server.</span></h2>
-          </div>
-          <div class="section-aside">
-            <p>Ein Ausschnitt aus Spielen, die VxPanel später abdecken soll. Die Liste ist eine Beispielauswahl – welche Titel am Start wirklich dabei sind, steht erst mit dem fertigen Panel fest.</p>
-            <p class="note-pill"><span class="demo-dot" aria-hidden="true"></span> Beispielauswahl, keine verbindliche Support-Liste</p>
-          </div>
-        </div>
-
-        <noscript>
-          <p class="noscript-note">Für die interaktive Spiele-Vorschau wird JavaScript benötigt. Die finale Unterstützung wird mit dem Panel bekannt gegeben.</p>
-        </noscript>
-
-        <div class="games-toolbar reveal" data-games-toolbar>
-          <div class="filter-group" role="group" aria-label="Spiele nach Kategorie filtern" data-game-filters></div>
-          <p class="games-count" data-game-count aria-hidden="true"></p>
-        </div>
-        <p class="sr-only" aria-live="polite" data-filter-status></p>
-
-        <div class="games-grid reveal" data-games-grid></div>
-
-        <div class="action-panel reveal">
-          <div class="action-panel-head">
-            <div>
-              <p class="kicker"><span>Aktionen</span></p>
-              <h3>Was du mit deinem Server machst.</h3>
-            </div>
-            <p>Die wichtigsten Handgriffe sollen ohne Umwege erreichbar sein – vom ersten Start bis zum letzten Backup.</p>
-          </div>
-          <ul class="action-grid">
-            <li><span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span><span><strong>Starten &amp; stoppen</strong><small>Server-Zustand direkt steuern</small></span></li>
-            <li><span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span><strong>Mods verwalten</strong><small>Erweiterungen aktivieren</small></span></li>
-            <li><span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span><span><strong>Backup erstellen</strong><small>Spielstand sichern</small></span></li>
-            <li><span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span><span><strong>Konsole öffnen</strong><small>Befehle senden &amp; lesen</small></span></li>
-            <li><span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></span><span><strong>Dateien bearbeiten</strong><small>Configs direkt ändern</small></span></li>
-            <li><span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span><strong>Rechte vergeben</strong><small>Team mit eigenen Rollen</small></span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= BALD VERFÜGBAR ================= -->
-    <section class="section section--access" id="verfuegbar" aria-labelledby="verfuegbar-title">
-      <div class="container">
-        <div class="access-shell reveal">
-          <div class="access-copy">
-            <p class="kicker kicker--amber"><span>05</span> Zugang</p>
-            <h2 id="verfuegbar-title">Bald <span class="text-cyan">verfügbar.</span></h2>
-            <p class="access-lead">VxPanel ist noch in Entwicklung. Einen Launch-Termin gibt es erst, wenn das Panel wirklich bereit ist. Der Login und der Discord-Link werden dann hier aktiviert – ohne leere Versprechen.</p>
-            <ul class="access-points">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Ein Zugang für Gameserver, Apps und Infrastruktur</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Rollen und Rechte für dein Team</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Updates zum Stand auf GitHub</li>
+            <h3>Users, roles and teams</h3>
+            <p>Create accounts, assign roles and decide who is allowed to do what. Give your team access through clear permissions instead of sharing one login.</p>
+            <ul class="feature-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>User accounts and sign-in</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Roles that bundle permissions</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Team permissions for shared work</span></li>
             </ul>
-            <a class="access-back" href="#panel"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Bis dahin: Panel-Vorschau ansehen</a>
-          </div>
+          </article>
 
-          <div class="access-list">
-            <article class="access-card is-placeholder" data-access-card="panel">
-              <span class="access-icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
-              <div class="access-info">
-                <div class="access-title-row"><h3>Panel-Login</h3><span class="access-state" data-access-state>Bald verfügbar</span></div>
-                <code class="access-domain">panel.vxpanel.de</code>
-                <p>Platzhalter-Adresse. Der Button wird aktiv, sobald das Panel live ist.</p>
-              </div>
-              <a class="btn btn-ghost btn-sm access-btn" data-link="panel" data-link-self data-link-label-active="Panel öffnen" aria-disabled="true" href="#verfuegbar">Panel-Login</a>
-            </article>
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+              <span class="badge badge--muted">Planned</span>
+            </div>
+            <h3>Game servers</h3>
+            <p>Start, stop and restart your servers, read the live console and keep an eye on CPU, memory and disk — from one browser tab.</p>
+          </article>
 
-            <article class="access-card is-placeholder" data-access-card="discord">
-              <span class="access-icon" aria-hidden="true"><svg class="icon"><use href="#i-message"/></svg></span>
-              <div class="access-info">
-                <div class="access-title-row"><h3>Community</h3><span class="access-state" data-access-state>Bald verfügbar</span></div>
-                <code class="access-domain">discord.gg/vxpanel</code>
-                <p>Platzhalter-Einladung. Der Discord startet zusammen mit der Community.</p>
-              </div>
-              <a class="btn btn-ghost btn-sm access-btn" data-link="discord" data-link-self data-link-label-active="Discord öffnen" aria-disabled="true" href="#verfuegbar">Discord</a>
-            </article>
-
-            <a class="access-card access-card--link" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">
-              <span class="access-icon" aria-hidden="true"><svg class="icon"><use href="#i-github"/></svg></span>
-              <div class="access-info">
-                <div class="access-title-row"><h3>Entwicklung</h3><span class="access-state access-state--live">Offen</span></div>
-                <code class="access-domain">github.com/Vxlancity</code>
-                <p>Projektstand, Updates und Quellcode auf GitHub.</p>
-              </div>
-              <span class="btn btn-ghost btn-sm access-btn">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-            </a>
-          </div>
+          <article class="feature-card reveal">
+            <div class="feature-top">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>
+              <span class="badge badge--muted">Planned</span>
+            </div>
+            <h3>Files, configs and backups</h3>
+            <p>Browse server files, edit configurations in the browser and protect your worlds with backups you can restore when needed.</p>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= ROADMAP ================= -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="kicker kicker--line">Roadmap</p>
+            <h2 id="roadmap-title">First release.<br><span class="dim">Then step by step.</span></h2>
+          </div>
+          <p class="lead">VxPanel grows in small, honest steps. No release dates we cannot keep — just a clear order and a status you can check here.</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-col roadmap-col--now reveal">
+            <div class="roadmap-head">
+              <h3>In the first release</h3>
+              <span class="badge">In development</span>
+            </div>
+            <p class="roadmap-sub">The foundation everything else builds on.</p>
+            <ul class="roadmap-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div class="roadmap-item"><strong>User accounts</strong><span>Sign in and manage your own account.</span></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div class="roadmap-item"><strong>Roles</strong><span>Group permissions into roles and assign them to users.</span></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div class="roadmap-item"><strong>Team permissions</strong><span>Give team members the access they need — nothing more.</span></div></li>
+            </ul>
+          </article>
+
+          <article class="roadmap-col reveal">
+            <div class="roadmap-head">
+              <h3>Step by step</h3>
+              <span class="badge badge--muted">Planned</span>
+            </div>
+            <p class="roadmap-sub">Added after the first release, one piece at a time.</p>
+            <ul class="roadmap-list roadmap-list--planned">
+              <li><span class="roadmap-num" aria-hidden="true">01</span><div class="roadmap-item"><strong>Server console and power controls</strong></div></li>
+              <li><span class="roadmap-num" aria-hidden="true">02</span><div class="roadmap-item"><strong>File manager and config editor</strong></div></li>
+              <li><span class="roadmap-num" aria-hidden="true">03</span><div class="roadmap-item"><strong>Backups and restore</strong></div></li>
+              <li><span class="roadmap-num" aria-hidden="true">04</span><div class="roadmap-item"><strong>Resource monitoring</strong></div></li>
+              <li><span class="roadmap-num" aria-hidden="true">05</span><div class="roadmap-item"><strong>More tools, one at a time</strong></div></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="roadmap-foot">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <span>Nothing here is a promise of a date. Finished work moves up.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= LICENSE ================= -->
+    <section class="section section--alt" id="license" aria-labelledby="license-title">
+      <div class="container license-grid">
+        <div class="license-copy reveal">
+          <p class="kicker kicker--line">License</p>
+          <h2 id="license-title">Free to use.<br><span class="dim">No strings attached.</span></h2>
+          <p class="lead">VxPanel is free of charge under the VxPanel License. Run it on your own hardware, for private projects or your community — no fees, no licence keys, no lock-in.</p>
+          <a class="btn btn-ghost" href="license.html">Read the license <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <ul class="license-points reveal">
+          <li>
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div><strong>Free of charge</strong><span>No fees, no subscriptions and no licence keys. Use VxPanel for as long as you like.</span></div>
+          </li>
+          <li>
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span>
+            <div><strong>Self-hosted</strong><span>Runs on your own Linux server. Your data and your hardware stay in your hands.</span></div>
+          </li>
+          <li>
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+            <div><strong>Change and share</strong><span>Adapt VxPanel to your needs and pass it on under the same license.</span></div>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- ================= FAQ ================= -->
-    <section class="section section--faq" id="faq" aria-labelledby="faq-title">
+    <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container faq-grid">
         <div class="faq-intro reveal">
-          <p class="kicker"><span>06</span> FAQ</p>
-          <h2 id="faq-title">Kurze Fragen.<br><span class="text-cyan">Klare Antworten.</span></h2>
-          <p class="lead">Noch ist nicht alles fertig. Deshalb beantworten wir lieber ehrlich, was schon feststeht – und was nicht.</p>
+          <p class="kicker kicker--line">FAQ</p>
+          <h2 id="faq-title">Common<br><span class="dim">questions.</span></h2>
+          <p class="lead">Straight answers about VxPanel, its status and how to get it.</p>
+          <p class="faq-help">Still have a question? Write to <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>.</p>
         </div>
 
-        <div class="faq-list reveal" style="--delay: 80ms">
+        <div class="faq-list reveal">
           <details>
-            <summary>Ist VxPanel schon verfügbar?</summary>
-            <p>Nein. Das Panel wird gerade entwickelt. Diese Website zeigt dir schon jetzt, was geplant ist und wie das Panel aussehen soll. Sobald der Login bereit ist, wird er hier freigeschaltet.</p>
+            <summary>What is VxPanel?</summary>
+            <div class="faq-answer"><p>VxPanel is a free, self-hosted control panel for game servers, built to manage servers from one place. It is in active development: the first release focuses on users, roles and team permissions, and server tools follow step by step.</p></div>
           </details>
           <details>
-            <summary>Was kostet VxPanel?</summary>
-            <p>Preise stehen noch nicht fest. Die Konfigurationen auf dieser Seite sind Beispiele und enthalten keine echten Preise. Sobald es konkrete Angebote gibt, werden sie hier klar gekennzeichnet.</p>
+            <summary>Can I install VxPanel now?</summary>
+            <div class="faq-answer"><p>VxPanel itself has not been released yet. The install script on this page is ready and installs the first public release as soon as it is published. Until then it stops with a clear message instead of installing an unfinished panel.</p></div>
           </details>
           <details>
-            <summary>Welche Spiele werden unterstützt?</summary>
-            <p>Die Spiele-Auswahl auf dieser Seite ist ein Beispiel. Das Ziel ist, viele verschiedene Gameserver, Anwendungen und später auch VPS oder Rootserver in einem Panel zu vereinen. Die finale Liste veröffentlichen wir mit dem Start.</p>
+            <summary>What does VxPanel cost?</summary>
+            <div class="faq-answer"><p>Nothing. VxPanel is free of charge under the <a href="license.html">VxPanel License</a>. You only pay for the Linux server you run it on, if you rent one.</p></div>
           </details>
           <details>
-            <summary>Brauche ich einen VPS oder Rootserver?</summary>
-            <p>Nein. VPS und Rootserver sind optionale Erweiterungen für Projekte, die mehr Leistung oder volle Kontrolle brauchen. Für Gameserver brauchst du sie nicht.</p>
+            <summary>Which license applies?</summary>
+            <div class="faq-answer"><p>The VxPanel License 1.0. It allows you to use, modify and share VxPanel free of charge, including for commercial use. If you share the panel or a modified version, keep the copyright notice. The full text is on the <a href="license.html">license page</a>.</p></div>
           </details>
           <details>
-            <summary>Kann ich mein Team mitarbeiten lassen?</summary>
-            <p>Ja, das ist als Kernfunktion geplant: Du sollst andere Nutzer einladen und ihnen Rollen mit passenden Rechten geben können – zum Beispiel nur für die Konsole, für Dateien oder für die komplette Serververwaltung.</p>
+            <summary>Which systems does VxPanel run on?</summary>
+            <div class="faq-answer"><p>The installer supports a fresh Linux host with root access running Ubuntu 22.04 or 24.04 LTS, or Debian 11, 12 or 13. Other distributions are not supported yet.</p></div>
           </details>
           <details>
-            <summary>Wo erfahre ich, wann es losgeht?</summary>
-            <p>Auf dieser Seite und auf GitHub. Ein Discord ist geplant; sobald er existiert, wird der Platzhalter oben durch eine echte Einladung ersetzt.</p>
+            <summary>Do I need an account on this website?</summary>
+            <div class="faq-answer"><p>No. This website is a pure information page: there is no sign-up, no login and no hosting offer. VxPanel runs on your own server, and you manage it there.</p></div>
+          </details>
+          <details>
+            <summary>When is the first release out?</summary>
+            <div class="faq-answer"><p>There is no release date yet. The first release ships when users, roles and team permissions are ready. This page is updated when that happens.</p></div>
+          </details>
+          <details>
+            <summary>How can I get in touch?</summary>
+            <div class="faq-answer"><p>Send an email to <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>. Questions, ideas and bug reports are welcome.</p></div>
           </details>
         </div>
       </div>
@@ -677,52 +313,50 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="VxPanel – zur Startseite">
-          <img src="assets/img/logo-mark.svg" width="38" height="38" alt="">
-          <span class="brand-name">VxPanel<span class="brand-dot">.</span></span>
+        <a class="brand" href="index.html" aria-label="VxPanel – home">
+          <img src="assets/img/logo-mark.svg" width="28" height="28" alt="">
+          <span>VxPanel</span>
         </a>
-        <p>Das Control Panel für Gameserver, Anwendungen und eigene Infrastruktur. In Entwicklung – mit klarem Plan.</p>
-        <span class="footer-status"><span class="status-dot status-dot--amber" aria-hidden="true"></span> Panel in Entwicklung</span>
+        <p>A free, self-hosted control panel for game servers. Built by Vxlancity, one piece at a time.</p>
+        <span class="footer-status"><span class="status-dot" aria-hidden="true"></span> In development</span>
       </div>
 
-      <div class="footer-col">
-        <h2>Entdecken</h2>
+      <nav class="footer-col" aria-labelledby="footer-product">
+        <h2 id="footer-product">Product</h2>
         <ul>
-          <li><a href="#funktionen">Funktionen</a></li>
-          <li><a href="#panel">Panel-Vorschau</a></li>
-          <li><a href="#infrastruktur">VPS &amp; Root</a></li>
-          <li><a href="#spiele">Spiele</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#license">License</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
-      </div>
+      </nav>
 
-      <div class="footer-col">
-        <h2>Rechtliches</h2>
+      <nav class="footer-col" aria-labelledby="footer-project">
+        <h2 id="footer-project">Project</h2>
+        <ul>
+          <li><a href="mailto:bresselandrew61@gmail.com">Contact</a></li>
+          <li><a href="license.html">VxPanel License</a></li>
+          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-legal">
+        <h2 id="footer-legal">Legal</h2>
         <ul>
           <li><a href="impressum.html">Impressum</a></li>
-          <li><a href="datenschutz.html">Datenschutz</a></li>
-          <li><a href="agb.html">AGB</a></li>
-          <li><a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenz (Apache 2.0) <span aria-hidden="true">↗</span></a></li>
+          <li><a href="datenschutz.html">Privacy Policy</a></li>
+          <li><a href="agb.html">Terms of Use</a></li>
         </ul>
-      </div>
-
-      <div class="footer-col">
-        <h2>Projekt</h2>
-        <ul>
-          <li><a href="#verfuegbar">Zugang</a></li>
-          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </div>
+      </nav>
     </div>
 
     <div class="container footer-bottom">
-      <p>© 2026 Vxlancity · VxPanel. Lizenziert unter <a href="https://github.com/Vxlancity/VxPanel-Website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>.</p>
+      <p>© 2026 Vxlancity · VxPanel. Free to use under the <a href="license.html">VxPanel License</a>.</p>
       <a class="watermark" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </footer>
 
-  <script src="assets/js/site-data.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </body>
 </html>
