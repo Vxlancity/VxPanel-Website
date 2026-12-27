@@ -303,9 +303,24 @@
     display: none !important;
   }
 
-  body {
-    background: #fff;
-    color: #000;
+  body,
+  .hero,
+  .section,
+  .legal-page,
+  .site-footer,
+  .board,
+  .feature-card,
+  .roadmap-col,
+  .soon-panel,
+  .soon-bar,
+  .board-foot,
+  .license-points li,
+  .license-summary li,
+  .license-text,
+  .legal-toc,
+  .legal-contact {
+    background: #fff !important;
+    color: #000 !important;
   }
 
   .hero,
@@ -314,18 +329,60 @@
   .site-footer {
     padding-top: 16px;
     padding-bottom: 16px;
-    background: #fff;
-    color: #000;
-    border-color: #bbb;
   }
 
+  .board,
+  .feature-card,
+  .roadmap-col,
+  .soon-panel,
+  .license-points li,
+  .license-summary li,
+  .license-text,
+  .legal-toc,
+  .legal-contact,
+  .board-head,
+  .board-list li,
+  .board-foot,
+  .soon-bar,
+  .soon-meta > div,
+  .faq-list,
+  .faq-list details,
+  .site-footer,
+  .footer-bottom {
+    border-color: #bbb !important;
+    box-shadow: none !important;
+  }
+
+  .board *,
+  .feature-card *,
+  .roadmap-col *,
+  .soon-panel *,
+  .license-points *,
+  .license-summary *,
+  .license-text *,
+  .legal-toc *,
+  .legal-contact *,
+  .faq-list *,
+  .hero-copy *,
+  .site-footer *,
+  .legal-block *,
+  .kicker,
+  .badge,
   .lead,
   .hero-lead,
-  .feature-card p,
-  .legal-block p,
-  .legal-block li,
+  .dim,
+  .accent-dot,
+  .roadmap-foot,
   a {
     color: #000 !important;
+    background: transparent !important;
+  }
+
+  .kicker::before,
+  .status-dot {
+    background: #000 !important;
+    box-shadow: none !important;
+    animation: none !important;
   }
 
   .js .reveal {
