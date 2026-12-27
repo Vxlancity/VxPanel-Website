@@ -9,7 +9,8 @@ including the panel, the installer script, the documentation and this website.
 
 You may use, run, copy, modify, merge, publish and distribute the Software
 free of charge for any lawful purpose, including private and commercial use.
-No licence key, account or registration is required.
+VxPanel stays free of charge. No licence key, account or registration is
+currently required; see section 7 for our licence key reservation.
 
 2. Conditions
 
@@ -53,3 +54,10 @@ licenses. This license does not restrict rights granted under those licenses.
 The Space Grotesk and JetBrains Mono fonts used on this website are provided
 under the SIL Open Font License 1.1 (see assets/fonts/SpaceGrotesk-OFL.txt and
 assets/fonts/JetBrainsMono-OFL.txt).
+
+7. Licence key
+
+VxPanel is and remains free of charge. We reserve the right to introduce a
+licence key system in the future, only for our security and to keep use fair,
+for example to prevent misuse or unauthorised redistribution. Such a system
+would not make VxPanel a paid product.
