@@ -18,6 +18,7 @@ jobs:
           set -euo pipefail
           while IFS='|' read -r target prefix; do
             [ -n "$target" ] || continue
+            mkdir -p "$(dirname "$target")"
             : > "$target"
             for part in "${prefix}".*; do
               cat "$part" >> "$target"
@@ -38,7 +39,7 @@ jobs:
       - name: Icons erzeugen
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet pillow || python3 -m pip install --quiet --break-system-packages pillow
           python3 - <<'PY'
           from PIL import Image, ImageDraw
 
