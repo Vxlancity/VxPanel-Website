@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VxPanel – One panel. Every game server.</title>
   <meta name="description" content="VxPanel is a free, self-hosted control panel for game servers. Still in development: the install command is coming soon and the first release focuses on users, roles and team permissions.">
-  <meta name="theme-color" content="#0e1112">
+  <meta name="theme-color" content="#0a0d0c">
   <meta property="og:title" content="VxPanel – One panel. Every game server.">
   <meta property="og:description" content="A free, self-hosted control panel for game servers. In development: install command coming soon, users, roles and team permissions first.">
   <meta property="og:type" content="website">
@@ -14,9 +14,10 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/sections.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css?v=5">
+  <link rel="stylesheet" href="assets/css/sections.css?v=5">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=5">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
@@ -31,7 +32,6 @@
     <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
     <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="1"/><path d="M5 8.5V20h14V8.5M9.5 12.5h5"/></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7.5 9.5 3.2 2.8-3.2 2.8M12.5 15h4"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6l8-3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.2"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></symbol>
   </svg>
 
@@ -65,87 +65,136 @@
 
     <!-- ================= HERO ================= -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-backdrop" aria-hidden="true"></div>
 
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="kicker reveal">In development · v1 on the way</p>
-
-          <h1 id="hero-title" class="reveal">One panel.<br><span class="dim">Every game server</span><span class="accent-dot">.</span></h1>
-
-          <p class="hero-lead reveal">VxPanel is a free, self-hosted control panel for game servers. It is still in development and nothing is finished yet: the first release focuses on users, roles and team permissions, and the rest follows step by step.</p>
-
-          <div class="hero-actions reveal">
-            <a class="btn btn-primary btn-lg" href="#features">Explore the features <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-ghost btn-lg" href="#install">Install status</a>
-          </div>
-
-          <ul class="hero-meta reveal">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free under the VxPanel License</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Self-hosted on your server</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No account needed</li>
-          </ul>
+      <div class="container">
+        <div class="hero-top">
+          <span>Self-hosted game server panel</span>
+          <span class="hero-top-status"><span class="status-dot" aria-hidden="true"></span> v1.0 — in development</span>
         </div>
 
-        <!-- Release board -->
-        <aside class="board reveal" aria-labelledby="board-title">
-          <div class="board-head">
-            <h2 class="board-title" id="board-title">First release · v1.0</h2>
-            <span class="board-tag"><span class="status-dot" aria-hidden="true"></span> In development</span>
+        <h1 id="hero-title" class="hero-title">One panel.<br><span class="accent">Every game server.</span></h1>
+
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p class="hero-lead">VxPanel is a free, self-hosted control panel for game servers. It is still in development and nothing is finished yet: the first release focuses on users, roles and team permissions, and the rest follows step by step.</p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#features">Explore the features <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-ghost btn-lg" href="#install">Install status</a>
+            </div>
+
+            <ul class="hero-facts">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free under the VxPanel License</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Self-hosted on your server</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No account needed</li>
+            </ul>
           </div>
-          <ol class="board-list">
-            <li><span class="board-num" aria-hidden="true">01</span><span class="board-name">User accounts</span><span class="board-state board-state--work">In progress</span></li>
-            <li><span class="board-num" aria-hidden="true">02</span><span class="board-name">Roles</span><span class="board-state board-state--work">In progress</span></li>
-            <li><span class="board-num" aria-hidden="true">03</span><span class="board-name">Team permissions</span><span class="board-state board-state--work">In progress</span></li>
-            <li><span class="board-num" aria-hidden="true">04</span><span class="board-name">Install command</span><span class="board-state board-state--soon">Coming soon</span></li>
-          </ol>
-          <p class="board-foot"><span class="board-prompt" aria-hidden="true">&gt;_</span> Nothing is finished yet. v1.0 ships when it is ready.</p>
-        </aside>
+
+          <!-- Release pass -->
+          <aside class="pass" aria-labelledby="pass-title">
+            <div class="pass-top">
+              <h2 class="pass-heading" id="pass-title"><span class="pass-label">First release</span><span class="pass-version">v1.0</span></h2>
+              <span class="pass-chip"><span class="status-dot" aria-hidden="true"></span> In development</span>
+            </div>
+            <ol class="pass-list">
+              <li><span class="pass-num" aria-hidden="true">01</span><span class="pass-name">User accounts</span><span class="pass-state">In progress</span></li>
+              <li><span class="pass-num" aria-hidden="true">02</span><span class="pass-name">Roles</span><span class="pass-state">In progress</span></li>
+              <li><span class="pass-num" aria-hidden="true">03</span><span class="pass-name">Team permissions</span><span class="pass-state">In progress</span></li>
+              <li><span class="pass-num" aria-hidden="true">04</span><span class="pass-name">Install command</span><span class="pass-state pass-state--soon">Coming soon</span></li>
+            </ol>
+            <p class="pass-foot"><span class="pass-prompt" aria-hidden="true">&gt;_</span> Nothing is finished yet. v1.0 ships when it is ready.</p>
+          </aside>
+        </div>
       </div>
     </section>
+
+    <!-- Decorative ticker: scope of VxPanel, duplicated for a seamless loop -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <ul class="ticker-group">
+          <li>User accounts</li>
+          <li>Roles</li>
+          <li>Team permissions</li>
+          <li>Game servers</li>
+          <li>Live console</li>
+          <li>Files &amp; configs</li>
+          <li>Backups</li>
+          <li>Resource monitoring</li>
+        </ul>
+        <ul class="ticker-group">
+          <li>User accounts</li>
+          <li>Roles</li>
+          <li>Team permissions</li>
+          <li>Game servers</li>
+          <li>Live console</li>
+          <li>Files &amp; configs</li>
+          <li>Backups</li>
+          <li>Resource monitoring</li>
+        </ul>
+      </div>
+    </div>
 
     <!-- ================= FEATURES ================= -->
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="container">
-        <div class="section-head section-head--split reveal">
-          <div>
-            <p class="kicker">01 / Platform</p>
-            <h2 id="features-title">One panel for<br><span class="dim">your game servers</span><span class="accent-dot">.</span></h2>
-          </div>
+        <div class="rail reveal">
+          <p class="rail-name"><span class="rail-index">01</span> Platform</p>
+          <p class="rail-note">What VxPanel is building</p>
+        </div>
+
+        <div class="section-head reveal">
+          <h2 id="features-title" class="section-title">Built for the <span class="accent">people</span> who run the servers.</h2>
           <p class="lead">VxPanel is being built as a self-hosted control panel for game servers. Nothing is finished yet: the first release lays the foundation with accounts, roles and team permissions. Server tools follow step by step.</p>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature-card feature-card--lead reveal">
-            <div class="feature-top">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+        <div class="bento">
+          <article class="feat feat--people reveal">
+            <div class="feat-top">
+              <span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
               <span class="badge">First release</span>
             </div>
             <h3>Users, roles and teams</h3>
             <p>Create accounts, assign roles and decide who is allowed to do what. Give your team access through clear permissions instead of sharing one login.</p>
-            <ul class="feature-list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>User accounts and sign-in</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Roles that bundle permissions</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Team permissions for shared work</span></li>
+            <ul class="feat-ledger">
+              <li><span class="feat-key">Users</span><span class="feat-val">Accounts and sign-in</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></li>
+              <li><span class="feat-key">Roles</span><span class="feat-val">Permissions bundled into roles</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></li>
+              <li><span class="feat-key">Teams</span><span class="feat-val">Team permissions for shared work</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></li>
             </ul>
           </article>
 
-          <article class="feature-card reveal">
-            <div class="feature-top">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+          <article class="feat feat--servers reveal">
+            <div class="feat-top">
+              <span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
               <span class="badge badge--muted">Planned</span>
             </div>
             <h3>Game servers</h3>
             <p>Start, stop and restart your servers, read the live console and keep an eye on CPU, memory and disk — from one browser tab.</p>
+            <ul class="feat-tags">
+              <li>Power controls</li>
+              <li>Live console</li>
+              <li>CPU · memory · disk</li>
+            </ul>
           </article>
 
-          <article class="feature-card reveal">
-            <div class="feature-top">
-              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>
+          <article class="feat feat--files reveal">
+            <div class="feat-top">
+              <span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>
               <span class="badge badge--muted">Planned</span>
             </div>
             <h3>Files, configs and backups</h3>
             <p>Browse server files, edit configurations in the browser and protect your worlds with backups you can restore when needed.</p>
+            <ul class="feat-tags">
+              <li>File manager</li>
+              <li>Config editor</li>
+              <li>Backups</li>
+            </ul>
+          </article>
+
+          <article class="feat feat--teaser reveal">
+            <p class="feat-eyebrow">The order of things</p>
+            <p class="feat-quote">The foundation first. Then servers, files and backups — one piece at a time.</p>
+            <a class="text-link" href="#roadmap">See the roadmap <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
         </div>
       </div>
@@ -153,34 +202,39 @@
 
     <!-- ================= INSTALL (COMING SOON) ================= -->
     <section class="section section--alt" id="install" aria-labelledby="install-title">
-      <div class="container install-grid">
-        <div class="install-copy reveal">
-          <p class="kicker">02 / Install</p>
-          <h2 id="install-title">Nothing to install<br><span class="dim">just yet</span><span class="accent-dot">.</span></h2>
-          <p class="lead">VxPanel is still in development, so there is no install command yet. As soon as the first release is ready, the one-line install command for your Linux server will appear right here on this page.</p>
-          <dl class="install-platforms">
-            <div><dt>Planned for</dt><dd>Ubuntu 22.04 / 24.04 LTS</dd></div>
-            <div><dt>Also planned</dt><dd>Debian 11 / 12 / 13</dd></div>
-          </dl>
-          <a class="btn btn-ghost" href="#roadmap">See the roadmap <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="container">
+        <div class="rail reveal">
+          <p class="rail-name"><span class="rail-index">02</span> Install</p>
+          <p class="rail-note">Not available yet</p>
         </div>
 
-        <div class="soon-panel reveal" role="group" aria-label="Installer status">
-          <div class="soon-bar">
-            <span class="soon-bar-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="soon-bar-title">vxpanel installer</span>
-            <span class="soon-bar-state">Not available yet</span>
+        <div class="install-grid">
+          <div class="install-copy reveal">
+            <h2 id="install-title" class="section-title">Nothing to install<br><span class="accent">just yet.</span></h2>
+            <p class="lead">VxPanel is still in development, so there is no install command yet. As soon as the first release is ready, the one-line install command for your Linux server will appear right here on this page.</p>
+            <dl class="install-platforms">
+              <div><dt>Planned for</dt><dd>Ubuntu 22.04 / 24.04 LTS</dd></div>
+              <div><dt>Also planned</dt><dd>Debian 11 / 12 / 13</dd></div>
+            </dl>
+            <a class="btn btn-ghost" href="#roadmap">See the roadmap <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-          <div class="soon-body">
-            <p class="soon-big">Coming soon<span class="accent-dot">.</span></p>
-            <p class="soon-text">The install command is not published yet. VxPanel has not been released — we are still building the first version.</p>
-            <span class="soon-caret" aria-hidden="true"></span>
+
+          <div class="soon-card reveal" role="group" aria-label="Installer status">
+            <div class="soon-head">
+              <span class="soon-label">vxpanel / installer</span>
+              <span class="soon-state">Not published yet</span>
+            </div>
+            <div class="soon-main">
+              <p class="soon-kicker">Install command</p>
+              <p class="soon-big">Coming soon<span class="soon-caret" aria-hidden="true"></span></p>
+              <p class="soon-text">The install command is not published yet. VxPanel has not been released — we are still building the first version.</p>
+            </div>
+            <dl class="soon-meta">
+              <div><dt>Status</dt><dd>In development</dd></div>
+              <div><dt>Install command</dt><dd class="soon-meta-accent">Coming soon</dd></div>
+              <div><dt>Target systems</dt><dd>Ubuntu LTS · Debian 11–13</dd></div>
+            </dl>
           </div>
-          <dl class="soon-meta">
-            <div><dt>Status</dt><dd>In development</dd></div>
-            <div><dt>Install command</dt><dd class="soon-meta-accent">Coming soon</dd></div>
-            <div><dt>Target systems</dt><dd>Ubuntu LTS · Debian 11–13</dd></div>
-          </dl>
         </div>
       </div>
     </section>
@@ -188,122 +242,143 @@
     <!-- ================= ROADMAP ================= -->
     <section class="section" id="roadmap" aria-labelledby="roadmap-title">
       <div class="container">
-        <div class="section-head section-head--split reveal">
-          <div>
-            <p class="kicker">03 / Roadmap</p>
-            <h2 id="roadmap-title">First release.<br><span class="dim">Then step by step</span><span class="accent-dot">.</span></h2>
+        <div class="rail reveal">
+          <p class="rail-name"><span class="rail-index">03</span> Roadmap</p>
+          <p class="rail-note">No dates we cannot keep</p>
+        </div>
+
+        <div class="roadmap-layout">
+          <div class="roadmap-intro reveal">
+            <h2 id="roadmap-title" class="section-title">First release.<br><span class="accent">Then step by step.</span></h2>
+            <p class="lead">VxPanel grows in small, honest steps. Nothing is finished yet — this is the order in which things get built. No release dates we cannot keep.</p>
+            <p class="roadmap-foot"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Nothing here is a promise of a date. Finished work moves up.</span></p>
           </div>
-          <p class="lead">VxPanel grows in small, honest steps. Nothing is finished yet — this is the order in which things get built. No release dates we cannot keep.</p>
+
+          <div class="roadmap-track">
+            <article class="rel rel--now reveal">
+              <header class="rel-head">
+                <span class="rel-ver">v1.0</span>
+                <h3>First release</h3>
+                <span class="badge">In development</span>
+              </header>
+              <p class="rel-sub">The foundation everything else builds on.</p>
+              <ol class="rel-list">
+                <li><span class="rel-mark" aria-hidden="true"></span><div class="rel-item"><strong>User accounts</strong><span>Sign in and manage your own account.</span></div></li>
+                <li><span class="rel-mark" aria-hidden="true"></span><div class="rel-item"><strong>Roles</strong><span>Group permissions into roles and assign them to users.</span></div></li>
+                <li><span class="rel-mark" aria-hidden="true"></span><div class="rel-item"><strong>Team permissions</strong><span>Give team members the access they need — nothing more.</span></div></li>
+              </ol>
+            </article>
+
+            <article class="rel reveal">
+              <header class="rel-head">
+                <span class="rel-ver">v1.x</span>
+                <h3>Step by step</h3>
+                <span class="badge badge--muted">Planned</span>
+              </header>
+              <p class="rel-sub">Added after the first release, one piece at a time.</p>
+              <ol class="rel-list rel-list--num">
+                <li><span class="rel-num" aria-hidden="true">01</span><strong>Server console and power controls</strong></li>
+                <li><span class="rel-num" aria-hidden="true">02</span><strong>File manager and config editor</strong></li>
+                <li><span class="rel-num" aria-hidden="true">03</span><strong>Backups and restore</strong></li>
+                <li><span class="rel-num" aria-hidden="true">04</span><strong>Resource monitoring</strong></li>
+                <li><span class="rel-num" aria-hidden="true">05</span><strong>More tools, one at a time</strong></li>
+              </ol>
+            </article>
+          </div>
         </div>
-
-        <div class="roadmap-grid">
-          <article class="roadmap-col roadmap-col--now reveal">
-            <div class="roadmap-head">
-              <h3>In the first release</h3>
-              <span class="badge">In development</span>
-            </div>
-            <p class="roadmap-sub">The foundation everything else builds on.</p>
-            <ul class="roadmap-list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div class="roadmap-item"><strong>User accounts</strong><span>Sign in and manage your own account.</span></div></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div class="roadmap-item"><strong>Roles</strong><span>Group permissions into roles and assign them to users.</span></div></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div class="roadmap-item"><strong>Team permissions</strong><span>Give team members the access they need — nothing more.</span></div></li>
-            </ul>
-          </article>
-
-          <article class="roadmap-col reveal">
-            <div class="roadmap-head">
-              <h3>Step by step</h3>
-              <span class="badge badge--muted">Planned</span>
-            </div>
-            <p class="roadmap-sub">Added after the first release, one piece at a time.</p>
-            <ul class="roadmap-list roadmap-list--planned">
-              <li><span class="roadmap-num" aria-hidden="true">01</span><div class="roadmap-item"><strong>Server console and power controls</strong></div></li>
-              <li><span class="roadmap-num" aria-hidden="true">02</span><div class="roadmap-item"><strong>File manager and config editor</strong></div></li>
-              <li><span class="roadmap-num" aria-hidden="true">03</span><div class="roadmap-item"><strong>Backups and restore</strong></div></li>
-              <li><span class="roadmap-num" aria-hidden="true">04</span><div class="roadmap-item"><strong>Resource monitoring</strong></div></li>
-              <li><span class="roadmap-num" aria-hidden="true">05</span><div class="roadmap-item"><strong>More tools, one at a time</strong></div></li>
-            </ul>
-          </article>
-        </div>
-
-        <p class="roadmap-foot">
-          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-          <span>Nothing here is a promise of a date. Finished work moves up.</span>
-        </p>
       </div>
     </section>
 
     <!-- ================= LICENSE ================= -->
     <section class="section section--alt" id="license" aria-labelledby="license-title">
-      <div class="container license-grid">
-        <div class="license-copy reveal">
-          <p class="kicker">04 / License</p>
-          <h2 id="license-title">Free to use.<br><span class="dim">No strings attached</span><span class="accent-dot">.</span></h2>
+      <div class="container">
+        <div class="rail reveal">
+          <p class="rail-name"><span class="rail-index">04</span> License</p>
+          <p class="rail-note">Free of charge</p>
+        </div>
+
+        <div class="section-head reveal">
+          <h2 id="license-title" class="section-title">Free to use.<br><span class="accent">No strings attached.</span></h2>
           <p class="lead">VxPanel is free of charge under the VxPanel License. Run it on your own hardware, for private projects or your community — no fees and no lock-in.</p>
+        </div>
+
+        <ul class="license-points">
+          <li class="reveal">
+            <span class="license-num" aria-hidden="true">01</span>
+            <h3>Free of charge</h3>
+            <p>No fees and no subscriptions. Use VxPanel for as long as you like.</p>
+          </li>
+          <li class="reveal">
+            <span class="license-num" aria-hidden="true">02</span>
+            <h3>Self-hosted</h3>
+            <p>Runs on your own Linux server. Your data and your hardware stay in your hands.</p>
+          </li>
+          <li class="reveal">
+            <span class="license-num" aria-hidden="true">03</span>
+            <h3>Change and share</h3>
+            <p>Adapt VxPanel to your needs and pass it on under the same license.</p>
+          </li>
+        </ul>
+
+        <div class="license-bar reveal">
           <p class="legal-note"><strong>Licence key:</strong> We reserve the right to add a licence key in the future, only for our security and fairness. VxPanel stays free of charge.</p>
           <a class="btn btn-ghost" href="license.html">Read the license <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-
-        <ul class="license-points reveal">
-          <li>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <div><strong>Free of charge</strong><span>No fees and no subscriptions. Use VxPanel for as long as you like.</span></div>
-          </li>
-          <li>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span>
-            <div><strong>Self-hosted</strong><span>Runs on your own Linux server. Your data and your hardware stay in your hands.</span></div>
-          </li>
-          <li>
-            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
-            <div><strong>Change and share</strong><span>Adapt VxPanel to your needs and pass it on under the same license.</span></div>
-          </li>
-        </ul>
       </div>
     </section>
 
     <!-- ================= FAQ ================= -->
     <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="container faq-grid">
-        <div class="faq-intro reveal">
-          <p class="kicker">05 / FAQ</p>
-          <h2 id="faq-title">Common<br><span class="dim">questions</span><span class="accent-dot">.</span></h2>
-          <p class="lead">Straight answers about VxPanel, its status and how to get it.</p>
-          <p class="faq-help">Still have a question? Write to <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>.</p>
+      <div class="container">
+        <div class="rail reveal">
+          <p class="rail-name"><span class="rail-index">05</span> FAQ</p>
+          <p class="rail-note">Straight answers</p>
         </div>
 
-        <div class="faq-list reveal">
-          <details>
-            <summary>What is VxPanel?</summary>
-            <div class="faq-answer"><p>VxPanel is a free, self-hosted control panel for game servers, built to manage servers from one place. It is in active development and nothing is finished yet: the first release focuses on users, roles and team permissions, and server tools follow step by step.</p></div>
-          </details>
-          <details>
-            <summary>Can I install VxPanel now?</summary>
-            <div class="faq-answer"><p>No. VxPanel has not been released yet, so there is no install command for now. As soon as the first release is ready, the install command will appear on this page.</p></div>
-          </details>
-          <details>
-            <summary>What does VxPanel cost?</summary>
-            <div class="faq-answer"><p>Nothing. VxPanel is free of charge under the <a href="license.html">VxPanel License</a>. You only pay for the Linux server you run it on, if you rent one. We reserve the right to add a licence key in the future, only for our security and fairness. VxPanel stays free of charge.</p></div>
-          </details>
-          <details>
-            <summary>Which license applies?</summary>
-            <div class="faq-answer"><p>The VxPanel License 1.0. It allows you to use, modify and share VxPanel free of charge, including for commercial use. If you share the panel or a modified version, keep the copyright notice. It also states that VxPanel stays free and that we reserve the right to add a licence key later, only for our security and fairness. The full text is on the <a href="license.html">license page</a>.</p></div>
-          </details>
-          <details>
-            <summary>Which systems does VxPanel run on?</summary>
-            <div class="faq-answer"><p>VxPanel is planned for a fresh Linux host with root access running Ubuntu 22.04 or 24.04 LTS, or Debian 11, 12 or 13. These are the target systems; support starts with the first release.</p></div>
-          </details>
-          <details>
-            <summary>Do I need an account on this website?</summary>
-            <div class="faq-answer"><p>No. This website is a pure information page: there is no sign-up, no login and no hosting offer. VxPanel runs on your own server, and you manage it there.</p></div>
-          </details>
-          <details>
-            <summary>When is the first release out?</summary>
-            <div class="faq-answer"><p>There is no release date yet. The first release ships when users, roles and team permissions are ready. This page is updated when that happens.</p></div>
-          </details>
-          <details>
-            <summary>How can I get in touch?</summary>
-            <div class="faq-answer"><p>Send an email to <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>. Questions, ideas and bug reports are welcome.</p></div>
-          </details>
+        <div class="faq-layout">
+          <div class="faq-intro reveal">
+            <h2 id="faq-title" class="section-title">Common<br><span class="accent">questions.</span></h2>
+            <p class="lead">Straight answers about VxPanel, its status and how to get it.</p>
+            <div class="faq-help">
+              <p class="faq-help-label">Still have a question?</p>
+              <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+
+          <div class="faq-list reveal">
+            <details>
+              <summary>What is VxPanel?</summary>
+              <div class="faq-answer"><p>VxPanel is a free, self-hosted control panel for game servers, built to manage servers from one place. It is in active development and nothing is finished yet: the first release focuses on users, roles and team permissions, and server tools follow step by step.</p></div>
+            </details>
+            <details>
+              <summary>Can I install VxPanel now?</summary>
+              <div class="faq-answer"><p>No. VxPanel has not been released yet, so there is no install command for now. As soon as the first release is ready, the install command will appear on this page.</p></div>
+            </details>
+            <details>
+              <summary>What does VxPanel cost?</summary>
+              <div class="faq-answer"><p>Nothing. VxPanel is free of charge under the <a href="license.html">VxPanel License</a>. You only pay for the Linux server you run it on, if you rent one. We reserve the right to add a licence key in the future, only for our security and fairness. VxPanel stays free of charge.</p></div>
+            </details>
+            <details>
+              <summary>Which license applies?</summary>
+              <div class="faq-answer"><p>The VxPanel License 1.0. It allows you to use, modify and share VxPanel free of charge, including for commercial use. If you share the panel or a modified version, keep the copyright notice. It also states that VxPanel stays free and that we reserve the right to add a licence key later, only for our security and fairness. The full text is on the <a href="license.html">license page</a>.</p></div>
+            </details>
+            <details>
+              <summary>Which systems does VxPanel run on?</summary>
+              <div class="faq-answer"><p>VxPanel is planned for a fresh Linux host with root access running Ubuntu 22.04 or 24.04 LTS, or Debian 11, 12 or 13. These are the target systems; support starts with the first release.</p></div>
+            </details>
+            <details>
+              <summary>Do I need an account on this website?</summary>
+              <div class="faq-answer"><p>No. This website is a pure information page: there is no sign-up, no login and no hosting offer. VxPanel runs on your own server, and you manage it there.</p></div>
+            </details>
+            <details>
+              <summary>When is the first release out?</summary>
+              <div class="faq-answer"><p>There is no release date yet. The first release ships when users, roles and team permissions are ready. This page is updated when that happens.</p></div>
+            </details>
+            <details>
+              <summary>How can I get in touch?</summary>
+              <div class="faq-answer"><p>Send an email to <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a>. Questions, ideas and bug reports are welcome.</p></div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -357,6 +432,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/app.js?v=5" defer></script>
 </body>
 </html>
