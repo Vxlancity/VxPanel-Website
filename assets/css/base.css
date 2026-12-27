@@ -250,13 +250,6 @@ pre {
   color: var(--ink);
 }
 
-.badge--soft {
-  background: var(--accent-soft);
-  border-color: var(--accent-line);
-  color: var(--accent);
-  font-weight: 500;
-}
-
 .badge--muted {
   background: transparent;
   border-color: var(--line-strong);
@@ -635,7 +628,6 @@ pre {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
-  transition-delay: var(--delay, 0ms);
 }
 
 .js .reveal.is-visible {
