@@ -36,10 +36,6 @@ log() {
   printf '%s %s\n' "${BOLD}VxPanel${RESET}" "$*"
 }
 
-warn() {
-  printf '%s %s\n' "${BOLD}VxPanel${RESET}" "$*" >&2
-}
-
 die() {
   printf '%s %s\n' "${BOLD}VxPanel${RESET}" "$*" >&2
   exit 1
@@ -146,7 +142,6 @@ if [ "$SKIP_DEPS" -eq 0 ] && command -v apt-get >/dev/null 2>&1; then
   MISSING=""
   command -v git >/dev/null 2>&1 || MISSING="$MISSING git"
   command -v curl >/dev/null 2>&1 || MISSING="$MISSING curl"
-  command -v ca-certificates >/dev/null 2>&1 || true
 
   if [ -n "$MISSING" ]; then
     log "Installing packages:${MISSING}"
@@ -180,11 +175,10 @@ trap cleanup EXIT
 log "Fetching VxPanel from ${DIM}${VXPANEL_REPO}${RESET} (branch: ${VXPANEL_BRANCH})"
 
 if ! git clone --quiet --depth 1 --branch "$VXPANEL_BRANCH" "$VXPANEL_REPO" "$WORK_DIR/src" 2>/dev/null; then
-  die "Could not fetch VxPanel from ${VXPANEL_REPO} (branch: ${VXPANEL_BRANCH}). VxPanel has no public release yet, so nothing was installed. Current status: https://vxlancity.github.io/VxPanel-Website/"
-fi
-
-if [ ! -d "$WORK_DIR/src" ] || [ -z "$(ls -A "$WORK_DIR/src" 2>/dev/null)" ]; then
-  die "The repository ${VXPANEL_REPO} is empty. Nothing was installed."
+  if [ "$VXPANEL_REPO" = "https://github.com/Vxlancity/VxPanel.git" ] && [ "$VXPANEL_BRANCH" = "main" ]; then
+    die "Could not fetch VxPanel from ${VXPANEL_REPO} (branch: ${VXPANEL_BRANCH}). VxPanel has no public release yet, so nothing was installed. Current status: https://vxlancity.github.io/VxPanel-Website/"
+  fi
+  die "Could not fetch VxPanel from ${VXPANEL_REPO} (branch: ${VXPANEL_BRANCH}). Check the repository URL, the branch name and the network connection. Nothing was installed."
 fi
 
 # ---------- Copy files ----------
@@ -201,7 +195,11 @@ log "VxPanel files are in ${DIM}${INSTALL_DIR}${RESET}."
 for SETUP in setup.sh install.sh; do
   if [ -f "$INSTALL_DIR/$SETUP" ]; then
     log "Running the panel setup: ${SETUP}"
-    ( cd "$INSTALL_DIR" && bash "./$SETUP" )
+    if ( : < /dev/tty ) 2>/dev/null; then
+      ( cd "$INSTALL_DIR" && bash "./$SETUP" < /dev/tty )
+    else
+      ( cd "$INSTALL_DIR" && bash "./$SETUP" )
+    fi
     log "Setup finished. Installation complete."
     exit 0
   fi
