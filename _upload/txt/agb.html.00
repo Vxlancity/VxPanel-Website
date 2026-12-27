@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Use (AGB) · VxPanel</title>
+  <meta name="description" content="Terms of use for the VxPanel website: scope, website content, license, availability, liability, external links, copyright and governing law.">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta property="og:title" content="Terms of Use (AGB) · VxPanel">
+  <meta property="og:description" content="General terms for using the VxPanel website and the free VxPanel software.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  </svg>
+
+  <header class="site-header" data-header>
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="VxPanel – home">
+        <img src="assets/img/logo-mark.svg" width="28" height="28" alt="">
+        <span>VxPanel</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#install">Install</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#license">License</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="index.html#install">Install</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu" data-nav-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="legal-page" aria-labelledby="legal-title">
+      <div class="container">
+        <div class="legal-shell">
+          <p class="kicker kicker--line">Legal · AGB</p>
+          <h1 id="legal-title">Terms of Use</h1>
+          <p class="legal-intro">General terms (Allgemeine Geschäftsbedingungen) for using the VxPanel website and the free VxPanel software. VxPanel is free of charge, and nothing is sold on this website.</p>
+          <p class="legal-meta"><span>Last updated: December 2026</span></p>
+
+          <nav class="legal-toc" aria-labelledby="toc-title">
+            <h2 id="toc-title">Contents</h2>
+            <ol>
+              <li><a href="#scope">Scope</a></li>
+              <li><a href="#website-content">Website content</a></li>
+              <li><a href="#license">License and use of the software</a></li>
+              <li><a href="#availability">Availability of the website</a></li>
+              <li><a href="#liability">Liability</a></li>
+              <li><a href="#external-links">External links</a></li>
+              <li><a href="#copyright">Copyright</a></li>
+              <li><a href="#changes">Changes to these terms</a></li>
+              <li><a href="#final">Governing law and final provisions</a></li>
+            </ol>
+          </nav>
+
+          <div class="legal-content">
+            <section class="legal-block" id="scope" aria-labelledby="scope-title">
+              <h2 id="scope-title">1. Scope</h2>
+              <p>These General Terms and Conditions (Allgemeine Geschäftsbedingungen, AGB) apply to the use of the VxPanel website and the information provided on it. The provider is Andrew Bressel, Hauptstraße 68, 29559 Wieren, Germany, email <a href="mailto:bresselandrew61@gmail.com">bresselandrew61@gmail.com</a> (hereinafter “Provider”).</p>
+              <p>VxPanel is a self-hosted control panel for game servers in development. The website is an information page; in particular, no paid services, hosting or user accounts are offered on it.</p>
+              <p>These terms apply to consumers within the meaning of § 13 BGB and to entrepreneurs within the meaning of § 14 BGB. Consumers are natural persons who conclude a legal transaction for purposes that are predominantly neither commercial nor self-employed. Entrepreneurs are natural or legal persons or legal partnerships that act in the exercise of a commercial or self-employed activity. Conflicting or deviating terms of the user do not become part of the agreement unless the Provider expressly agrees to them in writing.</p>
+            </section>
+
+            <section class="legal-block" id="website-content" aria-labelledby="website-content-title">
+              <h2 id="website-content-title">2. Website content — no binding offer</h2>
+              <p>The website is for information only. Descriptions of features, roadmap items, status information (such as “in development”) and the install command are not binding offers and do not establish any entitlement to a particular feature, scope, release date or availability.</p>
+              <p>The content is created with care, but no guarantee is given for accuracy, completeness or timeliness. VxPanel is in development; features can change or be postponed.</p>
+            </section>
+
+            <section class="legal-block" id="license" aria-labelledby="license-title">
+              <h2 id="license-title">3. License and use of the software</h2>
+              <p>The VxPanel software and the installer script are provided free of charge under the VxPanel License, in the version published on the <a href="license.html">license page</a> at the time of use. That license governs use, modification and distribution of the software and contains the warranty disclaimer and limitation of liability for the software.</p>
+              <p>You install and operate VxPanel on your own infrastructure and at your own risk. You are responsible for the server, its configuration and security, backups of your data and compliance with the laws applicable to you.</p>
+              <p>Nothing is sold on this website. Therefore there are no distance contracts for paid services between you and the Provider, and the statutory right of withdrawal for consumers does not apply.</p>
+            </section>
+
+            <section class="legal-block" id="availability" aria-labelledby="availability-title">
+              <h2 id="availability-title">4. Availability of the website</h2>
+              <p>The Provider strives to keep the website available. A certain availability is not guaranteed. The Provider may change, supplement or remove content at any time.</p>
+            </section>
+
+            <section class="legal-block" id="liability" aria-labelledby="liability-title">
+              <h2 id="liability-title">5. Liability</h2>
+              <p>The Provider is liable without limitation for intent and gross negligence as well as for damage resulting from injury to life, body or health. In the case of slightly negligent breach of essential contractual obligations (cardinal obligations), the Provider is liable up to the foreseeable damage typical for the contract. Essential contractual obligations are those whose fulfilment is necessary to enable the proper performance of the contract at all and on whose compliance the user may regularly rely.</p>
+              <p>Otherwise, liability for slight negligence is excluded. The Provider is in particular not liable for data loss to the extent that the damage is based on the fact that the user did not create their own backups. The above limitations of liability do not apply insofar as liability is mandatory by law or the Provider has fraudulently concealed a defect.</p>
+            </section>
+
+            <section class="legal-block" id="external-links" aria-labelledby="external-links-title">
+              <h2 id="external-links-title">6. External links</h2>
+              <p>This website contains links to external websites of third parties, on whose content the Provider has no influence. The respective provider or operator is responsible for the content of the linked pages. The linked pages were checked at the time of linking for possible legal violations; unlawful content was not apparent at that time.</p>
+              <p>Permanent control of the linked pages is not reasonable without concrete evidence of an infringement. If legal violations bec
