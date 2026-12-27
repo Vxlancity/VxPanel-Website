@@ -1,0 +1,81 @@
+ome known, such links will be removed immediately.</p>
+            </section>
+
+            <section class="legal-block" id="copyright" aria-labelledby="copyright-title">
+              <h2 id="copyright-title">7. Copyright</h2>
+              <p>The content and works on this website are subject to German copyright law. Further details are stated in the <a href="impressum.html">Impressum</a>. The VxPanel License applies to the VxPanel software and the source code of this website as stated there.</p>
+            </section>
+
+            <section class="legal-block" id="changes" aria-labelledby="changes-title">
+              <h2 id="changes-title">8. Changes to these terms</h2>
+              <p>The Provider may amend these terms for future use if users are appropriately informed of the change and it is reasonable for them. The version published on this website at the time of use applies. The date of the last update is shown at the top of this page.</p>
+            </section>
+
+            <section class="legal-block" id="final" aria-labelledby="final-title">
+              <h2 id="final-title">9. Governing law and final provisions</h2>
+              <p>The law of the Federal Republic of Germany applies, excluding the UN Convention on Contracts for the International Sale of Goods. If the user is an entrepreneur, the place of jurisdiction is the Provider’s place of business. For consumers, the statutory rules on jurisdiction apply.</p>
+              <p>The Provider is neither obliged nor willing to participate in dispute resolution proceedings before a consumer arbitration board (§ 36 VSBG). Should individual provisions of these terms be or become invalid, the validity of the remaining provisions remains unaffected. The statutory provision takes the place of the invalid provision.</p>
+            </section>
+          </div>
+
+          <nav class="legal-back" aria-label="More legal pages">
+            <a href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back to home</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Privacy Policy</a>
+            <a href="license.html">License</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="VxPanel – home">
+          <img src="assets/img/logo-mark.svg" width="28" height="28" alt="">
+          <span>VxPanel</span>
+        </a>
+        <p>A free, self-hosted control panel for game servers. Built by Vxlancity, one piece at a time.</p>
+        <span class="footer-status"><span class="status-dot" aria-hidden="true"></span> In development</span>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-product">
+        <h2 id="footer-product">Product</h2>
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#install">Install</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="index.html#license">License</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-project">
+        <h2 id="footer-project">Project</h2>
+        <ul>
+          <li><a href="mailto:bresselandrew61@gmail.com">Contact</a></li>
+          <li><a href="license.html">VxPanel License</a></li>
+          <li><a href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-legal">
+        <h2 id="footer-legal">Legal</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Privacy Policy</a></li>
+          <li><a href="agb.html" aria-current="page">Terms of Use</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Vxlancity · VxPanel. Free to use under the <a href="license.html">VxPanel License</a>.</p>
+      <a class="watermark" href="https://github.com/Vxlancity" target="_blank" rel="noopener noreferrer">Made By Vxlancity <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
