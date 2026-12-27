@@ -50,5 +50,6 @@ may publish them on a voluntary basis.
 
 Third-party components included with the Software remain under their own
 licenses. This license does not restrict rights granted under those licenses.
-The Ubuntu and Ubuntu Mono fonts used on this website are provided under the
-Ubuntu Font Licence 1.0 (see assets/fonts/UbuntuFontLicence.txt).
+The Space Grotesk and JetBrains Mono fonts used on this website are provided
+under the SIL Open Font License 1.1 (see assets/fonts/SpaceGrotesk-OFL.txt and
+assets/fonts/JetBrainsMono-OFL.txt).
